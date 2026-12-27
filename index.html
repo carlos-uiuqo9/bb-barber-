@@ -421,7 +421,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 const TELEFONO='56941156620';
 const CORTES=[{nombre:'Degradado',precio:9000},{nombre:'Clásico',precio:8000}]; // precios en pesos
 const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
-const AGENDA=''; // dirección de la agenda (Google Apps Script). Vacía: solo se elige la hora y el día se conversa por WhatsApp
+const AGENDA='ba13a662-7195-45da-823e-865516560cd1'; // identificador público del proyecto "BB Barber agenda" en Wix. Vacío: solo se elige la hora y el día se conversa por WhatsApp
 const DIAS=7,CERRADO=[]; // cuántos días se ofrecen y qué días no se atiende (0 domingo, 1 lunes… 6 sábado)
 const ABRE=11,CIERRA=17; // horario de atención; se ofrece una hora por corte, la última empieza una hora antes de cerrar
 
@@ -448,7 +448,7 @@ const simple=t=>({valor:t,texto:t});
 opciones($('cortesOps'),'corte',CORTES.map(c=>({valor:c.nombre,texto:c.nombre,precio:pesos(c.precio)})));
 for(const e of document.querySelectorAll('[data-precio]'))e.textContent=pesos(CORTES.find(c=>c.nombre===e.dataset.precio).precio);
 opciones($('horasOps'),'hora',Array.from({length:CIERRA-ABRE},(_,i)=>simple(`${ABRE+i}:00`)));
-// Agenda: los días se calculan con la hora de Chile y las horas tomadas llegan desde la hoja de reservas.
+// Agenda: los días se calculan con la hora de Chile y las horas tomadas llegan desde la colección Reservas de Wix.
 const chile=o=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',...o}).format(new Date());
 const fecha=(iso,o)=>new Intl.DateTimeFormat('es-CL',{timeZone:'UTC',...o}).format(new Date(iso+'T12:00Z'));
 const horas=[...$('horasOps').querySelectorAll('input')];let ocupadas=[];
@@ -463,8 +463,27 @@ function revisarHoras(){
   if(!horas.some(e=>e.checked&&!e.disabled)){for(const e of horas)e.checked=false;if(libre)libre.checked=true}
   $('avisoHora').textContent=libre?'':'Ese día ya no quedan horas. Elige otro.';
 }
+// La colección solo guarda día y hora. Un visitante puede leer y agregar, pero no cambiar ni borrar.
+let pase='',vence=0;
+async function agenda(ruta,datos){
+  const pedir=(r,d,h)=>fetch('https://www.wixapis.com/'+r,{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify(d)});
+  if(Date.now()>vence){
+    const r=await pedir('oauth2/token',{clientId:AGENDA,grantType:'anonymous'});if(!r.ok)throw Error('pase '+r.status);
+    const x=await r.json();pase=x.access_token;vence=Date.now()+(x.expires_in-120)*1e3;
+  }
+  return pedir('wix-data/v2/items'+ruta,{dataCollectionId:'Reservas',...datos},{Authorization:pase});
+}
+// El identificador es el día más la hora, así que la misma hora no se puede tomar dos veces (responde 409).
+async function tomarHora(dia,hora){
+  const id=dia+'_'+hora.replace(':',''),r=await agenda('',{dataItem:{id,data:{_id:id,dia,hora}}});
+  if(!r.ok&&r.status!==409)throw Error('agenda '+r.status);
+  ocupadas.push({dia,hora});return r.ok;
+}
 async function leerAgenda(){
-  try{ocupadas=(await (await fetch(AGENDA)).json()).ocupadas}catch(err){console.warn('Agenda no disponible',err)}
+  try{
+    const r=await agenda('/query',{query:{filter:{dia:{$gte:chile({})}},paging:{limit:500}}});if(!r.ok)throw Error('agenda '+r.status);
+    ocupadas=(await r.json()).dataItems.map(x=>({dia:x.data.dia,hora:x.data.hora}));
+  }catch(err){console.warn('Agenda no disponible',err)}
   revisarHoras();armar();
 }
 if(AGENDA){
@@ -509,9 +528,8 @@ $('enviar').addEventListener('click',async e=>{
   const b=$('enviar'),ir=b.href;b.setAttribute('aria-busy','true');b.textContent='Guardando tu hora…';
   let listo=true;
   try{
-    const x=await (await fetch(AGENDA,{method:'POST',body:JSON.stringify(r)})).json();   // sin cabeceras: Apps Script no acepta otras
-    if(x.ocupadas)ocupadas=x.ocupadas;
-    if(!x.ok){listo=false;revisarHoras();armar();$('avisoHora').textContent=x.error||'Esa hora se acaba de ocupar. Elige otra.';$('avisoHora').scrollIntoView({block:'center'})}
+    // Si no se puede tomar, se relee la agenda: también puede haber un día completo bloqueado.
+    if(tomada(r.dia,r.hora)||!await tomarHora(r.dia,r.hora)){listo=false;await leerAgenda();$('avisoHora').textContent='Esa hora se acaba de ocupar. Elige otra.';$('avisoHora').scrollIntoView({block:'center'})}
   }catch(err){console.warn('Agenda no disponible',err)}   // sin conexión con la agenda, igual se coordina por WhatsApp
   b.removeAttribute('aria-busy');b.textContent='Continuar en WhatsApp';
   if(listo)location.href=ir;
