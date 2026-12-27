@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BB Barber</title>
-<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra una foto real del corte enmarcada como un cuadro, una reserva guiada que prepara el mensaje de WhatsApp, una vitrina de productos en 3D que se giran arrastrando, una lupa sobre las fotos y el local. Colores rojo, negro, blanco y azul.">
+<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra una foto real del corte sobre manchas de pintura, una reserva guiada que prepara el mensaje de WhatsApp, una vitrina de productos en 3D que se giran arrastrando, una lupa sobre las fotos y el local. Colores rojo, negro, blanco y azul.">
 <meta name="description" content="BB Barber, la barbería de Benjamin. Mira los cortes y reserva tu hora por WhatsApp.">
 <meta property="og:title" content="BB Barber">
 <meta property="og:description" content="Mira los cortes de Benjamin y reserva tu hora por WhatsApp.">
@@ -50,11 +50,9 @@ a{color:inherit}
 .escena{position:absolute;inset:0}
 .escena .fondo{position:absolute;top:50%;right:var(--lado);height:135%;width:auto;max-width:none;translate:28% -50%}
 .escena .fondo.n{height:120%;translate:34% -34%}
-/* El cuadro: marco negro con filete dorado, como el espejo del local. */
 .escena{--lado:max(var(--margen),(100% - 92rem)/2 + var(--margen))}
-.cuadro{position:absolute;top:50%;right:var(--lado);height:84%;aspect-ratio:4/5;translate:0 -50%;margin:0;padding:clamp(.8rem,1.15vw,1.5rem);background:#000;box-shadow:0 1.6rem 3rem -.8rem rgb(0 0 0/.6)}
-.cuadro>div{height:100%;padding:clamp(.8rem,1.3vw,1.7rem);background:#fff;outline:.2rem solid #d9a441;box-shadow:inset 0 .35rem .6rem rgb(0 0 0/.35)}
-.cuadro img{display:block;width:100%;height:100%;object-fit:cover}
+.retrato{position:absolute;top:50%;right:var(--lado);height:88%;aspect-ratio:4/5;translate:0 -50%;margin:0}
+.retrato img{display:block;width:100%;height:100%;object-fit:cover}
 .portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 4.25rem),56.25rem,56vw);padding-block:clamp(1.5rem,4.5svh,3.5rem)}
 .portada h1{max-width:7.4em;font-size:clamp(2.5rem,min(6.1vw,14svh),10rem)}
 .portada p{max-width:30ch;font-size:1.375rem;margin-block:1.375rem 2.125rem}
@@ -148,7 +146,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
  .portada .caja{min-height:0;height:auto;padding-block:2.25rem 0}
  .portada p{margin-block:0.875rem 1.5rem;font-size:1.125rem}
  .escena{position:relative;padding:2.5rem var(--margen) 3.25rem}
- .cuadro{position:relative;inset:auto;translate:none;height:auto;width:min(84%,27rem);margin-inline:auto}
+ .retrato{position:relative;inset:auto;translate:none;height:auto;width:min(84%,27rem);margin-inline:auto}
  .escena .fondo,.escena .fondo.n{right:50%;height:112%;translate:50% -50%}
  .vitrina{grid-template-columns:minmax(0,1fr);gap:0}.vitrina .ficha{display:contents}.escenario{height:min(96vw,28.75rem);margin-top:0.75rem}.vitrina .ficha>*{order:1}.vitrina .ficha>h2,.vitrina .ficha>.intro{order:0}.vitrina .ficha h3{margin-top:0.75rem}.vitrina .ficha p{margin-bottom:1.125rem}
  .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 12.8125rem;scroll-snap-align:start}
@@ -257,7 +255,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   </div>
   <div class="escena">
     <img class="fondo n" src="img/entrada/negra.webp" alt=""><img class="fondo" src="img/entrada/azul.webp" alt="">
-    <figure class="cuadro"><div><img src="img/portada-real.jpg" alt="Cliente de perfil con un degradado recién hecho, sentado en el local" width="960" height="1200" fetchpriority="high"></div></figure>
+    <figure class="retrato"><img src="img/portada-real.jpg" alt="Cliente de perfil con un degradado recién hecho, sentado en el local" width="960" height="1200" fetchpriority="high"></figure>
   </div>
 </section>
 
