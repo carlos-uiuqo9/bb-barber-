@@ -82,35 +82,13 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .ops label{position:relative;display:block;cursor:pointer}
 .ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .ops span{display:flex;height:100%;align-items:center;min-height:3.25rem;padding:0.625rem 1rem;border:1px solid var(--linea);border-radius:2px;line-height:1.25}
-.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
-.mes b{font-size:1.5rem;font-weight:600}.mes b::first-letter{text-transform:uppercase}
-.mes div{display:flex;gap:.5rem}
-.mes button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--linea);border-radius:2px;background:#fff;color:#000;cursor:pointer}
-.mes button:hover:not(:disabled){border-color:#000}.mes button:disabled{opacity:.3;cursor:default}
-.mes svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.5}
-.semana,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.semana{padding-block:.5rem;border-bottom:1px solid var(--linea);margin-bottom:.5rem;text-align:center;font-size:.9375rem;color:var(--gris)}
-.dias{grid-auto-rows:clamp(2.9rem,4.4vw,3.6rem)}
-.dias label,.dias i{position:relative;display:grid;place-items:center;font-style:normal;font-size:1.1875rem}
-.dias label{cursor:pointer;font-weight:600}
-.dias i{color:#74777d}
-.dias input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.dias span{position:relative;display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;pointer-events:none}
-.dias label:hover span{background:#e6eaf4}
-.dias .hoy{box-shadow:inset 0 0 0 1px #74777d}
-.dias input:checked+span{background:var(--rojo);color:#fff}
-.dias input:checked+span::before{content:"";position:absolute;z-index:-1;inset:-1.15rem;background:url(img/entrada/roja.webp) center/contain;animation:golpe .3s cubic-bezier(.1,.8,.3,1) both}
-.dias input:focus-visible+span{outline:3px solid #0a2f8c;outline-offset:2px}
-.dias{isolation:isolate}
 #cortesOps span{flex-wrap:wrap;align-content:center;justify-content:space-between;gap:.125rem .5rem;font-weight:500}#cortesOps b{font-size:1.25rem;font-weight:700}
 .extra{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;margin-top:.625rem;cursor:pointer}
 .extra input{width:1.375rem;height:1.375rem;margin:0;accent-color:var(--azul);cursor:pointer}
 .leyenda{margin-top:.625rem;font-size:.9375rem;color:var(--gris)}
 .tuhora{margin-top:clamp(2rem,4vw,4rem)}
-.tuhora b{display:block;font-size:clamp(7rem,15vw,17rem);line-height:.8;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.tuhora b{display:block;font-size:clamp(5rem,10.5vw,13rem);line-height:.8;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .tuhora span{display:block;margin-top:1.5rem;font-size:clamp(1.5rem,2.1vw,2.25rem);font-weight:600;line-height:1.2}
-.tuhora small::first-letter{text-transform:uppercase}
-.tuhora small{display:block;margin-top:.5rem;font-size:1.1875rem}
 .ops label:hover span{border-color:#000}
 .ops input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
 .ops input:focus-visible+span{outline:3px solid #f0b84a;outline-offset:2px}
@@ -170,6 +148,13 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
  .local img{max-height:22.5rem}
 }
 
+/* Poste de barbería: las rayas suben sin parar, salvo que se pida menos movimiento. */
+.poste{position:absolute;z-index:3;height:66%;right:clamp(1.25rem,5vw,7rem);bottom:12%;pointer-events:none}
+.local>div{padding-right:calc(var(--margen) + 11vw)}
+.gira{animation:poste 5s linear infinite}
+@keyframes poste{to{transform:translateY(96px)}}
+@media(max-width:800px){.local>div{padding-right:var(--margen);padding-bottom:5.5rem}.poste{height:9.5rem;bottom:3rem;right:2.5rem}}
+
 /* Pintura en la página: cada sección recibe el chorreo del color anterior (--de) y lleva sus manchas (.mancha). */
 .pinta{position:relative;overflow:hidden}
 .pinta::before{content:"";position:absolute;z-index:1;inset:-1px 0 auto;height:clamp(4rem,8vw,7.5rem);background:var(--de);pointer-events:none;
@@ -228,6 +213,7 @@ footer .caja{padding-top:clamp(2.5rem,5vw,4.375rem)}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
+ .gira{animation:none}
  .entrada{animation:irse .3s linear 1.2s forwards}
  .entrada img{-webkit-mask:none;mask:none;animation:none}
 }
@@ -275,24 +261,18 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 
 <section class="cortes pinta" id="cortes" style="--de:#c90f1d"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(62vw,820px);right:-14%;top:-4%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,900px);left:-18%;bottom:-18%"><div class="caja">
   <div class="galeria">
-    <div class="texto"><h2>Trabajos de Benjamin</h2><p>Pasa el cursor o el dedo sobre una foto para ver el degradado de cerca.</p><ul class="tarifa" id="tarifa"></ul><p class="incluye">Incluye perfilado de cejas y, si quieres, un diseño.</p><a class="boton" href="#reserva">Quiero uno así</a></div>
+    <div class="texto"><h2>Precisión en cada corte</h2><p>Pasa el cursor o el dedo sobre una foto para ver el degradado de cerca.</p><ul class="tarifa" id="tarifa"></ul><p class="incluye">Incluye perfilado de cejas y, si quieres, un diseño.</p><a class="boton" href="#reserva">Quiero uno así</a></div>
     <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
     <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
   </div>
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y la hora. Se abre WhatsApp con el mensaje listo y Benjamin te la confirma.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div></div>
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte y la hora que te acomoda. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p><div class="tuhora" aria-hidden="true"><b id="tuHora"></b><span id="tuCorte"></span></div></div>
   <form id="cita">
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div>
       <label class="extra"><input type="checkbox" name="diseno" id="diseno"><span>Quiero agregar un diseño</span></label>
       <p class="leyenda">Incluye perfilado de cejas.</p></fieldset>
-    <fieldset><legend>Día</legend>
-      <div class="mes"><b id="mesNombre" aria-live="polite"></b><div><button type="button" id="mesAntes" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" id="mesDespues" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
-      <div class="semana" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
-      <div class="dias" id="diasOps"></div>
-      <p class="leyenda">Se reserva desde mañana. <span id="esHoy">El día con círculo es hoy.</span></p>
-    </fieldset>
     <fieldset><legend>Hora</legend><div class="ops horas" id="horasOps"></div></fieldset>
     <p class="titulo">Tu mensaje</p>
     <p class="mensaje" id="mensaje" aria-live="polite"></p>
@@ -321,6 +301,12 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   <img src="img/local.jpg" alt="Espejo y puesto de trabajo de la barbería" loading="lazy">
   <div><h2>Un solo barbero, un cliente a la vez</h2><p>Benjamin atiende de 11:00 a 17:00. Pide la dirección por WhatsApp y coordina tu visita.</p>
   <a class="boton" id="pideDir" href="https://wa.me/56941156620">Pedir la dirección</a></div>
+  <svg class="poste" viewBox="0 0 140 420" aria-hidden="true"><defs>
+<linearGradient id="acero"><stop offset="0" stop-color="#9aa0a9"/><stop offset=".35" stop-color="#fff"/><stop offset=".6" stop-color="#d3d7dc"/><stop offset="1" stop-color="#8b919a"/></linearGradient>
+<linearGradient id="oro" x2=".6" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e0a52e"/><stop offset="1" stop-color="#9c6410"/></linearGradient>
+<linearGradient id="brillo"><stop offset="0" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></linearGradient>
+<pattern id="rayas" x="28" y="92" width="84" height="96" patternUnits="userSpaceOnUse"><g class="gira"><path d="M0-96H84V192H0Z" fill="#fff"/><path d="M0 -132L84 -192V-168L0 -108Z" fill="#c90f1d"/><path d="M0 -84L84 -144V-120L0 -60Z" fill="#1450c8"/><path d="M0 -36L84 -96V-72L0 -12Z" fill="#c90f1d"/><path d="M0 12L84 -48V-24L0 36Z" fill="#1450c8"/><path d="M0 60L84 0V24L0 84Z" fill="#c90f1d"/><path d="M0 108L84 48V72L0 132Z" fill="#1450c8"/><path d="M0 156L84 96V120L0 180Z" fill="#c90f1d"/><path d="M0 204L84 144V168L0 228Z" fill="#1450c8"/></g></pattern>
+</defs><circle cx="70" cy="26" r="22" fill="url(#oro)"/><path d="M34 46H106Q118 50 118 74V92H22V74Q22 50 34 46Z" fill="url(#acero)"/><rect x="28" y="92" width="84" height="250" fill="url(#rayas)"/><rect x="28" y="92" width="84" height="250" fill="url(#brillo)"/><path d="M16 90H124V104H16ZM16 334H124V348H16Z" fill="url(#oro)"/><path d="M22 348H118V364Q116 390 96 396H44Q24 390 22 364Z" fill="url(#acero)"/><circle cx="70" cy="406" r="12" fill="url(#oro)"/></svg>
 </section>
 </main>
 <footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
@@ -332,8 +318,6 @@ const TELEFONO='56941156620';
 const CORTES=[{nombre:'Degradado',precio:9000},{nombre:'Clásico',precio:8000}]; // precios en pesos
 const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 const ABRE=11,CIERRA=17; // horario de atención; se ofrece una hora por corte, la última empieza una hora antes de cerrar
-const DIAS_ADELANTE=60; // hasta cuántos días más se puede reservar
-const CERRADO=[]; // días de la semana sin atención: 0 domingo, 1 lunes … 6 sábado. Ejemplo: [0,1]
 
 const $=id=>document.getElementById(id);
 const whatsapp=t=>`https://api.whatsapp.com/send?phone=${TELEFONO}&text=${encodeURIComponent(t)}`;
@@ -351,36 +335,6 @@ function opciones(caja,nombre,lista){
   });
 }
 const simple=t=>({valor:t,texto:t});
-// Calendario: muestra un mes a la vez y recuerda el día elegido al cambiar de mes.
-const masDias=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
-const hoy=masDias(new Date(),0),ultimo=masDias(hoy,DIAS_ADELANTE);
-const libre=d=>d>hoy&&d<=ultimo&&!CERRADO.includes(d.getDay());
-const largo=d=>d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
-let dia=masDias(hoy,1);while(!libre(dia)&&dia<ultimo)dia=masDias(dia,1);
-let mes=new Date(dia.getFullYear(),dia.getMonth(),1,12);
-function calendario(){
-  const a=mes.getFullYear(),m=mes.getMonth(),caja=$('diasOps');
-  $('mesNombre').textContent=mes.toLocaleDateString('es-CL',{month:'long'})+' '+a;
-  $('mesAntes').disabled=mes<=hoy;
-  $('mesDespues').disabled=new Date(a,m+1,1)>ultimo;
-  $('esHoy').hidden=a!==hoy.getFullYear()||m!==hoy.getMonth();
-  caja.replaceChildren();
-  for(let n=1,total=new Date(a,m+1,0).getDate();n<=total;n++){
-    const d=new Date(a,m,n,12),s=document.createElement('span');let c;
-    s.textContent=n;if(+d===+hoy)s.className='hoy';
-    if(libre(d)){
-      c=document.createElement('label');const e=document.createElement('input');
-      e.type='radio';e.name='dia';e.value=+d;e.checked=+d===+dia;e.setAttribute('aria-label',largo(d));c.append(e,s);
-    }else{c=document.createElement('i');c.append(s)}
-    if(n===1)c.style.gridColumnStart=(d.getDay()+6)%7+1;
-    caja.append(c);
-  }
-}
-const mover=n=>{mes=new Date(mes.getFullYear(),mes.getMonth()+n,1,12);calendario()};
-$('mesAntes').addEventListener('click',()=>mover(-1));
-$('mesDespues').addEventListener('click',()=>mover(1));
-$('diasOps').addEventListener('change',e=>{dia=new Date(+e.target.value)});
-calendario();
 opciones($('cortesOps'),'corte',CORTES.map(c=>({valor:c.nombre,texto:c.nombre,precio:pesos(c.precio)})));
 for(const c of CORTES){const l=document.createElement('li'),b=document.createElement('b');b.textContent=pesos(c.precio);l.append(c.nombre,b);$('tarifa').append(l)}
 opciones($('horasOps'),'hora',Array.from({length:CIERRA-ABRE},(_,i)=>simple(`${ABRE+i}:00`)));
@@ -391,16 +345,14 @@ function armar(){
     '¡Hola Benjamin! 👋 Quiero reservar una hora 💈','',
     `✂️ *Corte:* ${c.nombre}`,
     ...(f.has('diseno')?['🎨 *Diseño:* sí, quiero agregar uno']:[]),
-    `📅 *Día:* ${largo(dia)}`,
     `⏰ *Hora:* ${f.get('hora')}`,
     `💵 *Precio:* ${pesos(c.precio)}`,'',
-    '¿Me confirmas? 🙌'].join('\n');
+    '¿Qué día tienes disponible? 📅'].join('\n');
   // En WhatsApp, lo que va entre asteriscos se ve en negrita; aquí se muestra igual.
   $('mensaje').replaceChildren(...t.split('*').map((x,i)=>{if(i%2===0)return x;const b=document.createElement('b');b.textContent=x;return b}));
   $('enviar').href=whatsapp(t);
-  $('tuDia').textContent=dia.getDate();
-  $('tuMes').textContent='de '+dia.toLocaleDateString('es-CL',{month:'long'});
-  $('tuCorte').textContent=`${dia.toLocaleDateString('es-CL',{weekday:'long'})} a las ${f.get('hora')}, ${corte.toLowerCase()}, ${pesos(c.precio)}`;
+  $('tuHora').textContent=f.get('hora');
+  $('tuCorte').textContent=`${corte}, ${pesos(c.precio)}`;
 }
 $('pideDir').href=whatsapp('¡Hola Benjamin! 👋 ¿Me envías la dirección de la barbería? 📍');
 $('cita').addEventListener('change',armar);
