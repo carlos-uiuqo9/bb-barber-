@@ -1,4 +1,4 @@
-// Piezas 3D que giran al bajar por la página: el logo como moneda y el poste de barbería.
+// Piezas 3D que giran al bajar por la página. Hoy solo el poste de barbería.
 // Un solo motor dibuja todas y copia cada una en su propio lienzo.
 import * as T from './three.module.min.js';
 import {avance} from './avance.js';
@@ -17,18 +17,6 @@ const torno=(puntos,mat)=>new T.Mesh(new T.LatheGeometry(puntos.map(p=>new T.Vec
 const oro=new T.MeshStandardMaterial({color:'#e3a62f',metalness:1,roughness:.24});
 const acero=new T.MeshStandardMaterial({color:'#eef0f3',metalness:.65,roughness:.2});
 
-async function moneda(){
-  const mapa=await new T.TextureLoader().loadAsync('img/logo.jpg');mapa.colorSpace=T.SRGBColorSpace;mapa.anisotropy=8;
-  const g=new T.Group(),j=new T.Group();
-  const cara=new T.MeshPhysicalMaterial({map:mapa,roughness:.4,clearcoat:.5,clearcoatRoughness:.2,emissive:'#fff',emissiveMap:mapa,emissiveIntensity:.6});
-  for(const s of[1,-1]){const c=new T.Mesh(new T.CircleGeometry(1.0,96),cara);c.position.z=s*.11;if(s<0)c.rotation.y=Math.PI;g.add(c)}
-  j.add(torno([[1,.105],[1.01,.15],[1.05,.165],[1.09,.14],[1.1,.1],[1.1,-.1],[1.09,-.14],[1.05,-.165],[1.01,-.15],[1,-.105]],oro));
-  // canto estriado
-  const n=120,estrias=new T.InstancedMesh(new T.BoxGeometry(.03,.2,.022),oro,n),o=new T.Object3D();
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;o.position.set(Math.cos(a)*1.1,0,Math.sin(a)*1.1);o.rotation.y=-a;o.updateMatrix();estrias.setMatrixAt(i,o.matrix)}
-  j.add(estrias);j.rotation.x=Math.PI/2;g.add(j);
-  return{g,alto:2.42,ancho:2.42,mueve(d){g.rotation.set(d*.5,d*Math.PI*2.2,0)}};
-}
 function poste(){
   const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,512,512);
@@ -44,7 +32,7 @@ function poste(){
   }
   return{g,alto:5,ancho:1.5,sigue:true,mueve(d,seg){g.rotation.set(.12+d*.9,d*2,.1+d*.5);tubo.rotation.y=seg*.9}};
 }
-const PIEZAS={moneda,poste};
+const PIEZAS={poste};
 
 const vivas=[];let andando=false;
 function dibujar(p,seg){

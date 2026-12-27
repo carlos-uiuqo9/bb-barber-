@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BB Barber</title>
 <meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra una foto real del corte sobre manchas de pintura, una reserva guiada que prepara el mensaje de WhatsApp, una vitrina de productos en 3D que se giran arrastrando, una lupa sobre las fotos y el local. Colores rojo, negro, blanco y azul.">
-<meta name="description" content="BB Barber, la barbería de Benjamin. Mira los cortes y reserva tu hora por WhatsApp.">
+<meta name="description" content="BB Barber, la barbería de Benjamin. Degradados y cortes clásicos con atención personalizada. Reserva tu hora por WhatsApp.">
 <meta property="og:title" content="BB Barber">
 <meta property="og:description" content="Mira los cortes de Benjamin y reserva tu hora por WhatsApp.">
 <meta property="og:type" content="website">
@@ -55,7 +55,7 @@ a{color:inherit}
 .retrato img{display:block;width:100%;height:100%;object-fit:cover}
 .portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 4.25rem),56.25rem,56vw);padding-block:clamp(1.5rem,4.5svh,3.5rem)}
 .portada h1{max-width:7.4em;font-size:clamp(2.5rem,min(6.1vw,14svh),10rem)}
-.portada p{max-width:30ch;font-size:1.375rem;margin-block:1.375rem 2.125rem}
+.portada p{max-width:38ch;text-wrap:balance;font-size:1.375rem;margin-block:1.375rem 2.125rem}
 
 .cortes{background:var(--negro);color:#fff;padding-block:var(--aire)}
 .galeria{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:clamp(1rem,2.4vw,2.5rem);align-items:center}
@@ -128,8 +128,7 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 
 footer{background:var(--negro);color:#fff;padding-block:clamp(3rem,6vw,5rem)}
 footer .caja{display:flex;flex-wrap:wrap;align-items:center;gap:1.75rem 2.5rem}
-.sello{width:10.5rem;height:10.5rem}.sello img{width:100%;height:100%;border-radius:50%}
-.moneda{width:clamp(14rem,22vw,30rem);aspect-ratio:1;margin-top:clamp(1.5rem,3vw,3rem)}
+footer img{width:8.25rem;height:8.25rem;border-radius:50%}
 [data-pieza] canvas{display:block;width:100%;height:100%}
 footer p{font-size:1.1875rem;font-weight:500}
 footer a{display:inline-flex;align-items:center;min-height:2.75rem}
@@ -145,7 +144,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
  .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 12.8125rem;scroll-snap-align:start}
  .galeria{grid-template-columns:minmax(0,1fr);gap:1.75rem}
  .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
- .tuhora,.moneda{display:none}
+ .tuhora{display:none}
  .ops.horas{grid-template-columns:repeat(3,minmax(0,1fr))}
  .local img{max-height:22.5rem}
 }
@@ -251,8 +250,8 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 <main>
 <section class="portada" id="inicio">
   <div class="caja" style="z-index:1">
-    <h1>Un buen degradado se nota de cerca</h1>
-    <p>Benjamin atiende solo y con reserva: cada corte lo hace él, de principio a fin.</p>
+    <h1>El corte que define tu imagen</h1>
+    <p>Degradados y cortes clásicos con atención personalizada y reserva previa.</p>
     <a class="boton" href="#reserva">Reservar hora</a>
   </div>
   <div class="escena">
@@ -270,7 +269,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte y la hora que te acomoda. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p><div class="tuhora" aria-hidden="true"><b id="tuHora"></b><span id="tuCorte"></span></div><div class="moneda" data-pieza="moneda" aria-hidden="true"></div></div>
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte y la hora que te acomoda. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p><div class="tuhora" aria-hidden="true"><b id="tuHora"></b><span id="tuCorte"></span></div></div>
   <form id="cita">
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div>
       <label class="extra"><input type="checkbox" name="diseno" id="diseno"><span>Quiero agregar un diseño</span></label>
@@ -311,7 +310,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 </defs><circle cx="70" cy="26" r="22" fill="url(#oro)"/><path d="M34 46H106Q118 50 118 74V92H22V74Q22 50 34 46Z" fill="url(#acero)"/><rect x="28" y="92" width="84" height="250" fill="url(#rayas)"/><rect x="28" y="92" width="84" height="250" fill="url(#brillo)"/><path d="M16 90H124V104H16ZM16 334H124V348H16Z" fill="url(#oro)"/><path d="M22 348H118V364Q116 390 96 396H44Q24 390 22 364Z" fill="url(#acero)"/><circle cx="70" cy="406" r="12" fill="url(#oro)"/></svg></div>
 </section>
 </main>
-<footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><div class="sello" data-pieza="moneda" role="img" aria-label="Logo de BB Barber"><img src="img/logo.jpg" alt="" width="132" height="132" loading="lazy"></div>
+<footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
   <div><p>BB Barber, de 11:00 a 17:00</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a><br><a href="politicas.html">Políticas de reservas y privacidad</a></div></div></footer>
 <script>
 {
@@ -391,7 +390,7 @@ const cerca=new IntersectionObserver(async([e])=>{
 },{rootMargin:'600px'});
 cerca.observe($('productos'));
 
-// Al bajar, las fotos se inclinan y el logo y el poste giran en 3D. Si falla, quedan las imágenes.
+// Al bajar, las fotos se inclinan y el poste gira en 3D. Si falla, quedan las imágenes.
 import('./js/avance.js').then(m=>m.inclinar(document.querySelectorAll('[data-inclina]'))).catch(()=>{});
 const piezas=document.querySelectorAll('[data-pieza]'),llega=new IntersectionObserver(async l=>{
   if(!l.some(e=>e.isIntersecting))return;llega.disconnect();
