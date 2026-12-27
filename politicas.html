@@ -46,6 +46,12 @@ a{color:inherit}
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath fill='%23e0a52e' d='M3 15 14 9l-9-2 40-3 60-2 52 1 38 3-12 2 13 3-19 2 14 4-24 1 8 4-40 1-46 2-52-1 14-2-38-1 11-3-24-1z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .barra nav a:hover::after,.barra nav a[aria-current]::after{scale:1 1}
 .barra .cita{justify-self:end;display:inline-flex;align-items:center;background:var(--oro);color:#000;min-height:3.25rem;padding-inline:1.75rem;border-radius:2px;font-size:1.1875rem;font-weight:700;text-decoration:none;transition:background-color .15s}
+.acciones{display:flex;align-items:center;justify-content:flex-end;gap:1.25rem}
+.redes{display:flex;gap:.25rem;margin-inline:auto}
+.redes a{display:grid;place-items:center;width:2.875rem;height:2.875rem}
+.redes a img,.pie .redes img{width:2.25rem;height:2.25rem;border-radius:0;transition:scale .15s}
+.redes a:hover img{scale:1.12}
+@media(max-width:1080px){.barra .redes{display:none}}
 /* al bajar, la barra se achica sin mover el contenido */
 .barra.chica{margin-bottom:1.25rem}
 .barra.chica::after{height:.8rem}
@@ -90,7 +96,7 @@ main p{max-width:62ch;font-size:1.1875rem}main p+p{margin-top:.875rem}
 <header class="barra"><div class="caja">
   <a class="marca" href="index.html#inicio"><img src="img/logo.jpg" alt="" width="116" height="116"><span><b>BB Barber</b><small>Cortes y degradados</small></span></a>
   <nav aria-label="Principal"><a href="index.html#cortes">Cortes</a><a href="index.html#productos">Productos</a><a href="index.html#local">El local</a></nav>
-  <a class="cita" href="index.html#reserva">Reservar</a>
+  <div class="acciones"><a class="cita" href="index.html#reserva">Reservar</a></div>
 </div></header>
 <div class="titular"><div class="caja"><h1>Políticas</h1><p>Cómo funcionan las reservas, las compras y tus datos en BB Barber.</p></div></div>
 <main class="pinta" style="--de:#000"><div class="caja">
@@ -100,7 +106,7 @@ main p{max-width:62ch;font-size:1.1875rem}main p+p{margin-top:.875rem}
   <section><h2>Fotos</h2><div><p>Las fotos de cortes se publican con el permiso de las personas que aparecen.</p><p>Si sales en una foto y ya no quieres que esté, pídelo por WhatsApp y se saca.</p></div></section>
   <section><h2>Privacidad</h2><div><p>Esta página no pide registro, no usa cookies propias y no guarda lo que eliges en la reserva.</p><p>Cuando aprietas el botón de WhatsApp, Benjamin recibe tu número, tu nombre de perfil y el mensaje. Se usan para coordinar tu hora o tu compra.</p><p>La página está alojada en GitHub Pages y usa letras de Google Fonts. Al abrirla, esos servicios reciben datos técnicos, como tu dirección IP. WhatsApp tiene sus propias condiciones.</p><p>Para pedir que se borren tus datos o hacer una consulta, escribe al <a style="white-space:nowrap" href="https://wa.me/56941156620">+56 9 4115 6620</a>.</p></div></section>
 </div></main>
-<footer class="pinta" style="--de:var(--carbon);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(50vw,30rem);left:-13%;bottom:-30%"><div class="caja">
+<footer class="pinta" style="--de:var(--carbon);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(50vw,30rem);left:-20%;bottom:-34%"><div class="caja">
   <div class="pie">
     <div><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy"><h2>BB Barber</h2><p>Atención de 11:00 a 17:00, con reserva previa.</p></div>
     <div><svg viewBox="0 0 48 48" fill="none" stroke="#e0a52e" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M24 44C15 32 10 25.500 10 18a14 14 0 0 1 28 0c0 7.500-5 14-14 26z"/><circle cx="24" cy="18" r="5"/></svg><h2>Ubicación</h2><p>Pide la dirección por WhatsApp y coordina tu visita.</p><a class="boton" href="https://api.whatsapp.com/send?phone=56941156620&amp;text=%C2%A1Hola%20Benjamin!%20%F0%9F%91%8B%20%C2%BFMe%20env%C3%ADas%20la%20direcci%C3%B3n%20de%20la%20barber%C3%ADa%3F%20%F0%9F%93%8D">Pedir la dirección</a></div>
