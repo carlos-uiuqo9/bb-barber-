@@ -3,7 +3,6 @@
 import * as T from './three.module.min.js';
 import {avance} from './avance.js';
 
-const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const motor=new T.WebGLRenderer({antialias:true,alpha:true});
 motor.toneMapping=T.NeutralToneMapping??T.LinearToneMapping;motor.setScissorTest(true);
 let entorno;
@@ -50,8 +49,8 @@ function cuadro(ms){
   for(const p of vivas){
     if(!p.visible)continue;
     const meta=avance(p.caja),antes=p.d;p.d+=(meta-p.d)*.16;if(Math.abs(meta-p.d)<.0008)p.d=meta;
-    const gira=p.pieza.sigue&&!quieto;
-    if(p.d!==antes||p.sucio||gira){dibujar(p,quieto?0:ms/1000);p.sucio=false}
+    const gira=p.pieza.sigue;
+    if(p.d!==antes||p.sucio||gira){dibujar(p,ms/1000);p.sucio=false}
     if(p.d!==meta||gira)sigue=true;
   }
   andando=sigue;if(sigue)requestAnimationFrame(cuadro);
@@ -70,4 +69,6 @@ export async function iniciar(cajas){
     new ResizeObserver(()=>{p.sucio=true;arrancar()}).observe(caja);
   }));
   addEventListener('scroll',arrancar,{passive:true});
+  // El iPhone puede soltar el 3D al cambiar de aplicación; al volver se dibuja de nuevo.
+  motor.domElement.addEventListener('webglcontextrestored',()=>{for(const p of vivas)p.sucio=true;arrancar()});
 }

@@ -2,7 +2,6 @@
 import * as T from './three.module.min.js';
 import {avance} from './avance.js';
 
-const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lector=new T.TextureLoader();
 const textura=async n=>{const t=await lector.loadAsync(`img/3d/${n}.jpg`);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
 const plastico=(color,mas={})=>new T.MeshPhysicalMaterial({color,roughness:.38,clearcoat:.5,clearcoatRoughness:.25,...mas});
@@ -80,7 +79,7 @@ function cuadro(t){
   if(!v.visible||!v.m){andando=false;return}
   if(!v.mano){v.yaw+=v.vel*dt;v.vel*=Math.exp(-2.6*dt);if(Math.abs(v.vel)<.02)v.vel=0}
   v.entra=Math.max(0,v.entra-dt/.8);
-  const solo=!v.tocado&&!quieto;
+  const solo=!v.tocado;
   if(solo){v.t+=dt;v.vaiven=Math.sin(v.t*.8)*.28}
   const sigue=v.mano||v.vel||v.entra||solo;
   if(sigue||v.sucio){pintar();v.sucio=false}
@@ -97,7 +96,7 @@ lienzo.addEventListener('pointermove',e=>{
   v.pitch=limitar(v.pitch+(e.clientY-py)*k*.7,-.7,1);
   px=e.clientX;py=e.clientY;pt=e.timeStamp;
 });
-const soltar=e=>{if(!v.mano)return;v.mano=false;if(quieto||e.timeStamp-pt>80)v.vel=0;arrancar()};
+const soltar=e=>{if(!v.mano)return;v.mano=false;if(e.timeStamp-pt>80)v.vel=0;arrancar()};
 lienzo.addEventListener('pointerup',soltar);lienzo.addEventListener('pointercancel',soltar);
 lienzo.addEventListener('keydown',e=>{
   const g={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];
@@ -109,7 +108,7 @@ async function mostrar(id,nombre){
   if(v.id!==id)return;   // ya eligieron otro
   if(v.m)escena.remove(v.m);
   v.m=m;escena.add(m);
-  Object.assign(v,{yaw:m.userData.yaw,pitch:m.userData.pitch,vaiven:0,vel:0,t:0,tocado:false,entra:quieto?0:1});
+  Object.assign(v,{yaw:m.userData.yaw,pitch:m.userData.pitch,vaiven:0,vel:0,t:0,tocado:false,entra:1});
   lienzo.setAttribute('aria-label',nombre+'. Modelo 3D: gíralo con las flechas o arrastrando.');
   arrancar();
 }
@@ -118,6 +117,7 @@ export async function iniciar(caja,id,nombre){
   await mostrar(id,nombre);caja.append(lienzo);
   new IntersectionObserver(([e])=>{v.visible=e.isIntersecting;if(v.visible)arrancar()},{rootMargin:'200px'}).observe(lienzo);
   addEventListener('scroll',()=>{if(v.visible)arrancar()},{passive:true});
+  lienzo.addEventListener('webglcontextrestored',arrancar);
   new ResizeObserver(arrancar).observe(lienzo);
   return{mostrar};
 }
