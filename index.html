@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BB Barber</title>
-<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra los cortes en blanco y negro sobre rojo, una reserva guiada que prepara el mensaje de WhatsApp, productos en 3D que se giran arrastrando y el local. Colores rojo, negro, blanco y azul.">
+<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra un video del corte en blanco y negro sobre rojo, una reserva guiada que prepara el mensaje de WhatsApp, productos en 3D que se giran arrastrando y el local. Colores rojo, negro, blanco y azul.">
 <meta name="description" content="BB Barber, la barbería de Benjamin. Mira los cortes y reserva tu hora por WhatsApp.">
 <meta property="og:title" content="BB Barber">
 <meta property="og:description" content="Mira los cortes de Benjamin y reserva tu hora por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carlos-uiuqo9.github.io/bb-barber-/">
-<meta property="og:image" content="https://carlos-uiuqo9.github.io/bb-barber-/img/portada.jpg">
+<meta property="og:image" content="https://carlos-uiuqo9.github.io/bb-barber-/img/inicio.jpg">
 <link rel="icon" href="img/icono.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,8 +43,9 @@ a{color:inherit}
 .barra nav .cita{background:#fff;color:#000;padding-inline:20px;font-weight:600;border-radius:2px}
 
 .portada{position:relative;background:#c90f1d;color:#fff;overflow:hidden}
-.portada picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
-.portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 68px),800px);padding-block:56px}
+.escena{position:absolute;inset:0}
+.escena img,.escena video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 45%}
+.portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 68px),800px,58vw);padding-block:56px}
 .portada h1{max-width:10.5em}
 .portada p{max-width:34ch;font-size:20px;margin-block:22px 34px}
 
@@ -103,8 +104,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .barra nav a:not(.cita){display:none}
  .portada .caja{min-height:0;height:auto;padding-block:36px 0}
  .portada p{margin-block:14px 24px;font-size:18px}
- .portada picture{display:block;margin-top:-30px}
- .portada picture img{position:static;height:auto;aspect-ratio:1/1;object-position:50% 100%}
+ .escena{position:relative;aspect-ratio:11/12;margin-top:-34px;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+ .escena img,.escena video{object-position:50% 100%}
  .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
  .galeria figure:first-child{grid-column:1/-1}
  .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
@@ -211,7 +212,10 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
     <p>Benjamin atiende solo y con reserva: cada corte lo hace él, de principio a fin.</p>
     <a class="boton" href="#reserva">Reservar hora</a>
   </div>
-  <picture><source media="(max-width:800px)" srcset="img/portada-movil.jpg"><img src="img/portada.jpg" alt="Cliente de perfil con un degradado recién hecho" width="2000" height="1200"></picture>
+  <div class="escena">
+    <picture><source media="(max-width:800px)" srcset="img/inicio-movil.jpg"><img src="img/inicio.jpg" alt="Cliente de espaldas con el degradado recién terminado, sobre manchas de pintura" width="1600" height="960"></picture>
+    <video class="bucle" muted loop autoplay playsinline preload="auto" aria-hidden="true"><source media="(max-width:800px)" src="img/inicio-movil.mp4" type="video/mp4"><source src="img/inicio.mp4" type="video/mp4"></video>
+  </div>
 </section>
 
 <section class="cortes pinta" id="cortes" style="--de:#c90f1d"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(62vw,820px);right:-14%;top:-4%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,900px);left:-18%;bottom:-18%"><div class="caja">
@@ -219,7 +223,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   <div class="galeria">
     <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
     <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
-    <figure><video id="video" src="img/corte.mp4" poster="img/corte-video.jpg" muted loop playsinline preload="metadata" aria-label="Terminación de la nuca, vista de atrás"></video><figcaption>Terminación de nuca</figcaption></figure>
+    <figure><img src="img/retrato.jpg" alt="Degradado liso, visto de lado" loading="lazy"><figcaption>Degradado liso</figcaption></figure>
   </div>
 </div></section>
 
@@ -293,10 +297,10 @@ $('cita').addEventListener('change',armar);
 $('cita').addEventListener('submit',e=>e.preventDefault());
 armar();
 
-// El video corre solo mientras se ve, y queda quieto si la persona prefiere menos movimiento.
-const video=$('video');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)video.controls=true;
-else{const ojo=new IntersectionObserver(([e])=>{e.isIntersecting?video.play().catch(()=>{video.controls=true}):video.pause()},{threshold:.3});ojo.observe(video)}
+// El video de la portada corre mientras se ve, y queda la foto si la persona prefiere menos movimiento.
+const video=document.querySelector('.bucle');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)video.remove();
+else{const ojo=new IntersectionObserver(([e])=>{e.isIntersecting?video.play().catch(()=>{}):video.pause()},{threshold:.1});ojo.observe(video)}
 
 // Los productos 3D se cargan al acercarse a la sección. Si fallan, quedan las fotos.
 const cerca=new IntersectionObserver(async([e])=>{
