@@ -131,11 +131,12 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
     <p class="nota" id="buscaEstado" role="status"></p>
     <ul class="resultados" id="resultados"></ul>
   </section>
+    <a class="boton otro" id="comoCliente" href="#" hidden>Ver la página del cliente</a>
     <button class="boton otro" id="salir" hidden type="button">Quitar el permiso de este equipo</button>
   </div>
 </div>
 </main>
-<footer><div class="caja"><span>BB Barber, atendida por Benjamin</span><a href="politicas.html">Políticas</a></div></footer>
+<footer><div class="caja"><span>BB Barber, atendida por Benjamin</span><a id="entrar" href="#benjamin" hidden>Marcar cortes (Benjamin)</a><a href="politicas.html">Políticas</a></div></footer>
 <script src="js/qrcode.js"></script>
 <script>
 {
@@ -241,7 +242,7 @@ async function identificar(){
   }catch(e){console.warn(e);if(t!==turno)return;fallo=true;if(clave&&clientes.has(tarjeta))registrada=true}
   personas();pintar();
 }
-let registrada=null,fallo=false;const clientes=new Map(),registradas=new Set();
+let permiso='',registrada=null,fallo=false;const clientes=new Map(),registradas=new Set();
 let id='',nombre='',tarjeta='',clave=null,marcas=new Map(),vistos=null,cargada=false,turno=0;
 const dia=f=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date(f));
 const activas=()=>{const nulas=new Set([...marcas.values()].filter(m=>m.tipo==='anula').map(m=>m.ref));
@@ -303,7 +304,7 @@ async function anotar(tipo,ref=''){
 }
 $('marcar').addEventListener('click',()=>anotar(cuenta().juntos>=META?'premio':'corte'));
 $('deshacer').addEventListener('click',()=>{const u=activas().at(-1);if(u)anotar('anula',u._id)});
-$('salir').addEventListener('click',()=>{memoria.sacar('bb-clave');clave=null;clientes.clear();$('busca').value='';$('resultados').replaceChildren();$('identidadNombre').textContent=$('identidadNumero').textContent='';iniciar()});
+$('salir').addEventListener('click',()=>{memoria.sacar('bb-clave');permiso='';clave=null;history.replaceState(null,'',location.pathname);clientes.clear();$('busca').value='';$('resultados').replaceChildren();$('identidadNombre').textContent=$('identidadNumero').textContent='';iniciar()});
 
 const enlace=()=>location.origin+location.pathname+'#'+new URLSearchParams({t:id,n:nombre});
 async function abrir(t,n){
@@ -314,7 +315,7 @@ function mostrar(){
   $('cliente').hidden=!id;$('volver').hidden=!id;$('guardar').hidden=$('guardarNota').hidden=!!clave;$('barbero').hidden=!clave;
   $('izq').hidden=!!clave&&!id;
   $('otra').hidden=!id||!!clave;$('otraTexto').textContent=`¿No eres ${nombre||'esta persona'}?`;
-  $('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id||!clave;
+  $('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=$('comoCliente').hidden=!!id||!clave;$('entrar').hidden=!permiso||!!clave;
   $('titulo').textContent=clave?'Marcar cortes':'Tarjeta de cliente frecuente';
   // Con permiso también se puede crear una tarjeta: Benjamin la hace y el cliente la escanea.
   $('numeroEtiqueta').textContent=clave?'WhatsApp del cliente':'Tu WhatsApp';
@@ -367,12 +368,13 @@ function recordar(t,n){
 }
 const ver=(t,n)=>{location.hash=new URLSearchParams({t,n});scrollTo(0,0)};
 async function iniciar(){
+  // La dirección normal es siempre la del cliente. La de Benjamin sale con su enlace privado, con #benjamin
+  // o al abrir la tarjeta de alguien, y solo si este equipo tiene el permiso.
   const h=new URLSearchParams(location.hash.slice(1)),d=h.get('clave');
-  if(d){
-    history.replaceState(null,'',location.pathname);
-    if(await abrirClave(d))memoria.poner('bb-clave',d);
-    clave=await abrirClave(d);
-  }else if(!clave&&memoria.leer('bb-clave'))clave=await abrirClave(memoria.leer('bb-clave'));
+  if(d&&await abrirClave(d)){permiso=d;memoria.poner('bb-clave',d)}
+  if(d)history.replaceState(null,'',location.pathname+(permiso?'#benjamin':''));
+  permiso||=memoria.leer('bb-clave')||'';
+  clave=permiso&&(d||h.has('benjamin')||h.has('t'))?await abrirClave(permiso):null;
   let t=h.get('t'),n=(h.get('n')||'').slice(0,40);
   if(!/^[\w-]{22}$/.test(t||''))t='';
   if(!t&&!clave&&!h.has('nueva'))({t,n}=guardadas()[0]||{t:'',n:''});
@@ -391,12 +393,12 @@ $('crear').addEventListener('submit',async e=>{
   try{
     const t=await registrar(id||b64(crypto.getRandomValues(new Uint8Array(16))),n,tel);
     if(!t)return aviso(clave?'Ese número ya tiene una tarjeta. Búscala por el número en la pantalla Marcar cortes.':'Ese número ya tiene una tarjeta. Ábrela desde tu chat con Benjamin, o pídele que te la muestre de nuevo.',$('tuNumero'));
-    if(t===id&&!clave)recordar(t,n);if(t===id){nombre=n;registrada=null;mostrar()}else ver(t,n);
+    if(clave){if(t===id){nombre=n;registrada=null;mostrar()}else ver(t,n)}else{id=t;nombre=n;recordar(t,n);await iniciar();scrollTo(0,0)}
   }catch(x){console.warn(x);aviso('No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.')}
   finally{b.disabled=false;if(b.textContent==='Guardando…')b.textContent=antes}
 });
 $('otraBoton').addEventListener('click',()=>{location.hash='nueva'});
-$('volver').addEventListener('click',()=>{location.hash='';scrollTo(0,0)});
+$('volver').addEventListener('click',()=>{location.hash='benjamin';scrollTo(0,0)});
 addEventListener('hashchange',iniciar);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){leer();if(registrada===null||fallo)identificar()}});
 // Mientras el cliente muestra el código, la tarjeta se actualiza sola.
