@@ -10,8 +10,8 @@
 <meta property="og:description" content="Mira los cortes de Benjamin y reserva tu hora por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carlos-uiuqo9.github.io/bb-barber-/">
-<meta property="og:image" content="https://carlos-uiuqo9.github.io/bb-barber-/img/portada-pc.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"BB Barber","description":"Barbería atendida por Benjamin. Cortes y degradados con reserva por WhatsApp.","url":"https://carlos-uiuqo9.github.io/bb-barber-/","image":"https://carlos-uiuqo9.github.io/bb-barber-/img/portada-pc.jpg","logo":"https://carlos-uiuqo9.github.io/bb-barber-/img/logo.jpg","telephone":"+56941156620"}</script>
+<meta property="og:image" content="https://carlos-uiuqo9.github.io/bb-barber-/img/portada.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"BB Barber","description":"Barbería atendida por Benjamin. Cortes y degradados con reserva por WhatsApp.","url":"https://carlos-uiuqo9.github.io/bb-barber-/","image":"https://carlos-uiuqo9.github.io/bb-barber-/img/portada.jpg","logo":"https://carlos-uiuqo9.github.io/bb-barber-/img/logo.jpg","telephone":"+56941156620"}</script>
 <link rel="canonical" href="https://carlos-uiuqo9.github.io/bb-barber-/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icono.jpg">
@@ -48,7 +48,13 @@ a{color:inherit}
 
 .portada{position:relative;background:#c90f1d;color:#fff;overflow:hidden}
 .escena{position:absolute;inset:0}
-.escena picture img{position:absolute;inset:0 0 0 auto;width:auto;max-width:none;height:100%}
+.escena .fondo{position:absolute;top:50%;right:var(--lado);height:135%;width:auto;max-width:none;translate:28% -50%}
+.escena .fondo.n{height:120%;translate:34% -34%}
+/* El cuadro: marco negro con filete dorado, como el espejo del local. */
+.escena{--lado:max(var(--margen),(100% - 92rem)/2 + var(--margen))}
+.cuadro{position:absolute;top:50%;right:var(--lado);height:84%;aspect-ratio:4/5;translate:0 -50%;margin:0;padding:clamp(.8rem,1.15vw,1.5rem);background:#000;box-shadow:0 1.6rem 3rem -.8rem rgb(0 0 0/.6)}
+.cuadro>div{height:100%;padding:clamp(.8rem,1.3vw,1.7rem);background:#fff;outline:.2rem solid #d9a441;box-shadow:inset 0 .35rem .6rem rgb(0 0 0/.35)}
+.cuadro img{display:block;width:100%;height:100%;object-fit:cover}
 .portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 4.25rem),56.25rem,56vw);padding-block:clamp(1.5rem,4.5svh,3.5rem)}
 .portada h1{max-width:7.4em;font-size:clamp(2.5rem,min(6.1vw,14svh),10rem)}
 .portada p{max-width:30ch;font-size:1.375rem;margin-block:1.375rem 2.125rem}
@@ -70,15 +76,37 @@ fieldset{border:0;margin-bottom:1.875rem}
 legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .ops{display:grid;gap:8px}
 .ops.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ops.dias{grid-template-columns:repeat(7,minmax(0,1fr))}
 .ops label{position:relative;display:block;cursor:pointer}
 .ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .ops span{display:flex;height:100%;align-items:center;min-height:3.25rem;padding:0.625rem 1rem;border:1px solid var(--linea);border-radius:2px;line-height:1.25}
-.dias span{flex-direction:column;justify-content:center;padding:0.625rem 2px;font-size:0.875rem;color:var(--gris)}
-.dias b{font-size:1.25rem;font-weight:600;color:#000}
+.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.mes b{font-size:1.5rem;font-weight:600}.mes b::first-letter{text-transform:uppercase}
+.mes div{display:flex;gap:.5rem}
+.mes button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--linea);border-radius:2px;background:#fff;color:#000;cursor:pointer}
+.mes button:hover:not(:disabled){border-color:#000}.mes button:disabled{opacity:.3;cursor:default}
+.mes svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.5}
+.semana,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.semana{padding-block:.5rem;border-bottom:1px solid var(--linea);margin-bottom:.5rem;text-align:center;font-size:.9375rem;color:var(--gris)}
+.dias{grid-auto-rows:clamp(2.9rem,4.4vw,3.6rem)}
+.dias label,.dias i{position:relative;display:grid;place-items:center;font-style:normal;font-size:1.1875rem}
+.dias label{cursor:pointer;font-weight:600}
+.dias i{color:#74777d}
+.dias input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dias span{position:relative;display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;pointer-events:none}
+.dias label:hover span{background:#e6eaf4}
+.dias .hoy{box-shadow:inset 0 0 0 1px #74777d}
+.dias input:checked+span{background:var(--rojo);color:#fff}
+.dias input:checked+span::before{content:"";position:absolute;z-index:-1;inset:-1.15rem;background:url(img/entrada/roja.webp) center/contain;animation:golpe .3s cubic-bezier(.1,.8,.3,1) both}
+.dias input:focus-visible+span{outline:3px solid #0a2f8c;outline-offset:2px}
+.dias{isolation:isolate}
+.leyenda{margin-top:.625rem;font-size:.9375rem;color:var(--gris)}
+.tuhora{margin-top:clamp(2rem,4vw,4rem)}
+.tuhora b{display:block;font-size:clamp(7rem,15vw,17rem);line-height:.8;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.tuhora span{display:block;margin-top:1.5rem;font-size:clamp(1.5rem,2.1vw,2.25rem);font-weight:600;line-height:1.2}
+.tuhora small::first-letter{text-transform:uppercase}
+.tuhora small{display:block;margin-top:.5rem;font-size:1.1875rem}
 .ops label:hover span{border-color:#000}
 .ops input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
-.ops input:checked+span b{color:#fff}
 .ops input:focus-visible+span{outline:3px solid #f0b84a;outline-offset:2px}
 .reserva form .boton{width:100%;background:var(--rojo)}
 .reserva form .boton:hover{background:#a50b17}
@@ -119,13 +147,14 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
  .barra nav a:not(.cita){display:none}
  .portada .caja{min-height:0;height:auto;padding-block:2.25rem 0}
  .portada p{margin-block:0.875rem 1.5rem;font-size:1.125rem}
- .escena{position:relative;aspect-ratio:11/12;margin-top:-34px;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
- .escena picture img{width:100%;object-fit:cover;object-position:50% 100%}
+ .escena{position:relative;padding:2.5rem var(--margen) 3.25rem}
+ .cuadro{position:relative;inset:auto;translate:none;height:auto;width:min(84%,27rem);margin-inline:auto}
+ .escena .fondo,.escena .fondo.n{right:50%;height:112%;translate:50% -50%}
  .vitrina{grid-template-columns:minmax(0,1fr);gap:0}.vitrina .ficha{display:contents}.escenario{height:min(96vw,28.75rem);margin-top:0.75rem}.vitrina .ficha>*{order:1}.vitrina .ficha>h2,.vitrina .ficha>.intro{order:0}.vitrina .ficha h3{margin-top:0.75rem}.vitrina .ficha p{margin-bottom:1.125rem}
  .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 12.8125rem;scroll-snap-align:start}
  .galeria{grid-template-columns:minmax(0,1fr);gap:1.75rem}
  .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
- .ops.dias{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tuhora{display:none}
  .local img{max-height:22.5rem}
 }
 
@@ -227,7 +256,8 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
     <a class="boton" href="#reserva">Reservar hora</a>
   </div>
   <div class="escena">
-    <picture><source media="(max-width:800px)" srcset="img/portada-cel.jpg"><img src="img/portada-pc.jpg" alt="Cliente de perfil con un degradado recién hecho, sobre manchas de pintura" width="2000" height="1500" fetchpriority="high"></picture>
+    <img class="fondo n" src="img/entrada/negra.webp" alt=""><img class="fondo" src="img/entrada/azul.webp" alt="">
+    <figure class="cuadro"><div><img src="img/portada.jpg" alt="Cliente de perfil con un degradado recién hecho, sobre manchas de pintura" width="1120" height="1400" fetchpriority="high"></div></figure>
   </div>
 </section>
 
@@ -240,10 +270,15 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y el momento. Se abre WhatsApp con el mensaje listo y Benjamin te confirma la hora y el precio.</p></div>
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y el momento. Se abre WhatsApp con el mensaje listo y Benjamin te confirma la hora y el precio.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div></div>
   <form id="cita">
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div></fieldset>
-    <fieldset><legend>Día</legend><div class="ops dias" id="diasOps"></div></fieldset>
+    <fieldset><legend>Día</legend>
+      <div class="mes"><b id="mesNombre" aria-live="polite"></b><div><button type="button" id="mesAntes" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" id="mesDespues" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+      <div class="semana" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
+      <div class="dias" id="diasOps"></div>
+      <p class="leyenda">Se reserva desde mañana. <span id="esHoy">El día con círculo es hoy.</span></p>
+    </fieldset>
     <fieldset><legend>Momento</legend><div class="ops dos" id="momentosOps"></div></fieldset>
     <p class="mensaje" id="mensaje" aria-live="polite"></p>
     <a class="boton" id="enviar" href="https://wa.me/56941156620">Continuar en WhatsApp</a>
@@ -281,6 +316,8 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 const TELEFONO='56941156620';
 const CORTES=['Degradado','Degradado con textura','Corte con diseño','Otro corte'];
 const MOMENTOS=['En la mañana','En la tarde'];
+const DIAS_ADELANTE=60; // hasta cuántos días más se puede reservar
+const CERRADO=[]; // días de la semana sin atención: 0 domingo, 1 lunes … 6 sábado. Ejemplo: [0,1]
 
 const $=id=>document.getElementById(id);
 // La entrada se puede saltar con un toque o una tecla.
@@ -292,21 +329,49 @@ function opciones(caja,nombre,lista){
   lista.forEach((o,i)=>{
     const l=document.createElement('label'),e=document.createElement('input'),s=document.createElement('span');
     e.type='radio';e.name=nombre;e.value=o.valor;e.id=nombre+i;e.checked=i===0;
-    if(o.numero){const b=document.createElement('b');b.textContent=o.numero;s.append(o.texto,b)}else s.textContent=o.texto;
+    s.textContent=o.texto;
     l.append(e,s);caja.append(l);
   });
 }
 const simple=t=>({valor:t,texto:t});
-const dias=Array.from({length:7},(_,i)=>{
-  const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);
-  return{valor:d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'}),texto:d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.',''),numero:String(d.getDate())};
-});
+// Calendario: muestra un mes a la vez y recuerda el día elegido al cambiar de mes.
+const masDias=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const hoy=masDias(new Date(),0),ultimo=masDias(hoy,DIAS_ADELANTE);
+const libre=d=>d>hoy&&d<=ultimo&&!CERRADO.includes(d.getDay());
+const largo=d=>d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+let dia=masDias(hoy,1);while(!libre(dia)&&dia<ultimo)dia=masDias(dia,1);
+let mes=new Date(dia.getFullYear(),dia.getMonth(),1,12);
+function calendario(){
+  const a=mes.getFullYear(),m=mes.getMonth(),caja=$('diasOps');
+  $('mesNombre').textContent=mes.toLocaleDateString('es-CL',{month:'long'})+' '+a;
+  $('mesAntes').disabled=mes<=hoy;
+  $('mesDespues').disabled=new Date(a,m+1,1)>ultimo;
+  $('esHoy').hidden=a!==hoy.getFullYear()||m!==hoy.getMonth();
+  caja.replaceChildren();
+  for(let n=1,total=new Date(a,m+1,0).getDate();n<=total;n++){
+    const d=new Date(a,m,n,12),s=document.createElement('span');let c;
+    s.textContent=n;if(+d===+hoy)s.className='hoy';
+    if(libre(d)){
+      c=document.createElement('label');const e=document.createElement('input');
+      e.type='radio';e.name='dia';e.value=+d;e.checked=+d===+dia;e.setAttribute('aria-label',largo(d));c.append(e,s);
+    }else{c=document.createElement('i');c.append(s)}
+    if(n===1)c.style.gridColumnStart=(d.getDay()+6)%7+1;
+    caja.append(c);
+  }
+}
+const mover=n=>{mes=new Date(mes.getFullYear(),mes.getMonth()+n,1,12);calendario()};
+$('mesAntes').addEventListener('click',()=>mover(-1));
+$('mesDespues').addEventListener('click',()=>mover(1));
+$('diasOps').addEventListener('change',e=>{dia=new Date(+e.target.value)});
+calendario();
 opciones($('cortesOps'),'corte',CORTES.map(simple));
-opciones($('diasOps'),'dia',dias);
 opciones($('momentosOps'),'momento',MOMENTOS.map(simple));
 function armar(){
   const f=new FormData($('cita'));
-  const t=`Hola Benjamin, quiero reservar. ${f.get('corte')}, ${f.get('dia')}, ${f.get('momento').toLowerCase()}.`;
+  const t=`Hola Benjamin, quiero reservar. ${f.get('corte')}, ${largo(dia)}, ${f.get('momento').toLowerCase()}.`;
+  $('tuDia').textContent=dia.getDate();
+  $('tuMes').textContent='de '+dia.toLocaleDateString('es-CL',{month:'long'});
+  $('tuCorte').textContent=`${dia.toLocaleDateString('es-CL',{weekday:'long'})} ${f.get('momento').toLowerCase()}, ${f.get('corte').toLowerCase()}`;
   $('mensaje').textContent=`Tu mensaje: “${t}”`;
   $('enviar').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`;
 }
