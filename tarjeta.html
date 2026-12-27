@@ -53,8 +53,13 @@ main{flex:1;padding-block:1rem 3rem}
 .estado{font-weight:600;min-height:1.5em}
 .otra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;margin-top:1.25rem;font-weight:600}
 .otra span{overflow-wrap:anywhere}
-.guardadas ul{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.5rem}
-.guardadas .boton{width:100%;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.resultados{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.resultados:empty{display:none}
+.resultados .boton{width:100%;justify-content:space-between;flex-wrap:wrap;gap:0 1rem;text-align:left;overflow-wrap:anywhere}
+.resultados span{font-weight:400}
+.identidad{display:grid;gap:.125rem;border:2px solid var(--oro);border-radius:.5rem;padding:1rem 1.125rem}
+.identidad b{font-size:1.5rem;line-height:1.25;overflow-wrap:anywhere}
+.identidad a{display:inline-flex;align-items:center;min-height:2.75rem;width:fit-content;font-size:1.25rem}
 .lado{display:grid;gap:2.5rem}
 .panel{display:grid;gap:1rem;justify-items:start}
 .panel>*{width:100%}
@@ -95,6 +100,8 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
   <div class="lado">
   <section class="panel" id="barbero" hidden>
     <h2 id="barberoTitulo"></h2>
+    <div class="identidad" id="identidad" hidden><p class="nota" id="identidadTexto"></p><b id="identidadNombre"></b><a id="identidadNumero" target="_blank" rel="noopener"></a></div>
+    <p class="aviso" id="repetida"></p>
     <p id="barberoTexto"></p>
     <button class="boton" id="marcar" type="button"></button>
     <button class="boton otro" id="deshacer" type="button">Deshacer la última marca</button>
@@ -104,10 +111,12 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
 
   <form class="panel" id="crear" hidden>
     <h2 id="crearTitulo"></h2>
+    <p id="crearTexto"></p>
     <div><label for="tuNombre" id="crearEtiqueta"></label><input id="tuNombre" autocomplete="name" maxlength="40" aria-describedby="falta"></div>
+    <div><label for="tuNumero" id="numeroEtiqueta"></label><input id="tuNumero" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+56 9 1234 5678" aria-describedby="falta crearNota"></div>
     <p class="aviso" id="falta" role="alert"></p>
     <button class="boton" id="crearBoton"></button>
-    <p class="nota" id="crearNota">Tu nombre queda en tu celular y en el enlace de tu tarjeta. En la página solo se guardan las fechas de tus cortes.</p>
+    <p class="nota" id="crearNota">Es una tarjeta por número. Solo Benjamin puede ver tu nombre y tu número, para confirmar que la tarjeta es tuya. Más detalles en las <a href="politicas.html">políticas</a>.</p>
   </form>
 
   <section class="panel" id="cliente" hidden>
@@ -116,7 +125,12 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
     <a class="boton" id="guardar" target="_blank" rel="noopener">Guardar por WhatsApp</a>
     <p class="nota" id="guardarNota">Envíale la tarjeta a Benjamin para no perderla. Desde ese chat la puedes abrir cuando quieras.</p>
   </section>
-    <div class="guardadas" id="guardadas" hidden><h2>Otras tarjetas en este equipo</h2><ul id="guardadasLista"></ul></div>
+  <section class="panel" id="buscar" hidden>
+    <h2>Buscar a un cliente</h2>
+    <div><label for="busca">Nombre o número</label><input id="busca" type="search" autocomplete="off"></div>
+    <p class="nota" id="buscaEstado" role="status"></p>
+    <ul class="resultados" id="resultados"></ul>
+  </section>
     <button class="boton otro" id="salir" hidden type="button">Quitar el permiso de este equipo</button>
   </div>
 </div>
@@ -131,6 +145,8 @@ const TELEFONO='56941156620';
 const AGENDA='ba13a662-7195-45da-823e-865516560cd1'; // identificador público del proyecto "BB Barber agenda" en Wix
 // Cada marca va firmada con la clave que solo está en el enlace privado de Benjamin. Con esta clave pública
 // se comprueba la firma: una marca agregada por otra persona no se cuenta.
+// El nombre y el número se guardan cifrados con CIFRA: solo se pueden leer con el enlace privado de Benjamin.
+const CIFRA={"x":"UJi51JjeGNevVG6sqXZS08tcidg7D8sAH4qrM0wLRPs","y":"azdWIoD3KVYlMikzu6IScJGkwGDq0GP1G_0U1kZBQ0U"};
 const PUBLICA={"x":"6fZnhiCM_bup6fvwp1AdOaZDycXQ5u4iRxNhRlb9JMc","y":"ZhVHcuT5-iwtBTL53tFOWCpAWCosmpX4z-9kUM83PUU"};
 
 const $=id=>document.getElementById(id),alg={name:'ECDSA',namedCurve:'P-256'},hash={name:'ECDSA',hash:'SHA-256'},txt=new TextEncoder();
@@ -140,25 +156,92 @@ const memoria={leer(k){try{return localStorage.getItem(k)}catch{return null}},po
 const jwk={kty:'EC',crv:'P-256',...PUBLICA};
 const publica=crypto.subtle.importKey('jwk',jwk,alg,false,['verify']);
 const texto=m=>txt.encode([m.tarjeta,m._id,m.tipo,m.ref||'',m.fecha].join('|'));
+const sha=async t=>b64(await crypto.subtle.digest('SHA-256',txt.encode(t)));
+const dh={name:'ECDH',namedCurve:'P-256'},jwkCifra={kty:'EC',crv:'P-256',...CIFRA};
 async function abrirClave(d){
   try{
-    const k=await crypto.subtle.importKey('jwk',{...jwk,d},alg,false,['sign']),p=txt.encode('prueba');
-    return await crypto.subtle.verify(hash,await publica,await crypto.subtle.sign(hash,k,p),p)?k:null;
+    const firma=await crypto.subtle.importKey('jwk',{...jwk,d},alg,false,['sign']),p=txt.encode('prueba');
+    if(!await crypto.subtle.verify(hash,await publica,await crypto.subtle.sign(hash,firma,p),p))return null;
+    return{firma,lector:await crypto.subtle.importKey('jwk',{...jwkCifra,d:await sha('cifrado|'+d)},dh,false,['deriveBits'])};
   }catch{return null}
 }
+async function llave(privada,ajena,uso){
+  const bits=await crypto.subtle.deriveBits({name:'ECDH',public:ajena},privada,256);
+  return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',bits),'AES-GCM',false,[uso]);
+}
+async function cifrar(datos,huella){
+  const par=await crypto.subtle.generateKey(dh,true,['deriveBits']),iv=crypto.getRandomValues(new Uint8Array(12));
+  const k=await llave(par.privateKey,await crypto.subtle.importKey('jwk',jwkCifra,dh,false,[]),'encrypt');
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:txt.encode(huella)},k,txt.encode(JSON.stringify(datos)));
+  return[await crypto.subtle.exportKey('raw',par.publicKey),iv,c].map(b64).join('.');
+}
+async function descifrar(texto,huella,lector){
+  const[e,iv,c]=texto.split('.').map(des),k=await llave(lector,await crypto.subtle.importKey('raw',e,dh,false,[]),'decrypt');
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:txt.encode(huella)},k,c)));
+}
+// Celulares de Chile con o sin +56; los de otro país, con + y su código.
+function numero(v){
+  const d=v.replace(/\D/g,'');
+  if(/^9\d{8}$/.test(d))return'56'+d;
+  if(/^569\d{8}$/.test(d))return d;
+  return v.trim().startsWith('+')&&!d.startsWith('56')&&/^[1-9]\d{7,14}$/.test(d)?d:'';
+}
+const lindo=t=>/^569\d{8}$/.test(t)?`+56 9 ${t.slice(3,7)} ${t.slice(7)}`:'+'+t;
 
 let pase='',vence=0;
-async function wix(ruta,datos){
+async function wix(ruta,datos,coleccion='Timbres'){
   const pedir=(r,d,h)=>fetch('https://www.wixapis.com/'+r,{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify(d)});
   if(Date.now()>vence){
     const r=await pedir('oauth2/token',{clientId:AGENDA,grantType:'anonymous'});if(!r.ok)throw Error('pase '+r.status);
     const x=await r.json();pase=x.access_token;vence=Date.now()+(x.expires_in-120)*1e3;
   }
-  const r=await pedir('wix-data/v2/items'+ruta,{dataCollectionId:'Timbres',...datos},{Authorization:pase});
-  if(!r.ok)throw Error('timbres '+r.status);
+  const r=await pedir('wix-data/v2/items'+ruta,{dataCollectionId:coleccion,...datos},{Authorization:pase});
+  if(!r.ok)throw Object.assign(Error(coleccion+' '+r.status),{estado:r.status});
   return r.json();
 }
 
+// Responde false si ya existía una fila con ese identificador.
+async function agregar(coleccion,_id,data){
+  try{await wix('',{dataItem:{id:_id,data:{_id,...data}}},coleccion);return true}catch(e){if(e.estado===409)return false;throw e}
+}
+// Una tarjeta por número. La colección Numeros no la puede leer nadie desde la página: solo avisa si el número ya está.
+async function registrar(t,n,tel){
+  const k=await crypto.subtle.importKey('raw',txt.encode(tel),'PBKDF2',false,['deriveBits']);
+  const usado=b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:txt.encode('bb-barber tarjeta'),iterations:200000},k,256));
+  // Si se corta la conexión a medias, el siguiente intento con el mismo número sigue donde quedó.
+  let p=null;try{p=JSON.parse(memoria.leer('bb-pendiente'))}catch{}
+  const sigue=p&&p.tel===tel&&(!id||p.t===t);if(sigue)t=p.t;
+  memoria.poner('bb-pendiente',JSON.stringify({t,tel}));
+  if(!await agregar('Numeros',usado,{fecha:new Date().toISOString()})&&!sigue){memoria.sacar('bb-pendiente');return''}
+  const huella=await sha(t);
+  await agregar('Clientes',huella,{datos:await cifrar({t,n,tel},huella)});
+  memoria.sacar('bb-pendiente');registradas.add(huella);
+  clientes.set(huella,{t,n,tel,creada:new Date().toISOString()});
+  return t;
+}
+// Solo en el equipo de Benjamin: lee y descifra a los clientes.
+async function cargarClientes(){
+  for(let offset=0;;offset+=500){
+    const r=await wix('/query',{query:{sort:[{fieldName:'_id',order:'ASC'}],paging:{limit:500,offset}}},'Clientes');
+    await Promise.all(r.dataItems.map(async({data:c})=>{
+      if(clientes.has(c._id)||!clave)return;
+      try{const x=await descifrar(c.datos,c._id,clave.lector);if(await sha(x.t)===c._id)clientes.set(c._id,{t:x.t,n:String(x.n),tel:String(x.tel),creada:c._createdDate?.$date||c._createdDate||''})}catch{}
+    }));
+    if(r.dataItems.length<500)break;
+  }
+}
+async function identificar(){
+  const t=turno;
+  try{
+    if(clave){await cargarClientes();if(t!==turno)return;registrada=clientes.has(tarjeta)}
+    else if(id&&!registrada){
+      const si=registradas.has(tarjeta)||(await wix('/query',{query:{filter:{_id:tarjeta},paging:{limit:1}}},'Clientes')).dataItems.length>0;
+      if(t!==turno)return;registrada=si}
+    fallo=false;
+  }catch(e){console.warn(e);if(t!==turno)return;fallo=true;if(clave&&clientes.has(tarjeta))registrada=true}
+  personas();pintar();
+}
+let registrada=null,fallo=false;const clientes=new Map(),registradas=new Set();
 let id='',nombre='',tarjeta='',clave=null,marcas=new Map(),vistos=null,cargada=false,turno=0;
 const dia=f=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date(f));
 const activas=()=>{const nulas=new Set([...marcas.values()].filter(m=>m.tipo==='anula').map(m=>m.ref));
@@ -198,9 +281,9 @@ function pintar(){
   vistos=juntos;
   const f=META-juntos;
   $('estado').textContent=listo?'¡Tarjeta completa! El próximo corte es gratis.':`${juntos===1?'Llevas 1 corte':`Llevas ${juntos} cortes`}. ${f===1?'Falta 1':`Faltan ${f}`} para el gratis.`;
-  $('marcar').textContent=listo?'Entregar el corte gratis':ultimo&&dia(ultimo.fecha)===dia(Date.now())?'Marcar otro corte hoy':'Marcar un corte';
+  $('marcar').textContent=listo?(registrada?'Es la misma persona: entregar el corte gratis':'Entregar el corte gratis'):ultimo&&dia(ultimo.fecha)===dia(Date.now())?'Marcar otro corte hoy':'Marcar un corte';
   $('barberoTexto').textContent=ultimo?'Último corte marcado: '+new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ultimo.fecha))+'.':'Todavía no tiene cortes marcados.';
-  $('deshacer').hidden=!hay;botones(false);
+  $('deshacer').hidden=!hay;botones(false);if(listo&&!registrada)$('marcar').disabled=true;
 }
 const botones=v=>{$('marcar').disabled=$('deshacer').disabled=v};
 
@@ -208,38 +291,35 @@ async function anotar(tipo,ref=''){
   botones(true);$('error').textContent='';
   const m={_id:crypto.randomUUID(),tarjeta,tipo,ref,fecha:new Date().toISOString()};
   try{
-    m.firma=b64(await crypto.subtle.sign(hash,clave,texto(m)));
+    m.firma=b64(await crypto.subtle.sign(hash,clave.firma,texto(m)));
     await wix('',{dataItem:{id:m._id,data:m}});
     marcas.set(m._id,m);pintar();
   }catch(e){
     // Puede haberse guardado aunque falle la respuesta: se vuelve a leer antes de permitir otro intento.
     console.warn(e);await leer();
     if(!marcas.has(m._id))$('error').textContent='No se pudo guardar. Revisa la conexión y los cortes antes de intentarlo de nuevo.';
-    botones(false);
+    pintar();
   }
 }
 $('marcar').addEventListener('click',()=>anotar(cuenta().juntos>=META?'premio':'corte'));
 $('deshacer').addEventListener('click',()=>{const u=activas().at(-1);if(u)anotar('anula',u._id)});
-$('salir').addEventListener('click',()=>{memoria.sacar('bb-clave');clave=null;iniciar()});
+$('salir').addEventListener('click',()=>{memoria.sacar('bb-clave');clave=null;clientes.clear();$('busca').value='';$('resultados').replaceChildren();$('identidadNombre').textContent=$('identidadNumero').textContent='';iniciar()});
 
 const enlace=()=>location.origin+location.pathname+'#'+new URLSearchParams({t:id,n:nombre});
 async function abrir(t,n){
-  turno++;id=t;nombre=n;marcas=new Map();vistos=null;cargada=false;
-  tarjeta=b64(await crypto.subtle.digest('SHA-256',txt.encode(id))); // en la base va solo esta huella, no el código de la tarjeta
+  turno++;id=t;nombre=n;marcas=new Map();vistos=null;cargada=false;registrada=null;
+  tarjeta=await sha(id); // en la base va solo esta huella, no el código de la tarjeta
 }
 function mostrar(){
-  $('crear').hidden=!!id;$('cliente').hidden=!id;$('volver').hidden=!id;$('guardar').hidden=$('guardarNota').hidden=!!clave;$('barbero').hidden=!clave;
+  $('cliente').hidden=!id;$('volver').hidden=!id;$('guardar').hidden=$('guardarNota').hidden=!!clave;$('barbero').hidden=!clave;
   $('izq').hidden=!!clave&&!id;
   $('otra').hidden=!id||!!clave;$('otraTexto').textContent=`¿No eres ${nombre||'esta persona'}?`;
-  const otras=clave?[]:guardadas().filter(c=>c.t!==id);$('guardadas').hidden=!otras.length;
-  $('guardadasLista').replaceChildren(...otras.map(c=>{const li=document.createElement('li'),b=document.createElement('button');
-    b.type='button';b.className='boton otro';b.textContent=c.n||'Tarjeta sin nombre';b.addEventListener('click',()=>{ver(c.t,c.n)});li.append(b);return li}));$('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id||!clave;
+  $('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id||!clave;
   $('titulo').textContent=clave?'Marcar cortes':'Tarjeta de cliente frecuente';
   // Con permiso también se puede crear una tarjeta: Benjamin la hace y el cliente la escanea.
-  $('crearTitulo').textContent=clave?'Crear la tarjeta de un cliente':'Crea tu tarjeta';
+  $('numeroEtiqueta').textContent=clave?'WhatsApp del cliente':'Tu WhatsApp';
   $('crearEtiqueta').textContent=clave?'Nombre del cliente':'Tu nombre';
-  $('crearBoton').textContent=clave?'Crear tarjeta':'Crear mi tarjeta';
-  $('crearNota').hidden=!!clave;
+  $('crearNota').hidden=!!clave;$('falta').textContent='';$('tuNumero').value='';$('tuNombre').value=id?nombre:'';
   $('qrTitulo').textContent=clave?'El cliente escanea este código para tener la tarjeta en su celular':'Muestra este código después de tu corte';
   if(id){const q=qrcode(0,'M');q.addData(enlace());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true,title:'Código de la tarjeta'})}
   if(clave){
@@ -248,9 +328,35 @@ function mostrar(){
   }else if(id){
     $('guardar').href=`https://api.whatsapp.com/send?phone=${TELEFONO}&text=${encodeURIComponent(`¡Hola Benjamin! 👋 Esta es mi tarjeta de cliente frecuente 💈\n\n👤 *Nombre:* ${nombre.replace(/[*_~`]/g,'')}\n${enlace()}`)}`;
   }
-  $('promo').textContent=PROMO;pintar();leer();
+  $('promo').textContent=PROMO;personas();pintar();leer();identificar();
 }
-// Un equipo puede tener varias tarjetas: la primera de la lista es la que se abre sola. Crear otra no borra las anteriores.
+// Lo que depende de saber de quién es la tarjeta.
+function personas(){
+  const falta=!!id&&registrada===false,c=clave&&id?clientes.get(tarjeta):null;
+  $('crear').hidden=!!id&&!falta;
+  $('crearTitulo').textContent=falta?(clave?'Agregar el número del cliente':'Agrega tu WhatsApp'):clave?'Crear la tarjeta de un cliente':'Crea tu tarjeta';
+  $('crearTexto').textContent=falta?(clave?'Esta tarjeta se creó sin número. Sin él no se puede entregar el corte gratis.':'Lo necesitas para recibir tu corte gratis.'):'';$('crearTexto').hidden=!falta;
+  $('crearBoton').textContent=falta?'Guardar número':clave?'Crear tarjeta':'Crear mi tarjeta';
+  $('identidad').hidden=!c;$('repetida').textContent='';$('buscar').hidden=!clave||!!id;
+  if(c){
+    $('barberoTitulo').textContent='Confirma que es esta persona';
+    $('identidadTexto').textContent='Tarjeta de';$('identidadNombre').textContent=c.n;
+    $('identidadNumero').textContent=lindo(c.tel);$('identidadNumero').href='https://wa.me/'+c.tel;
+    nombre=c.n;
+    const otra=[...clientes].find(([h,x])=>h!==tarjeta&&x.tel===c.tel&&x.creada<c.creada);
+    if(otra)$('repetida').textContent=`Ojo: este número ya tenía otra tarjeta, a nombre de ${otra[1].n}.`;
+  }else if(clave&&id&&fallo)$('repetida').textContent='No se pudo comprobar de quién es la tarjeta. Revisa la conexión y vuelve a abrirla.';
+  if(clave&&!id)listar();
+}
+function listar(){
+  const q=$('busca').value.trim().toLowerCase(),limpio=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),d=q.replace(/\D/g,'');
+  const l=[...clientes.values()].filter(c=>!q||limpio(c.n).includes(limpio(q))||d.length>2&&c.tel.includes(d)).sort((a,b)=>a.n.localeCompare(b.n,'es'));
+  $('buscaEstado').textContent=fallo?'No se pudieron cargar los clientes. Revisa tu conexión.':registrada===null?'Cargando los clientes…':!clientes.size?'Todavía no hay clientes con número.':!l.length?'No hay clientes con ese nombre o número.':l.length>20?`${l.length} clientes. Escribe para encontrar a uno.`:'';
+  $('resultados').replaceChildren(...l.slice(0,20).map(c=>{const li=document.createElement('li'),b=document.createElement('button'),t=document.createElement('span');
+    b.type='button';b.className='boton otro';t.textContent=lindo(c.tel);b.append(c.n,t);b.addEventListener('click',()=>ver(c.t,c.n));li.append(b);return li}));
+}
+$('busca').addEventListener('input',listar);
+// Un equipo puede tener varias tarjetas: la primera de la lista es la que se abre sola. Las demás no se muestran, para que nadie use la de otro.
 function guardadas(){
   try{const l=JSON.parse(memoria.leer('bb-tarjetas'));if(Array.isArray(l))return l;const u=JSON.parse(memoria.leer('bb-tarjeta'));return u?[u]:[]}catch{return[]}
 }
@@ -271,21 +377,28 @@ async function iniciar(){
   if(!/^[\w-]{22}$/.test(t||''))t='';
   if(!t&&!clave&&!h.has('nueva'))({t,n}=guardadas()[0]||{t:'',n:''});
   if(t){await abrir(t,n);if(!clave)recordar(t,n)}
-  else{turno++;id=nombre='';marcas=new Map();vistos=null;cargada=false}
+  else{turno++;id=nombre=tarjeta='';registrada=null;marcas=new Map();vistos=null;cargada=false}
   mostrar();
   if(h.has('nueva')&&!clave){$('tuNombre').focus({preventScroll:true});$('crear').scrollIntoView({block:'center'})}
 }
-$('crear').addEventListener('submit',e=>{
-  e.preventDefault();const n=$('tuNombre').value.trim().replace(/\s+/g,' ');
-  if(n.length<2){$('falta').textContent='Escribe el nombre para crear la tarjeta.';$('tuNombre').focus();return}
-  $('falta').textContent='';
-  const t=b64(crypto.getRandomValues(new Uint8Array(16)));
-  $('tuNombre').value='';ver(t,n);
+$('crear').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=$('tuNombre').value.trim().replace(/\s+/g,' '),tel=numero($('tuNumero').value),b=$('crearBoton');
+  const aviso=(m,campo)=>{$('falta').textContent=m;campo?.focus()};
+  if(n.length<2)return aviso('Escribe el nombre.',$('tuNombre'));
+  if(!tel)return aviso('Escribe un celular válido, por ejemplo +56 9 1234 5678.',$('tuNumero'));
+  aviso('');b.disabled=true;const antes=b.textContent;b.textContent='Guardando…';
+  try{
+    const t=await registrar(id||b64(crypto.getRandomValues(new Uint8Array(16))),n,tel);
+    if(!t)return aviso(clave?'Ese número ya tiene una tarjeta. Búscala por el número en la pantalla Marcar cortes.':'Ese número ya tiene una tarjeta. Ábrela desde tu chat con Benjamin, o pídele que te la muestre de nuevo.',$('tuNumero'));
+    if(t===id&&!clave)recordar(t,n);if(t===id){nombre=n;registrada=null;mostrar()}else ver(t,n);
+  }catch(x){console.warn(x);aviso('No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.')}
+  finally{b.disabled=false;if(b.textContent==='Guardando…')b.textContent=antes}
 });
 $('otraBoton').addEventListener('click',()=>{location.hash='nueva'});
 $('volver').addEventListener('click',()=>{location.hash='';scrollTo(0,0)});
 addEventListener('hashchange',iniciar);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)leer()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){leer();if(registrada===null||fallo)identificar()}});
 // Mientras el cliente muestra el código, la tarjeta se actualiza sola.
 let vueltas=0;setInterval(()=>{if(id&&!clave&&!document.hidden&&vueltas++<100)leer()},6000);
 iniciar();
