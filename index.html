@@ -116,6 +116,8 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .vitrina{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.25rem,4vw,4rem);align-items:center}
 .vitrina .ficha h3{font-size:clamp(1.6875rem,3vw,2.5rem);font-stretch:112%;letter-spacing:-.02em;line-height:1.08;margin-top:clamp(1.75rem,4vw,3.5rem)}
 .vitrina .ficha p{margin-block:0.625rem 1.75rem;font-size:1.1875rem;color:var(--gris)}
+.vitrina .ficha #pDetalle{margin-bottom:0}
+.vitrina .ficha .precio{margin-block:.875rem 1.625rem;font-size:clamp(2.75rem,4.6vw,4.75rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--rojo)}
 .vitrina .ficha .intro{margin:1.125rem 0 0;color:#000;max-width:36ch}
 .escenario{order:0;position:relative;height:clamp(22.5rem,48vw,38.75rem)}
 .escenario .golpeada{position:absolute;left:50%;top:50%;width:min(135%,53.75rem);max-width:none;height:auto;translate:-50% -50%;pointer-events:none}
@@ -126,6 +128,7 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .elige button{display:flex;align-items:center;gap:0.875rem;width:100%;min-height:5.25rem;padding:8px 0.875rem 8px 8px;background:#fff;color:#000;border:1px solid var(--linea);border-radius:2px;font:500 1rem/1.25 Archivo,"Helvetica Neue",Arial,sans-serif;text-align:left;cursor:pointer}
 .elige button:hover{border-color:#000}
 .elige button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+.elige b{font-weight:500}.elige i{display:block;margin-top:.25rem;font-style:normal;font-weight:700}
 .elige img{width:3.75rem;height:4.1875rem;object-fit:cover;flex:none}
 .lente{position:absolute;z-index:3;width:clamp(9.375rem,16vw,13.75rem);aspect-ratio:1;border-radius:50%;border:3px solid #f01a28;box-shadow:0 0.625rem 2.125rem rgba(0,0,0,.55);background-repeat:no-repeat;pointer-events:none;translate:-50% -50%;scale:0;transition:scale .18s}
 .lente.ve{scale:1}
@@ -287,16 +290,16 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 <section class="productos pinta" id="productos" style="--de:var(--azul);--corre:-900px"><div class="caja">
   <div class="vitrina">
     <div class="ficha"><h2>Para mantener el corte</h2><p class="intro">Los mismos productos que ves en el local. <span id="gira" hidden>Arrastra el envase para girarlo.</span></p>
-      <div aria-live="polite"><h3 id="pNombre">Cera Obopekal Red</h3><p id="pDetalle">Cera para el pelo, 200 ml</p></div>
-      <a class="boton" id="pPedir" href="https://wa.me/56941156620">Preguntar precio</a></div>
+      <div aria-live="polite"><h3 id="pNombre">Cera Obopekal Red</h3><p id="pDetalle">Cera para el pelo, 200 ml</p><p class="precio" id="pPrecio">$6.000</p></div>
+      <a class="boton" id="pPedir" href="https://wa.me/56941156620">Pedir por WhatsApp</a></div>
     <div class="escenario" id="escenario"><img class="golpeada" id="pMancha" src="img/entrada/negra.webp" alt=""><img class="foto" id="pFoto" src="img/cera-roja.jpg" alt="Cera Obopekal Red"></div>
   </div>
   <ul class="elige" id="elige">
-    <li><button type="button" data-modelo="roja" aria-pressed="true"><img src="img/cera-roja.jpg" alt="" loading="lazy">Cera Obopekal Red</button></li>
-    <li><button type="button" data-modelo="negra" aria-pressed="false"><img src="img/cera-negra.jpg" alt="" loading="lazy">Cera Obopekal Black</button></li>
-    <li><button type="button" data-modelo="fibra" aria-pressed="false"><img src="img/cera-fibra.jpg" alt="" loading="lazy">Cera Obopekal Fiber</button></li>
-    <li><button type="button" data-modelo="polvo" aria-pressed="false"><img src="img/polvo.jpg" alt="" loading="lazy">Polvo Rocco Volume</button></li>
-    <li><button type="button" data-modelo="bebida" aria-pressed="false"><img src="img/bebida.jpg" alt="" loading="lazy">Score Gorilla</button></li>
+    <li><button type="button" data-modelo="roja" aria-pressed="true"><img src="img/cera-roja.jpg" alt="" loading="lazy"><span><b>Cera Obopekal Red</b></span></button></li>
+    <li><button type="button" data-modelo="negra" aria-pressed="false"><img src="img/cera-negra.jpg" alt="" loading="lazy"><span><b>Cera Obopekal Black</b></span></button></li>
+    <li><button type="button" data-modelo="fibra" aria-pressed="false"><img src="img/cera-fibra.jpg" alt="" loading="lazy"><span><b>Cera Obopekal Fiber</b></span></button></li>
+    <li><button type="button" data-modelo="polvo" aria-pressed="false"><img src="img/polvo.jpg" alt="" loading="lazy"><span><b>Polvo Rocco Volume</b></span></button></li>
+    <li><button type="button" data-modelo="bebida" aria-pressed="false"><img src="img/bebida.jpg" alt="" loading="lazy"><span><b>Score Gorilla</b></span></button></li>
   </ul>
 </div></section>
 
@@ -377,21 +380,23 @@ $('cita').addEventListener('change',armar);
 $('cita').addEventListener('submit',e=>e.preventDefault());
 armar();
 
-// Vitrina: para cambiar un producto, edita su detalle y su mancha aquí.
+// Vitrina: para cambiar un producto, edita su precio (en pesos), su detalle y su mancha aquí.
 const PRODUCTOS={
-  roja:{detalle:'Cera para el pelo, 200 ml',mancha:'entrada/negra.webp'},
-  negra:{detalle:'Cera para el pelo, 200 ml',mancha:'entrada/roja.webp'},
-  fibra:{detalle:'Cera de fibra para el pelo, 200 ml',mancha:'entrada/azul.webp'},
-  polvo:{detalle:'Polvo de volumen y textura, 0,5 oz',mancha:'entrada/roja.webp'},
-  bebida:{detalle:'Bebida energética, sabor guaraná',mancha:'entrada/azul.webp'}
+  roja:{precio:6000,detalle:'Cera para el pelo, 200 ml',mancha:'entrada/negra.webp'},
+  negra:{precio:6000,detalle:'Cera para el pelo, 200 ml',mancha:'entrada/roja.webp'},
+  fibra:{precio:6000,detalle:'Cera de fibra para el pelo, 200 ml',mancha:'entrada/azul.webp'},
+  polvo:{precio:5000,detalle:'Polvo de volumen y textura, 0,5 oz',mancha:'entrada/roja.webp'},
+  bebida:{precio:1200,detalle:'Bebida energética, sabor guaraná',mancha:'entrada/azul.webp'}
 };
 const calma=matchMedia('(prefers-reduced-motion:reduce)').matches,botones=[...$('elige').querySelectorAll('button')];
+const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+for(const b of botones){const i=document.createElement('i');i.textContent=pesos(PRODUCTOS[b.dataset.modelo].precio);b.querySelector('span').append(i)}
 let elegido='roja',vitrina=null;
 function mostrar(id){
-  const p=PRODUCTOS[id],b=botones.find(b=>b.dataset.modelo===id),nombre=b.textContent.trim();
+  const p=PRODUCTOS[id],b=botones.find(b=>b.dataset.modelo===id),nombre=b.querySelector('b').textContent,precio=pesos(p.precio);
   elegido=id;botones.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  $('pNombre').textContent=nombre;$('pDetalle').textContent=p.detalle;
-  $('pPedir').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(`Hola Benjamin, ¿tienes ${nombre} y cuánto cuesta?`)}`;
+  $('pNombre').textContent=nombre;$('pDetalle').textContent=p.detalle;$('pPrecio').textContent=precio;
+  $('pPedir').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(`Hola Benjamin, quiero comprar ${nombre} (${precio}). ¿Te queda?`)}`;
   $('pMancha').src='img/'+p.mancha;
   if(!calma)$('pMancha').animate([{transform:'scale(.15)',opacity:0},{opacity:1,offset:.4},{transform:'scale(1.05)',offset:.7},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.1,.8,.3,1)'});
   if(vitrina)vitrina.mostrar(id,nombre);else{$('pFoto').src=b.querySelector('img').src;$('pFoto').alt=nombre}
