@@ -22,7 +22,7 @@
 html{font-size:clamp(100%,.62vw + 9px,190%)}
 :root{color-scheme:light;--rojo:#c90f1d;--negro:#000;--blanco:#fff;--azul:#0a2f8c;--gris:#55585e;--linea:#d5d6d9;--margen:clamp(1.25rem,4.5vw,4rem);--aire:clamp(4rem,9vw,8rem)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:4.75rem}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--blanco);color:var(--negro);font:400 1.0625rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,fieldset{margin:0;padding:0}
 h1,h2{font-weight:600;font-stretch:112%;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
@@ -37,14 +37,35 @@ a{color:inherit}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:3.375rem;padding:0.75rem 1.75rem;background:var(--negro);color:#fff;font-weight:600;font-size:1.0625rem;text-decoration:none;border:0;border-radius:2px;transition:background-color .15s}
 .boton:hover{background:#2a2a2c}
 
-.barra{position:sticky;top:0;z-index:5;background:var(--negro);color:#fff}
-.barra .caja{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;height:4.25rem}
-.marca{display:flex;align-items:center;gap:0.75rem;text-decoration:none;font-weight:600;font-size:1.125rem}
-.marca img{width:3.125rem;height:3.125rem;border-radius:50%}
-.barra nav{display:flex;align-items:center;gap:1.875rem}
-.barra nav a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-size:1rem}
-.barra nav a:hover{text-decoration:underline;text-underline-offset:6px}
-.barra nav .cita{background:#fff;color:#000;padding-inline:1.25rem;font-weight:600;border-radius:2px}
+.barra{position:sticky;top:0;z-index:5;background:var(--negro);color:#fff;transition:margin-bottom .25s}
+.barra::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:1.5rem;background:#000;pointer-events:none;transition:height .25s;
+ -webkit-mask:url(img/pintura/borde.webp) -640px 0/auto 100% repeat-x;mask:url(img/pintura/borde.webp) -640px 0/auto 100% repeat-x}
+.barra .caja{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;height:5.75rem;transition:height .25s}
+.marca{display:flex;align-items:center;gap:1.125rem;text-decoration:none}
+.marca img{flex:none;width:7.25rem;height:7.25rem;margin-block:.375rem -1.5rem;border-radius:50%;box-shadow:0 0 0 .25rem #000;transition:width .25s,height .25s,margin .25s,rotate .5s}
+.marca:hover img{rotate:-10deg}
+.marca b{display:block;font-size:1.75rem;font-weight:700;font-stretch:125%;letter-spacing:-.02em;line-height:1}
+.marca small{display:block;margin-top:.4rem;font-size:.9375rem;color:#c9cbd0}
+.barra nav{display:flex;align-items:center;gap:clamp(1.25rem,2.4vw,2.75rem)}
+.barra nav a{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-size:1.1875rem;font-weight:600}
+/* pincelada roja bajo la sección que se está viendo */
+.barra nav a:not(.cita)::after{content:"";position:absolute;z-index:-1;inset:auto -.6rem .1rem;height:.95rem;scale:0 1;transform-origin:left;transition:scale .25s cubic-bezier(.2,.8,.2,1);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath fill='%23c90f1d' d='M3 15 14 9l-9-2 40-3 60-2 52 1 38 3-12 2 13 3-19 2 14 4-24 1 8 4-40 1-46 2-52-1 14-2-38-1 11-3-24-1z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.barra nav a:hover::after,.barra nav a[aria-current]::after{scale:1 1}
+.barra nav .cita{background:var(--rojo);color:#fff;min-height:3.25rem;padding-inline:1.75rem;border-radius:2px;transition:background-color .15s,color .15s}
+.barra nav .cita:hover{background:#fff;color:#000}
+/* al bajar, la barra se achica sin mover el contenido */
+.barra.chica{margin-bottom:1.25rem}
+.barra.chica::after{height:.8rem}
+.barra.chica .caja{height:4.5rem}
+.barra.chica .marca img{width:4.5rem;height:4.5rem;margin-block:.25rem -.625rem}
+@media(max-width:800px){
+ .barra .caja,.barra.chica .caja{height:4.5rem}.barra.chica{margin-bottom:0}.barra::after{height:1rem}
+ .marca{gap:.75rem}.marca img{width:5.25rem;height:5.25rem;margin-block:.25rem -.875rem}.marca b{font-size:1.3125rem}.marca small{font-size:.8125rem;margin-top:.25rem}
+ .barra nav .cita{min-height:2.875rem;padding-inline:1.125rem;font-size:1.0625rem}
+}
+@media(max-width:380px){.marca img,.barra.chica .marca img{width:4rem;height:4rem}.marca b{font-size:1.0625rem;white-space:nowrap}.marca small{display:none}
+}
 
 .portada{position:relative;background:#c90f1d;color:#fff;overflow:hidden}
 .escena{position:absolute;inset:0}
@@ -53,7 +74,7 @@ a{color:inherit}
 .escena{--lado:max(var(--margen),(100% - 92rem)/2 + var(--margen))}
 .retrato{position:absolute;top:50%;right:var(--lado);height:88%;aspect-ratio:4/5;translate:0 -50%;margin:0}
 .retrato img{display:block;width:100%;height:100%;object-fit:cover}
-.portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 4.25rem),56.25rem,56vw);padding-block:clamp(1.5rem,4.5svh,3.5rem)}
+.portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 5.75rem),56.25rem,56vw);padding-block:clamp(1.5rem,4.5svh,3.5rem)}
 .portada h1{max-width:7.4em;font-size:clamp(2.5rem,min(6.1vw,14svh),10rem)}
 .portada p{max-width:38ch;text-wrap:balance;font-size:1.375rem;margin-block:1.375rem 2.125rem}
 
@@ -135,7 +156,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
 
 @media(max-width:800px){
  .barra nav a:not(.cita){display:none}
- .portada .caja{min-height:0;height:auto;padding-block:2.25rem 0}
+ .portada .caja{min-height:0;height:auto;padding-block:3rem 0}
  .portada p{margin-block:0.875rem 1.5rem;font-size:1.125rem}
  .escena{position:relative;padding:2.5rem var(--margen) 3.25rem}
  .retrato{position:relative;inset:auto;translate:none;height:auto;width:min(84%,27rem);margin-inline:auto}
@@ -244,7 +265,7 @@ e.classList.add('espera');setTimeout(ya,2500);
 Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 }</script>
 <header class="barra"><div class="caja">
-  <a class="marca" href="#inicio"><img src="img/logo.jpg" alt="" width="50" height="50">BB Barber</a>
+  <a class="marca" href="#inicio"><img src="img/logo.jpg" alt="" width="116" height="116"><span><b>BB Barber</b><small>Cortes y degradados</small></span></a>
   <nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#productos">Productos</a><a href="#local">El local</a><a class="cita" href="#reserva">Reservar</a></nav>
 </div></header>
 <main>
@@ -321,6 +342,10 @@ const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 const ABRE=11,CIERRA=17; // horario de atención; se ofrece una hora por corte, la última empieza una hora antes de cerrar
 
 const $=id=>document.getElementById(id);
+// La barra se achica al bajar y marca la sección que se está viendo.
+{const b=document.querySelector('.barra'),ver=()=>b.classList.toggle('chica',scrollY>40);addEventListener('scroll',ver,{passive:true});ver();
+const enlaces=[...b.querySelectorAll('nav a:not(.cita)')],mira=new IntersectionObserver(l=>{for(const e of l){const a=enlaces.find(a=>a.hash==='#'+e.target.id);if(!a)continue;if(e.isIntersecting)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}},{rootMargin:'-45% 0px -54% 0px'});
+for(const a of enlaces){const s=document.getElementById(a.hash.slice(1));if(s)mira.observe(s)}}
 const whatsapp=t=>`https://api.whatsapp.com/send?phone=${TELEFONO}&text=${encodeURIComponent(t)}`;
 // La entrada se puede saltar con un toque o una tecla.
 const entrada=$('entrada'),saltar=()=>entrada.remove();
