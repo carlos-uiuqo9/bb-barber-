@@ -48,7 +48,7 @@ const MODELOS={
 };
 
 const lienzo=document.createElement('canvas');
-const motor=new T.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true});
+const motor=new T.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true,preserveDrawingBuffer:true});
 motor.toneMapping=T.NeutralToneMapping??T.LinearToneMapping;
 const escena=new T.Scene(),camara=new T.PerspectiveCamera(24,.9,.1,50);
 {
