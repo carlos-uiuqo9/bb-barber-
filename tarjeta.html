@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarjeta de cliente frecuente | BB Barber</title>
+<meta name="description" content="Tu tarjeta de cliente frecuente de BB Barber, en el celular.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Tarjeta de cliente frecuente de BB Barber">
+<meta property="og:description" content="Junta tus cortes en el celular.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://carlos-uiuqo9.github.io/bb-barber-/img/compartir-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="img/icono.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+:root{color-scheme:dark;--oro:#e0a52e;--carbon:#1a1a1a;--gris:#b9bbc0;--linea:#55575c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#000;color:#fff;font:400 1.0625rem/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.75rem,7.4vw,2.75rem);font-weight:600;font-stretch:112%;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:1.25rem;font-weight:600;line-height:1.3}
+img{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #f0b84a;outline-offset:3px}
+.caja{width:100%;max-width:66rem;margin-inline:auto;padding-inline:1.25rem}
+header .caja{display:flex;align-items:center;justify-content:space-between;height:5rem}
+.marca{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-size:1.25rem;font-weight:700;font-stretch:125%;letter-spacing:-.02em}
+.marca img{width:3.5rem;height:3.5rem;border-radius:50%}
+header .caja>a:last-child{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
+main{flex:1;padding-block:1rem 3rem}
+.partes{display:grid;gap:2rem;margin-top:1.5rem;align-items:start}
+@media(min-width:52rem){.partes{grid-template-columns:1.25fr 1fr;gap:3.5rem;margin-top:2.25rem}}
+.tarjeta{position:relative;overflow:hidden;background:var(--carbon);border-radius:1rem;padding:1.375rem 1.25rem 1.25rem}
+.tarjeta .mancha{position:absolute;width:15rem;max-width:none;right:-7.5rem;top:-7.5rem;pointer-events:none}
+.tarjeta>:not(.mancha){position:relative}
+.nombre{font-size:1.375rem;font-weight:700;font-stretch:112%;line-height:1.2;overflow-wrap:anywhere;padding-right:5rem}
+.promo{color:var(--gris);margin-top:.25rem;padding-right:4rem}
+.casillas{list-style:none;margin:1.25rem 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.625rem}
+.casillas li{position:relative;aspect-ratio:1;border-radius:50%;background:#fff;color:#6d7077;display:grid;place-items:center;font-size:clamp(1rem,4.6vw,1.375rem);font-weight:700}
+.casillas .listo{background:none}
+.casillas .listo img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 2px var(--oro);rotate:var(--giro)}
+.casillas .nuevo img{animation:timbre .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes timbre{from{scale:1.7;opacity:0}}
+.casillas .premio{background:var(--oro);color:#000;font-size:clamp(.7rem,3.1vw,.9375rem);align-content:center}
+.casillas .premio svg{width:46%;margin-bottom:.1rem}
+.estado{font-weight:600;min-height:1.5em}
+.panel{display:grid;gap:1rem;justify-items:start}
+.panel>*{width:100%}
+.boton{display:flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.75rem 1.5rem;background:var(--oro);color:#000;font:inherit;font-weight:700;text-align:center;text-decoration:none;border:0;border-radius:2px;cursor:pointer}
+
+.boton.otro{background:none;color:#fff;box-shadow:inset 0 0 0 1px #8b8e95}
+@media(hover:hover){.boton:hover{background:#fff}.boton.otro:hover{background:#2a2b2e}}
+.boton:disabled{opacity:.55;cursor:default}
+label{font-weight:600}
+input{width:100%;min-height:3.25rem;margin-top:.4rem;padding:.5rem .9rem;background:#fff;color:#000;border:0;border-radius:2px;font:inherit;font-size:1.125rem}
+.qr{background:#fff;border-radius:.5rem;padding:1rem;width:min(100%,16rem);margin-inline:auto}
+.qr svg{display:block;width:100%;height:auto}
+.nota{color:var(--gris);font-size:.9375rem}
+.aviso{color:#ffb4ab;font-weight:600}
+.aviso:empty{display:none}
+footer{background:var(--carbon);font-size:.9375rem}
+footer .caja{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;justify-content:space-between;padding-block:1rem}
+footer a{display:inline-flex;align-items:center;min-height:2.75rem}
+@media(prefers-reduced-motion:reduce){.casillas .nuevo img{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="caja"><a class="marca" href="./"><img src="img/icono.jpg" alt="">BB Barber</a><a href="./#reserva">Reservar</a></div></header>
+<main class="caja">
+<h1 id="titulo">Tarjeta de cliente frecuente</h1>
+<div class="partes">
+  <section class="tarjeta" id="tarjeta" aria-label="Tarjeta de cortes">
+    <img class="mancha" src="img/entrada/roja.webp" alt="">
+    <p class="nombre" id="nombre">Tu nombre</p>
+    <p class="promo" id="promo"></p>
+    <ol class="casillas" id="casillas"></ol>
+    <p class="estado" id="estado" role="status"></p>
+  </section>
+
+  <form class="panel" id="crear" hidden>
+    <h2>Crea tu tarjeta</h2>
+    <div><label for="tuNombre">Tu nombre</label><input id="tuNombre" autocomplete="name" maxlength="40" aria-describedby="falta"></div>
+    <p class="aviso" id="falta" role="alert"></p>
+    <button class="boton">Crear mi tarjeta</button>
+    <p class="nota">Tu nombre queda en tu celular y en el enlace de tu tarjeta. En la página solo se guardan las fechas de tus cortes.</p>
+  </form>
+
+  <section class="panel" id="cliente" hidden>
+    <h2>Muestra este código después de tu corte</h2>
+    <div class="qr" id="qr"></div>
+    <a class="boton" id="guardar" target="_blank" rel="noopener">Guardar por WhatsApp</a>
+    <p class="nota">Envíale la tarjeta a Benjamin para no perderla. Desde ese chat la puedes abrir cuando quieras.</p>
+  </section>
+
+  <section class="panel" id="barbero" hidden>
+    <h2 id="barberoTitulo"></h2>
+    <p id="barberoTexto"></p>
+    <button class="boton" id="marcar" type="button"></button>
+    <button class="boton otro" id="deshacer" type="button">Deshacer la última marca</button>
+    <p class="aviso" id="error" role="alert"></p>
+    <button class="boton otro" id="salir" type="button">Quitar el permiso de este celular</button>
+  </section>
+</div>
+</main>
+<footer><div class="caja"><span>BB Barber, atendida por Benjamin</span><a href="politicas.html">Políticas</a></div></footer>
+<script src="js/qrcode.js"></script>
+<script>
+{
+// Promoción: cortes que hay que juntar y qué se gana.
+const META=9,PREMIO='Gratis',PROMO='Junta 9 cortes y el 10 es gratis';
+const TELEFONO='56941156620';
+const AGENDA='ba13a662-7195-45da-823e-865516560cd1'; // identificador público del proyecto "BB Barber agenda" en Wix
+// Cada marca va firmada con la clave que solo está en el enlace privado de Benjamin. Con esta clave pública
+// se comprueba la firma: una marca agregada por otra persona no se cuenta.
+const PUBLICA={"x":"6fZnhiCM_bup6fvwp1AdOaZDycXQ5u4iRxNhRlb9JMc","y":"ZhVHcuT5-iwtBTL53tFOWCpAWCosmpX4z-9kUM83PUU"};
+
+const $=id=>document.getElementById(id),alg={name:'ECDSA',namedCurve:'P-256'},hash={name:'ECDSA',hash:'SHA-256'},txt=new TextEncoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const des=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const memoria={leer(k){try{return localStorage.getItem(k)}catch{return null}},poner(k,v){try{localStorage.setItem(k,v)}catch{}},sacar(k){try{localStorage.removeItem(k)}catch{}}};
+const jwk={kty:'EC',crv:'P-256',...PUBLICA};
+const publica=crypto.subtle.importKey('jwk',jwk,alg,false,['verify']);
+const texto=m=>txt.encode([m.tarjeta,m._id,m.tipo,m.ref||'',m.fecha].join('|'));
+async function abrirClave(d){
+  try{
+    const k=await crypto.subtle.importKey('jwk',{...jwk,d},alg,false,['sign']),p=txt.encode('prueba');
+    return await crypto.subtle.verify(hash,await publica,await crypto.subtle.sign(hash,k,p),p)?k:null;
+  }catch{return null}
+}
+
+let pase='',vence=0;
+async function wix(ruta,datos){
+  const pedir=(r,d,h)=>fetch('https://www.wixapis.com/'+r,{method:'POST',headers:{'Content-Type':'application/json',...h},body:JSON.stringify(d)});
+  if(Date.now()>vence){
+    const r=await pedir('oauth2/token',{clientId:AGENDA,grantType:'anonymous'});if(!r.ok)throw Error('pase '+r.status);
+    const x=await r.json();pase=x.access_token;vence=Date.now()+(x.expires_in-120)*1e3;
+  }
+  const r=await pedir('wix-data/v2/items'+ruta,{dataCollectionId:'Timbres',...datos},{Authorization:pase});
+  if(!r.ok)throw Error('timbres '+r.status);
+  return r.json();
+}
+
+let id='',nombre='',tarjeta='',clave=null,marcas=new Map(),vistos=null,cargada=false,turno=0;
+const dia=f=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'}).format(new Date(f));
+const activas=()=>{const nulas=new Set([...marcas.values()].filter(m=>m.tipo==='anula').map(m=>m.ref));
+  return[...marcas.values()].filter(m=>m.tipo!=='anula'&&!nulas.has(m._id)).sort((a,b)=>a.fecha<b.fecha?-1:1)};
+function cuenta(){const a=activas(),cortes=a.filter(m=>m.tipo==='corte');
+  return{juntos:Math.max(0,cortes.length-a.filter(m=>m.tipo==='premio').length*META),ultimo:cortes.at(-1),hay:a.length>0}}
+async function valida(m){
+  try{return m.tarjeta===tarjeta&&await crypto.subtle.verify(hash,await publica,des(m.firma),texto(m))}catch{return false}
+}
+async function leer(){
+  if(!id)return;
+  const t=turno;
+  try{
+    const r=await wix('/query',{query:{filter:{tarjeta},sort:[{fieldName:'fecha',order:'ASC'}],paging:{limit:500}}});
+    for(const{data:m}of r.dataItems)if(!marcas.has(m._id)&&await valida(m)&&t===turno)marcas.set(m._id,m);
+    if(t!==turno)return;
+    cargada=true;$('error').textContent='';
+  }catch(e){console.warn(e);if(t===turno&&!cargada){$('estado').textContent='No se pudieron cargar los cortes. Revisa tu conexión.';if(clave)$('error').textContent='Sin conexión no se puede marcar.'}return}
+  pintar();
+}
+
+function pintar(){
+  const{juntos,ultimo,hay}=cuenta(),listo=juntos>=META,lista=[];
+  for(let i=1;i<=META;i++){
+    const li=document.createElement('li');
+    if(i<=juntos){li.className='listo'+(vistos!==null&&i>vistos?' nuevo':'');li.style.setProperty('--giro',(i*47%30-15)+'deg');
+      const m=document.createElement('img');m.src='img/icono.jpg';m.alt=`Corte ${i} marcado`;li.append(m)}
+    else li.textContent=i;
+    lista.push(li);
+  }
+  const p=document.createElement('li');p.className='premio';
+  p.innerHTML='<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 30 2 7l15 11L30 1l13 17L58 7l-4 23zM6 34h48v5H6z"/></svg>';p.append(PREMIO);lista.push(p);
+  $('casillas').replaceChildren(...lista);
+  $('nombre').textContent=nombre||'Tu nombre';
+  if(!id){$('estado').textContent='';return}
+  if(!cargada){$('estado').textContent='Cargando los cortes…';botones(true);return}
+  vistos=juntos;
+  const f=META-juntos;
+  $('estado').textContent=listo?'¡Tarjeta completa! El próximo corte es gratis.':`${juntos===1?'Llevas 1 corte':`Llevas ${juntos} cortes`}. ${f===1?'Falta 1':`Faltan ${f}`} para el gratis.`;
+  $('marcar').textContent=listo?'Entregar el corte gratis':ultimo&&dia(ultimo.fecha)===dia(Date.now())?'Marcar otro corte hoy':'Marcar un corte';
+  $('barberoTexto').textContent=ultimo?'Último corte marcado: '+new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ultimo.fecha))+'.':'Todavía no tiene cortes marcados.';
+  $('deshacer').hidden=!hay;botones(false);
+}
+const botones=v=>{$('marcar').disabled=$('deshacer').disabled=v};
+
+async function anotar(tipo,ref=''){
+  botones(true);$('error').textContent='';
+  const m={_id:crypto.randomUUID(),tarjeta,tipo,ref,fecha:new Date().toISOString()};
+  try{
+    m.firma=b64(await crypto.subtle.sign(hash,clave,texto(m)));
+    await wix('',{dataItem:{id:m._id,data:m}});
+    marcas.set(m._id,m);pintar();
+  }catch(e){
+    // Puede haberse guardado aunque falle la respuesta: se vuelve a leer antes de permitir otro intento.
+    console.warn(e);await leer();
+    if(!marcas.has(m._id))$('error').textContent='No se pudo guardar. Revisa la conexión y los cortes antes de intentarlo de nuevo.';
+    botones(false);
+  }
+}
+$('marcar').addEventListener('click',()=>anotar(cuenta().juntos>=META?'premio':'corte'));
+$('deshacer').addEventListener('click',()=>{const u=activas().at(-1);if(u)anotar('anula',u._id)});
+$('salir').addEventListener('click',()=>{memoria.sacar('bb-clave');clave=null;iniciar()});
+
+const enlace=()=>location.origin+location.pathname+'#'+new URLSearchParams({t:id,n:nombre});
+async function abrir(t,n){
+  turno++;id=t;nombre=n;marcas=new Map();vistos=null;cargada=false;
+  tarjeta=b64(await crypto.subtle.digest('SHA-256',txt.encode(id))); // en la base va solo esta huella, no el código de la tarjeta
+}
+function mostrar(){
+  $('crear').hidden=!!(id||clave);$('cliente').hidden=!id||!!clave;$('barbero').hidden=!clave;
+  $('tarjeta').hidden=!!clave&&!id;$('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id;
+  $('titulo').textContent=clave?'Marcar cortes':'Tarjeta de cliente frecuente';
+  if(clave){
+    $('barberoTitulo').textContent=id?'Tarjeta de '+(nombre||'cliente'):'Este celular ya puede marcar cortes';
+    $('barberoTexto').textContent=id?'':'Escanea con la cámara el código del cliente, o abre el enlace de su tarjeta desde WhatsApp.';
+  }else if(id){
+    const q=qrcode(0,'M');q.addData(enlace());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true,title:'Código de tu tarjeta'});
+    $('guardar').href=`https://api.whatsapp.com/send?phone=${TELEFONO}&text=${encodeURIComponent(`¡Hola Benjamin! 👋 Esta es mi tarjeta de cliente frecuente 💈\n\n👤 *Nombre:* ${nombre.replace(/[*_~`]/g,'')}\n${enlace()}`)}`;
+  }
+  $('promo').textContent=PROMO;pintar();leer();
+}
+async function iniciar(){
+  const h=new URLSearchParams(location.hash.slice(1)),d=h.get('clave');
+  if(d){
+    history.replaceState(null,'',location.pathname);
+    if(await abrirClave(d))memoria.poner('bb-clave',d);
+    clave=await abrirClave(d);
+  }else if(!clave&&memoria.leer('bb-clave'))clave=await abrirClave(memoria.leer('bb-clave'));
+  let t=h.get('t'),n=(h.get('n')||'').slice(0,40);
+  if(!/^[\w-]{22}$/.test(t||''))t='';
+  if(!t&&!clave){try{({t,n}=JSON.parse(memoria.leer('bb-tarjeta'))||{t:'',n:''})}catch{t=''}}
+  if(t){await abrir(t,n);if(!clave){memoria.poner('bb-tarjeta',JSON.stringify({t,n}));history.replaceState(null,'',enlace())}}
+  else{turno++;id=nombre='';marcas=new Map();vistos=null;cargada=false}
+  mostrar();
+}
+$('crear').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('tuNombre').value.trim().replace(/\s+/g,' ');
+  if(n.length<2){$('falta').textContent='Escribe tu nombre para crear la tarjeta.';$('tuNombre').focus();return}
+  $('falta').textContent='';
+  const t=b64(crypto.getRandomValues(new Uint8Array(16)));
+  location.hash=new URLSearchParams({t,n});
+});
+addEventListener('hashchange',iniciar);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)leer()});
+// Mientras el cliente muestra el código, la tarjeta se actualiza sola.
+let vueltas=0;setInterval(()=>{if(id&&!clave&&!document.hidden&&vueltas++<100)leer()},6000);
+iniciar();
+}
+</script>
+</body>
+</html>
