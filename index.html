@@ -129,7 +129,7 @@ a{color:inherit}
 fieldset{border:0;margin-bottom:1.875rem}
 legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .ops{display:grid;gap:8px}
-.ops.horas{grid-template-columns:repeat(6,minmax(0,1fr))}.horas span{justify-content:center;padding-inline:.25rem;font-weight:500;font-variant-numeric:tabular-nums}
+.ops.horas{grid-template-columns:repeat(7,minmax(0,1fr))}.horas span{justify-content:center;padding-inline:.25rem;font-weight:500;font-variant-numeric:tabular-nums}
 .ops.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ops label{position:relative;display:block;cursor:pointer}
 .ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -138,6 +138,9 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .extra{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;margin-top:.625rem;cursor:pointer}
 .extra input{width:1.375rem;height:1.375rem;margin:0;accent-color:var(--oro);cursor:pointer}
 .leyenda{margin-top:.625rem;font-size:.9375rem;color:var(--gris)}
+/* Aviso de estacionamiento */
+.reserva .intro>.aviso,.centro .aviso{display:flex;align-items:center;gap:1rem;width:fit-content;max-width:100%;margin-top:1.75rem;color:#fff;text-align:left;font-size:1.125rem;line-height:1.35}
+.centro .aviso{margin-inline:auto}.aviso svg{flex:none;width:3.5rem;height:3.5rem}.aviso b{display:block;font-size:1.375rem}
 .tuhora{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:clamp(2rem,4vw,4rem)}
 .tuhora b{display:block;font-size:clamp(4rem,8vw,10.5rem);line-height:.8;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--oro)}
 .tuhora span{display:block;margin-top:1.5rem;font-size:clamp(1.375rem,1.8vw,2rem);font-weight:600;line-height:1.2}
@@ -211,7 +214,7 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
  .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding:4px var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 11.5rem;scroll-snap-align:start}
  .reserva .caja{grid-template-columns:minmax(0,1fr)}
  .tuhora>div:first-child{display:none}.tuhora{margin-top:1.5rem;justify-content:center}.poste{height:13rem}
- .ops.horas{grid-template-columns:repeat(3,minmax(0,1fr))}.ops.dias{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ops.horas{grid-template-columns:repeat(4,minmax(0,1fr))}.ops.dias{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 /* Pintura en la página: cada sección recibe el chorreo del color anterior (--de) y lleva sus manchas (.mancha). */
@@ -360,6 +363,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 
 <section class="reserva pinta" id="reserva" style="--de:var(--carbon);--corre:-420px"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,46rem);right:-16%;bottom:-12%"><div class="caja">
   <div class="intro"><h2>Reserva tu hora</h2><p id="comoReservar">Escribe tu nombre y elige el corte y la hora. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p>
+    <p class="aviso"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1.500" y="1.500" width="45" height="45" rx="7" fill="#1450c8" stroke="#fff" stroke-width="3"/><path fill="#fff" fill-rule="evenodd" d="M15 10h11a9.500 9.500 0 0 1 0 19h-4.500v9H15zM21.500 16v7H25.500a3.500 3.500 0 0 0 0-7z"/></svg><span><b>Hay estacionamiento</b>Puedes venir en auto a tu hora.</span></p>
     <div class="tuhora" aria-hidden="true"><div><b id="tuHora"></b><span id="tuCorte"></span></div>
     <div class="poste" data-pieza="poste"><svg viewBox="0 0 140 420"><defs>
 <linearGradient id="acero"><stop offset="0" stop-color="#9aa0a9"/><stop offset=".35" stop-color="#fff"/><stop offset=".6" stop-color="#d3d7dc"/><stop offset="1" stop-color="#8b919a"/></linearGradient>
@@ -398,18 +402,18 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 </div></section>
 
 <section class="local" id="local">
-  <div class="caja centro"><h2>Un solo barbero, un cliente a la vez</h2></div>
+  <div class="caja centro"><h2>Un solo barbero, un cliente a la vez</h2><p class="aviso"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1.500" y="1.500" width="45" height="45" rx="7" fill="#1450c8" stroke="#fff" stroke-width="3"/><path fill="#fff" fill-rule="evenodd" d="M15 10h11a9.500 9.500 0 0 1 0 19h-4.500v9H15zM21.500 16v7H25.500a3.500 3.500 0 0 0 0-7z"/></svg><span><b>Hay estacionamiento</b>Puedes venir en auto a tu hora.</span></p></div>
   <ul class="franja">
     <li><img src="img/franja-local.jpg" alt="Repisa con las máquinas y productos del local" width="800" height="1000" loading="lazy"><div><h3>Atención personalizada</h3><p>Benjamin hace tu corte de principio a fin.</p></div></li>
-    <li><img src="img/franja-reserva.jpg" alt="Cliente con su teléfono en la mano" width="760" height="950" loading="lazy"><div><h3>Reserva por WhatsApp</h3><p>Eliges la hora y coordinas el día en un mensaje.</p></div></li>
+    <li><img src="img/franja-reserva.jpg" alt="Cliente con su teléfono en la mano" width="760" height="950" loading="lazy"><div><h3>Reserva por WhatsApp</h3><p>Eliges el día y la hora y le avisas a Benjamin.</p></div></li>
     <li><img src="img/franja-productos.jpg" alt="Cera Obopekal sobre mármol negro" width="900" height="1125" loading="lazy"><div><h3>Productos para tu corte</h3><p>Ceras y polvo de volumen para llevar a casa.</p></div></li>
   </ul>
 </section>
 </main>
 <footer class="pinta" style="--de:var(--carbon);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(50vw,30rem);left:-20%;bottom:-34%"><div class="caja">
   <div class="pie">
-    <div><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy"><h2>BB Barber</h2><p>Atención de 11:00 a 17:00, con reserva previa.</p></div>
-    <div><svg viewBox="0 0 48 48" fill="none" stroke="#e0a52e" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M24 44C15 32 10 25.500 10 18a14 14 0 0 1 28 0c0 7.500-5 14-14 26z"/><circle cx="24" cy="18" r="5"/></svg><h2>Ubicación</h2><p>Pide la dirección por WhatsApp y coordina tu visita.</p><a class="boton" id="pideDir" href="https://wa.me/56941156620">Pedir la dirección</a></div>
+    <div><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy"><h2>BB Barber</h2><p>Atención de 12:00 a 19:00, con reserva previa.</p></div>
+    <div><svg viewBox="0 0 48 48" fill="none" stroke="#e0a52e" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M24 44C15 32 10 25.500 10 18a14 14 0 0 1 28 0c0 7.500-5 14-14 26z"/><circle cx="24" cy="18" r="5"/></svg><h2>Ubicación</h2><p>Pide la dirección por WhatsApp. Hay estacionamiento.</p><a class="boton" id="pideDir" href="https://wa.me/56941156620">Pedir la dirección</a></div>
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#25d366" d="M24 3a21 21 0 0 0-18 31.800L3 45l10.500-2.800A21 21 0 1 0 24 3z"/><path fill="#fff" d="M17 12.500c-.6-1.200-1.100-1.200-1.700-1.200-1.600 0-4 1.900-4 5.500 0 6.500 8.700 16.700 18.300 18.700 3.800.8 7-1.900 7.400-3.900.3-1.400.3-2.300-.2-2.600l-5.600-2.700c-.7-.3-1.200-.1-1.700.6l-1.800 2.300c-.5.6-1 .6-1.700.3-3.400-1.500-6.500-4-8.500-7.700-.4-.7-.2-1.200.3-1.700l1.500-1.800c.4-.6.5-1.100.2-1.700z"/></svg><h2>¿Preguntas?</h2><p>Escríbele a Benjamin y te responde él mismo.</p><a class="boton" href="https://wa.me/56941156620">+56 9 4115 6620</a></div>
   </div>
   <div class="cierre"><span>BB Barber, cortes y degradados</span><a href="politicas.html">Políticas de reservas y privacidad</a></div>
@@ -423,7 +427,7 @@ const CORTES=[{nombre:'Degradado',precio:9000},{nombre:'Clásico',precio:8000}];
 const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 const AGENDA='ba13a662-7195-45da-823e-865516560cd1'; // identificador público del proyecto "BB Barber agenda" en Wix. Vacío: solo se elige la hora y el día se conversa por WhatsApp
 const DIAS=7,CERRADO=[]; // cuántos días se ofrecen y qué días no se atiende (0 domingo, 1 lunes… 6 sábado)
-const ABRE=11,CIERRA=17; // horario de atención; se ofrece una hora por corte, la última empieza una hora antes de cerrar
+const ABRE=12,CIERRA=19; // horario de atención; se ofrece una hora por corte, la última empieza una hora antes de cerrar
 
 const $=id=>document.getElementById(id);
 // La barra se achica al bajar y marca la sección que se está viendo.
