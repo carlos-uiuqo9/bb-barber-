@@ -1,5 +1,6 @@
 // Vitrina de productos en 3D. Un solo lienzo muestra el producto elegido, que se gira arrastrando.
 import * as T from './three.module.min.js';
+import {avance} from './avance.js';
 
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lector=new T.TextureLoader();
@@ -70,7 +71,8 @@ function pintar(){
   const alto=v.m.userData.alto*1.06;
   camara.aspect=w/h;camara.position.z=alto/2/Math.tan(Math.PI*12/180)/Math.min(1,camara.aspect*(alto<3?1:1.2));camara.updateProjectionMatrix();
   const k=v.entra*v.entra;
-  v.m.rotation.set(v.pitch,v.yaw+v.vaiven+k*4.5,0);v.m.scale.setScalar(1-k*.35);
+  const baja=avance(lienzo.parentElement);   // al bajar, el envase llega girando y se va girando
+  v.m.rotation.set(v.pitch+baja*.5,v.yaw+v.vaiven+k*4.5+baja*3.4,-baja*.35);v.m.scale.setScalar(1-k*.35);
   motor.render(escena,camara);
 }
 function cuadro(t){
@@ -115,6 +117,7 @@ export async function iniciar(caja,id,nombre){
   lienzo.tabIndex=0;lienzo.setAttribute('role','img');
   await mostrar(id,nombre);caja.append(lienzo);
   new IntersectionObserver(([e])=>{v.visible=e.isIntersecting;if(v.visible)arrancar()},{rootMargin:'200px'}).observe(lienzo);
+  addEventListener('scroll',()=>{if(v.visible)arrancar()},{passive:true});
   new ResizeObserver(arrancar).observe(lienzo);
   return{mostrar};
 }

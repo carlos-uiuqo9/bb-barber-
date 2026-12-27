@@ -122,13 +122,15 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 
 .local{background:var(--rojo);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .local img{width:100%;height:100%;min-height:20rem;max-height:38.75rem;object-fit:cover}
-.local div{padding:var(--aire) var(--margen);align-self:center;max-width:42.5rem}
+.local>div:not(.poste){padding:var(--aire) var(--margen);align-self:center;max-width:54rem}
 .local .boton{background:#fff;color:#000}.local .boton:hover{background:#e4e4e6}
 .local p{margin-block:1.25rem 2rem;font-size:1.1875rem;max-width:40ch}
 
 footer{background:var(--negro);color:#fff;padding-block:clamp(3rem,6vw,5rem)}
 footer .caja{display:flex;flex-wrap:wrap;align-items:center;gap:1.75rem 2.5rem}
-footer img{width:8.25rem;height:8.25rem;border-radius:50%}
+.sello{width:10.5rem;height:10.5rem}.sello img{width:100%;height:100%;border-radius:50%}
+.moneda{width:clamp(14rem,22vw,30rem);aspect-ratio:1;margin-top:clamp(1.5rem,3vw,3rem)}
+[data-pieza] canvas{display:block;width:100%;height:100%}
 footer p{font-size:1.1875rem;font-weight:500}
 footer a{display:inline-flex;align-items:center;min-height:2.75rem}
 
@@ -143,17 +145,17 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
  .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 12.8125rem;scroll-snap-align:start}
  .galeria{grid-template-columns:minmax(0,1fr);gap:1.75rem}
  .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
- .tuhora{display:none}
+ .tuhora,.moneda{display:none}
  .ops.horas{grid-template-columns:repeat(3,minmax(0,1fr))}
  .local img{max-height:22.5rem}
 }
 
 /* Poste de barbería: las rayas suben sin parar, salvo que se pida menos movimiento. */
-.poste{position:absolute;z-index:3;height:66%;right:clamp(1.25rem,5vw,7rem);bottom:12%;pointer-events:none}
-.local>div{padding-right:calc(var(--margen) + 11vw)}
+.poste{position:absolute;z-index:3;height:74%;aspect-ratio:1/2;right:clamp(0rem,2.2vw,4rem);bottom:8%;pointer-events:none}.poste svg{width:100%;height:100%}
+.local>div:not(.poste){padding-right:calc(var(--margen) + 14vw)}
 .gira{animation:poste 5s linear infinite}
 @keyframes poste{to{transform:translateY(96px)}}
-@media(max-width:800px){.local>div{padding-right:var(--margen);padding-bottom:5.5rem}.poste{height:9.5rem;bottom:3rem;right:2.5rem}}
+@media(max-width:800px){.local>div:not(.poste){padding-right:var(--margen);padding-bottom:5.5rem}.poste{height:10.5rem;bottom:1rem;right:1rem}}
 
 /* Pintura en la página: cada sección recibe el chorreo del color anterior (--de) y lleva sus manchas (.mancha). */
 .pinta{position:relative;overflow:hidden}
@@ -168,7 +170,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
 .seca:not(.cae)::before{transform:scaleY(.25)}
 .seca:not(.cae)>.mancha{scale:.1;opacity:0}
 .escena .tirada{position:absolute;inset:auto;object-fit:contain;aspect-ratio:1;translate:-50% -50%;max-width:none;height:auto;pointer-events:none;animation:golpe .3s cubic-bezier(.1,.8,.3,1) both}
-.local .mancha{z-index:0}.local>div{position:relative;z-index:2}
+.local .mancha{z-index:0}.local>div:not(.poste){position:relative;z-index:2}
 footer .caja{padding-top:clamp(2.5rem,5vw,4.375rem)}
 
 /* Pantalla de entrada: caen las manchas de pintura y la corona, se dibuja el logo y el círculo se abre hacia la página.
@@ -255,20 +257,20 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   </div>
   <div class="escena">
     <img class="fondo n" src="img/entrada/negra.webp" alt=""><img class="fondo" src="img/entrada/azul.webp" alt="">
-    <figure class="retrato"><img src="img/portada-real.jpg" alt="Cliente de perfil con un degradado recién hecho, sentado en el local" width="960" height="1200" fetchpriority="high"></figure>
+    <figure class="retrato" data-inclina="34"><img src="img/portada-real.jpg" alt="Cliente de perfil con un degradado recién hecho, sentado en el local" width="960" height="1200" fetchpriority="high"></figure>
   </div>
 </section>
 
 <section class="cortes pinta" id="cortes" style="--de:#c90f1d"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(62vw,820px);right:-14%;top:-4%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,900px);left:-18%;bottom:-18%"><div class="caja">
   <div class="galeria">
     <div class="texto"><h2>Precisión en cada corte</h2><p>Pasa el cursor o el dedo sobre una foto para ver el degradado de cerca.</p><ul class="tarifa" id="tarifa"></ul><p class="incluye">Incluye perfilado de cejas y, si quieres, un diseño.</p><a class="boton" href="#reserva">Quiero uno así</a></div>
-    <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
-    <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
+    <figure data-inclina="-46"><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
+    <figure data-inclina="46"><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
   </div>
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte y la hora que te acomoda. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p><div class="tuhora" aria-hidden="true"><b id="tuHora"></b><span id="tuCorte"></span></div></div>
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte y la hora que te acomoda. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p><div class="tuhora" aria-hidden="true"><b id="tuHora"></b><span id="tuCorte"></span></div><div class="moneda" data-pieza="moneda" aria-hidden="true"></div></div>
   <form id="cita">
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div>
       <label class="extra"><input type="checkbox" name="diseno" id="diseno"><span>Quiero agregar un diseño</span></label>
@@ -301,15 +303,15 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   <img src="img/local.jpg" alt="Espejo y puesto de trabajo de la barbería" loading="lazy">
   <div><h2>Un solo barbero, un cliente a la vez</h2><p>Benjamin atiende de 11:00 a 17:00. Pide la dirección por WhatsApp y coordina tu visita.</p>
   <a class="boton" id="pideDir" href="https://wa.me/56941156620">Pedir la dirección</a></div>
-  <svg class="poste" viewBox="0 0 140 420" aria-hidden="true"><defs>
+  <div class="poste" data-pieza="poste" aria-hidden="true"><svg viewBox="0 0 140 420"><defs>
 <linearGradient id="acero"><stop offset="0" stop-color="#9aa0a9"/><stop offset=".35" stop-color="#fff"/><stop offset=".6" stop-color="#d3d7dc"/><stop offset="1" stop-color="#8b919a"/></linearGradient>
 <linearGradient id="oro" x2=".6" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e0a52e"/><stop offset="1" stop-color="#9c6410"/></linearGradient>
 <linearGradient id="brillo"><stop offset="0" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></linearGradient>
 <pattern id="rayas" x="28" y="92" width="84" height="96" patternUnits="userSpaceOnUse"><g class="gira"><path d="M0-96H84V192H0Z" fill="#fff"/><path d="M0 -132L84 -192V-168L0 -108Z" fill="#c90f1d"/><path d="M0 -84L84 -144V-120L0 -60Z" fill="#1450c8"/><path d="M0 -36L84 -96V-72L0 -12Z" fill="#c90f1d"/><path d="M0 12L84 -48V-24L0 36Z" fill="#1450c8"/><path d="M0 60L84 0V24L0 84Z" fill="#c90f1d"/><path d="M0 108L84 48V72L0 132Z" fill="#1450c8"/><path d="M0 156L84 96V120L0 180Z" fill="#c90f1d"/><path d="M0 204L84 144V168L0 228Z" fill="#1450c8"/></g></pattern>
-</defs><circle cx="70" cy="26" r="22" fill="url(#oro)"/><path d="M34 46H106Q118 50 118 74V92H22V74Q22 50 34 46Z" fill="url(#acero)"/><rect x="28" y="92" width="84" height="250" fill="url(#rayas)"/><rect x="28" y="92" width="84" height="250" fill="url(#brillo)"/><path d="M16 90H124V104H16ZM16 334H124V348H16Z" fill="url(#oro)"/><path d="M22 348H118V364Q116 390 96 396H44Q24 390 22 364Z" fill="url(#acero)"/><circle cx="70" cy="406" r="12" fill="url(#oro)"/></svg>
+</defs><circle cx="70" cy="26" r="22" fill="url(#oro)"/><path d="M34 46H106Q118 50 118 74V92H22V74Q22 50 34 46Z" fill="url(#acero)"/><rect x="28" y="92" width="84" height="250" fill="url(#rayas)"/><rect x="28" y="92" width="84" height="250" fill="url(#brillo)"/><path d="M16 90H124V104H16ZM16 334H124V348H16Z" fill="url(#oro)"/><path d="M22 348H118V364Q116 390 96 396H44Q24 390 22 364Z" fill="url(#acero)"/><circle cx="70" cy="406" r="12" fill="url(#oro)"/></svg></div>
 </section>
 </main>
-<footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
+<footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><div class="sello" data-pieza="moneda" role="img" aria-label="Logo de BB Barber"><img src="img/logo.jpg" alt="" width="132" height="132" loading="lazy"></div>
   <div><p>BB Barber, de 11:00 a 17:00</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a><br><a href="politicas.html">Políticas de reservas y privacidad</a></div></div></footer>
 <script>
 {
@@ -388,6 +390,14 @@ const cerca=new IntersectionObserver(async([e])=>{
   catch(err){vitrina=null;console.warn('Productos 3D no disponibles',err)}
 },{rootMargin:'600px'});
 cerca.observe($('productos'));
+
+// Al bajar, las fotos se inclinan y el logo y el poste giran en 3D. Si falla, quedan las imágenes.
+import('./js/avance.js').then(m=>m.inclinar(document.querySelectorAll('[data-inclina]'))).catch(()=>{});
+const piezas=document.querySelectorAll('[data-pieza]'),llega=new IntersectionObserver(async l=>{
+  if(!l.some(e=>e.isIntersecting))return;llega.disconnect();
+  try{await (await import('./js/piezas.js')).iniciar(piezas)}catch(err){console.warn('Piezas 3D no disponibles',err)}
+},{rootMargin:'900px'});
+piezas.forEach(p=>llega.observe(p));
 
 // Lupa sobre las fotos de los cortes.
 for(const f of document.querySelectorAll('.galeria figure')){
