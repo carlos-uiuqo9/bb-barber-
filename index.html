@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BB Barber</title>
-<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con el logo animado y muestra los cortes en blanco y negro sobre rojo, una reserva guiada que prepara el mensaje de WhatsApp, productos en 3D que se giran arrastrando y el local. Colores rojo, negro, blanco y azul.">
+<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra los cortes en blanco y negro sobre rojo, una reserva guiada que prepara el mensaje de WhatsApp, productos en 3D que se giran arrastrando y el local. Colores rojo, negro, blanco y azul.">
 <meta name="description" content="BB Barber, la barbería de Benjamin. Mira los cortes y reserva tu hora por WhatsApp.">
 <meta property="og:title" content="BB Barber">
 <meta property="og:description" content="Mira los cortes de Benjamin y reserva tu hora por WhatsApp.">
@@ -112,28 +112,61 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .local img{max-height:360px}
 }
 
-/* Pantalla de entrada: se dibuja el logo y el círculo se abre hacia la página. Solo CSS, así nunca queda trabada. */
+/* Pantalla de entrada: caen las manchas de pintura y la corona, se dibuja el logo y el círculo se abre hacia la página.
+   Solo CSS, así nunca queda trabada. La clase "espera" la pausa hasta que cargan las imágenes. */
 @property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
 @property --hueco{syntax:"<length>";inherits:false;initial-value:0px}
-.entrada{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--negro);cursor:pointer;
+.entrada{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#fff;cursor:pointer;
  -webkit-mask:radial-gradient(circle,transparent var(--hueco),#000 calc(var(--hueco) + 1px));mask:radial-gradient(circle,transparent var(--hueco),#000 calc(var(--hueco) + 1px));
- animation:abrir .75s cubic-bezier(.7,0,.3,1) 1.9s forwards}
-.entrada img{width:min(76vw,62svh,520px);height:auto;border-radius:50%;
+ animation:abrir .75s cubic-bezier(.7,0,.3,1) 2.9s forwards}
+.lienzo{position:relative;width:min(70vw,58svh,500px);aspect-ratio:1}
+.lienzo img{position:absolute;height:auto;max-width:none}
+.negra{width:215%;left:-57%;top:-57%;animation:brochazo .45s cubic-bezier(.3,0,.2,1) .15s both}
+.azul{width:135%;left:-78%;top:-32%;animation:golpe .32s cubic-bezier(.1,.8,.3,1) .6s both}
+.roja{width:135%;left:43%;top:-24%;animation:golpe .32s cubic-bezier(.1,.8,.3,1) .8s both}
+.gotas{width:62%;left:88%;top:-52%;animation:golpe .28s cubic-bezier(.1,.8,.3,1) 1s both}
+.gotas.dos{width:52%;left:-44%;top:86%;rotate:140deg;animation-delay:1.08s}
+.corona{width:35%;left:31%;top:5.5%;animation:caer .4s cubic-bezier(.3,1.5,.5,1) 1.1s both,irse .2s linear 2.5s forwards}
+.logo{width:100%;left:0;top:0;border-radius:50%;
  -webkit-mask:conic-gradient(#000 var(--giro),transparent calc(var(--giro) + 24deg));mask:conic-gradient(#000 var(--giro),transparent calc(var(--giro) + 24deg));
- animation:dibujar 1.1s cubic-bezier(.5,0,.2,1) .15s forwards,crecer .75s cubic-bezier(.7,0,.3,1) 1.9s forwards}
-@keyframes dibujar{to{--giro:360deg}}
+ animation:dibujar .8s cubic-bezier(.5,0,.2,1) 1.5s both,crecer .75s cubic-bezier(.7,0,.3,1) 2.9s forwards}
+.espera,.espera *{animation-play-state:paused!important}
+@keyframes brochazo{from{clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%)}to{clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%)}}
+@keyframes golpe{from{transform:scale(.15);opacity:0}40%{opacity:1}70%{transform:scale(1.05)}to{transform:none;opacity:1}}
+@keyframes caer{from{transform:translateY(-90%) rotate(-10deg) scale(1.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes dibujar{from{--giro:-24deg}to{--giro:360deg}}
 @keyframes crecer{to{transform:scale(1.5);opacity:0}}
 @keyframes abrir{to{--hueco:75vmax;visibility:hidden}}
 @keyframes irse{to{opacity:0;visibility:hidden}}
+@media(max-aspect-ratio:4/5){
+ .negra{width:235%;left:-67%;top:-67%}
+ .azul{width:170%;left:-72%;top:-104%}
+ .roja{width:170%;left:4%;top:38%}
+ .gotas{left:66%;top:-78%}.gotas.dos{left:-34%;top:112%}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .entrada{animation:irse .3s linear 1s forwards}
+ .entrada{animation:irse .3s linear 1.2s forwards}
  .entrada img{-webkit-mask:none;mask:none;animation:none}
 }
 </style>
 </head>
 <body>
-<div class="entrada" id="entrada" aria-hidden="true"><img src="img/logo.jpg" alt="" width="1100" height="1100" fetchpriority="high"></div>
+<div class="entrada" id="entrada" aria-hidden="true"><div class="lienzo">
+  <img class="negra" src="img/entrada/negra.webp" alt="" width="1100" height="1100" fetchpriority="high">
+  <img class="azul" src="img/entrada/azul.webp" alt="" width="1100" height="1100" fetchpriority="high">
+  <img class="roja" src="img/entrada/roja.webp" alt="" width="1100" height="1100" fetchpriority="high">
+  <img class="gotas" src="img/entrada/gotas.webp" alt="" width="800" height="800" fetchpriority="high">
+  <img class="gotas dos" src="img/entrada/gotas.webp" alt="" width="800" height="800" fetchpriority="high">
+  <img class="logo" src="img/logo.jpg" alt="" width="1100" height="1100" fetchpriority="high">
+  <img class="corona" src="img/entrada/corona.webp" alt="" width="600" height="394" fetchpriority="high">
+</div></div>
+<script>{
+// Espera las imágenes de la entrada, como máximo 2,5 segundos.
+const e=document.getElementById('entrada'),ya=()=>e.classList.remove('espera');
+e.classList.add('espera');setTimeout(ya,2500);
+Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
+}</script>
 <header class="barra"><div class="caja">
   <a class="marca" href="#inicio"><img src="img/logo.jpg" alt="" width="50" height="50">BB Barber</a>
   <nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#productos">Productos</a><a href="#local">El local</a><a class="cita" href="#reserva">Reservar</a></nav>
