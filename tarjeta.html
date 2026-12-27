@@ -51,6 +51,10 @@ main{flex:1;padding-block:1rem 3rem}
 .casillas .premio{background:var(--oro);color:#000;font-size:clamp(.7rem,3.1vw,.9375rem);align-content:center}
 .casillas .premio svg{width:46%;margin-bottom:.1rem}
 .estado{font-weight:600;min-height:1.5em}
+.otra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;margin-top:1.25rem;font-weight:600}
+.otra span{overflow-wrap:anywhere}
+.guardadas ul{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.5rem}
+.guardadas .boton{width:100%;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
 .lado{display:grid;gap:2.5rem}
 .panel{display:grid;gap:1rem;justify-items:start}
 .panel>*{width:100%}
@@ -77,13 +81,16 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
 <main class="caja">
 <h1 id="titulo">Tarjeta de cliente frecuente</h1>
 <div class="partes">
-  <section class="tarjeta" id="tarjeta" aria-label="Tarjeta de cortes">
+  <div id="izq">
+  <section class="tarjeta" aria-label="Tarjeta de cortes">
     <img class="mancha" src="img/entrada/roja.webp" alt="">
     <p class="nombre" id="nombre">Tu nombre</p>
     <p class="promo" id="promo"></p>
     <ol class="casillas" id="casillas"></ol>
     <p class="estado" id="estado" role="status"></p>
   </section>
+  <div class="otra" id="otra" hidden><span id="otraTexto"></span><button class="boton otro" id="otraBoton" type="button">Crear mi tarjeta</button></div>
+  </div>
 
   <div class="lado">
   <section class="panel" id="barbero" hidden>
@@ -109,6 +116,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
     <a class="boton" id="guardar" target="_blank" rel="noopener">Guardar por WhatsApp</a>
     <p class="nota" id="guardarNota">Envíale la tarjeta a Benjamin para no perderla. Desde ese chat la puedes abrir cuando quieras.</p>
   </section>
+    <div class="guardadas" id="guardadas" hidden><h2>Otras tarjetas en este equipo</h2><ul id="guardadasLista"></ul></div>
     <button class="boton otro" id="salir" hidden type="button">Quitar el permiso de este equipo</button>
   </div>
 </div>
@@ -221,7 +229,11 @@ async function abrir(t,n){
 }
 function mostrar(){
   $('crear').hidden=!!id;$('cliente').hidden=!id;$('volver').hidden=!id;$('guardar').hidden=$('guardarNota').hidden=!!clave;$('barbero').hidden=!clave;
-  $('tarjeta').hidden=!!clave&&!id;$('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id||!clave;
+  $('izq').hidden=!!clave&&!id;
+  $('otra').hidden=!id||!!clave;$('otraTexto').textContent=`¿No eres ${nombre||'esta persona'}?`;
+  const otras=clave?[]:guardadas().filter(c=>c.t!==id);$('guardadas').hidden=!otras.length;
+  $('guardadasLista').replaceChildren(...otras.map(c=>{const li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.className='boton otro';b.textContent=c.n||'Tarjeta sin nombre';b.addEventListener('click',()=>{ver(c.t,c.n)});li.append(b);return li}));$('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id||!clave;
   $('titulo').textContent=clave?'Marcar cortes':'Tarjeta de cliente frecuente';
   // Con permiso también se puede crear una tarjeta: Benjamin la hace y el cliente la escanea.
   $('crearTitulo').textContent=clave?'Crear la tarjeta de un cliente':'Crea tu tarjeta';
@@ -238,6 +250,16 @@ function mostrar(){
   }
   $('promo').textContent=PROMO;pintar();leer();
 }
+// Un equipo puede tener varias tarjetas: la primera de la lista es la que se abre sola. Crear otra no borra las anteriores.
+function guardadas(){
+  try{const l=JSON.parse(memoria.leer('bb-tarjetas'));if(Array.isArray(l))return l;const u=JSON.parse(memoria.leer('bb-tarjeta'));return u?[u]:[]}catch{return[]}
+}
+function recordar(t,n){
+  const l=JSON.stringify([{t,n},...guardadas().filter(c=>c.t!==t)]);memoria.poner('bb-tarjetas',l);
+  // Guardada, sale de la barra de direcciones: así quien copie esa dirección comparte la página y no su tarjeta.
+  history.replaceState(null,'',memoria.leer('bb-tarjetas')===l?location.pathname:enlace());
+}
+const ver=(t,n)=>{location.hash=new URLSearchParams({t,n});scrollTo(0,0)};
 async function iniciar(){
   const h=new URLSearchParams(location.hash.slice(1)),d=h.get('clave');
   if(d){
@@ -247,18 +269,20 @@ async function iniciar(){
   }else if(!clave&&memoria.leer('bb-clave'))clave=await abrirClave(memoria.leer('bb-clave'));
   let t=h.get('t'),n=(h.get('n')||'').slice(0,40);
   if(!/^[\w-]{22}$/.test(t||''))t='';
-  if(!t&&!clave){try{({t,n}=JSON.parse(memoria.leer('bb-tarjeta'))||{t:'',n:''})}catch{t=''}}
-  if(t){await abrir(t,n);if(!clave){memoria.poner('bb-tarjeta',JSON.stringify({t,n}));history.replaceState(null,'',enlace())}}
+  if(!t&&!clave&&!h.has('nueva'))({t,n}=guardadas()[0]||{t:'',n:''});
+  if(t){await abrir(t,n);if(!clave)recordar(t,n)}
   else{turno++;id=nombre='';marcas=new Map();vistos=null;cargada=false}
   mostrar();
+  if(h.has('nueva')&&!clave){$('tuNombre').focus({preventScroll:true});$('crear').scrollIntoView({block:'center'})}
 }
 $('crear').addEventListener('submit',e=>{
   e.preventDefault();const n=$('tuNombre').value.trim().replace(/\s+/g,' ');
   if(n.length<2){$('falta').textContent='Escribe el nombre para crear la tarjeta.';$('tuNombre').focus();return}
   $('falta').textContent='';
   const t=b64(crypto.getRandomValues(new Uint8Array(16)));
-  $('tuNombre').value='';location.hash=new URLSearchParams({t,n});scrollTo(0,0);
+  $('tuNombre').value='';ver(t,n);
 });
+$('otraBoton').addEventListener('click',()=>{location.hash='nueva'});
 $('volver').addEventListener('click',()=>{location.hash='';scrollTo(0,0)});
 addEventListener('hashchange',iniciar);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)leer()});
