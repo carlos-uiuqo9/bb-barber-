@@ -165,10 +165,39 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
  .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 12.8125rem;scroll-snap-align:start}
  .galeria{grid-template-columns:minmax(0,1fr);gap:1.75rem}
  .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
- .tuhora{display:none}
+ .tuhora,.reserva .mesa{display:none}
  .ops.horas{grid-template-columns:repeat(3,minmax(0,1fr))}
  .local img{max-height:22.5rem}
 }
+
+/* Figuras de barbería */
+.figura{overflow:visible;pointer-events:none}
+.fg-tijera,.fg-maquina,.fg-peine,.fg-navaja,.fg-poste{position:absolute;z-index:3}
+.fg-tijera{height:46%;right:-13%;top:-5%;rotate:24deg}
+.fg-maquina{height:66%;left:-15%;bottom:-13%;rotate:-16deg}
+.fg-peine{width:62%;left:-9%;bottom:12%;rotate:-14deg;color:var(--rojo)}
+.fg-navaja{width:66%;right:-10%;bottom:9%;rotate:-6deg;color:var(--rojo)}
+.fg-poste{height:66%;right:clamp(1.25rem,5vw,7rem);bottom:12%}
+.mesa{display:flex;align-items:flex-end;gap:clamp(1rem,1.8vw,2.5rem);height:clamp(12rem,19vw,27rem);margin-top:clamp(2.5rem,5vw,5rem)}
+.mesa .figura{height:100%;width:auto;flex:0 1 auto;min-width:0}
+.reserva .mesa .figura:nth-child(2){height:88%}.reserva .mesa .figura:nth-child(3){height:66%}
+footer .mesa{height:clamp(7rem,9.5vw,13rem);margin:0 0 0 auto;align-items:center;color:var(--rojo)}
+footer .mesa .figura:nth-child(3){height:72%}footer .mesa .figura:nth-child(4){height:52%}
+.local>div{padding-right:calc(var(--margen) + 11vw)}
+@media(max-width:1000px){.tarifa b{font-size:1.375rem}.fg-maquina{left:-7%}.fg-peine{left:-4%}}
+@media(max-width:800px){
+ .fg-tijera{right:-9%}.fg-maquina{left:-9%;bottom:-10%;height:56%}
+
+ footer .mesa{margin:0;width:100%;justify-content:space-between;height:7rem;gap:.75rem}
+ .local>div{padding-right:var(--margen);padding-bottom:5.5rem}
+ .fg-poste{height:9.5rem;bottom:3rem;right:2.5rem}
+}
+.hoja1,.hoja2{transform-origin:100px 205px}
+.cae .hoja1,.fg-tijera .hoja1{animation:corta1 .32s ease-in-out .8s 4 alternate}
+.cae .hoja2,.fg-tijera .hoja2{animation:corta1 .32s ease-in-out .8s 4 alternate}
+@keyframes corta1{to{transform:rotate(8deg)}}
+.gira{animation:poste 5s linear infinite}
+@keyframes poste{to{transform:translateY(96px)}}
 
 /* Pintura en la página: cada sección recibe el chorreo del color anterior (--de) y lleva sus manchas (.mancha). */
 .pinta{position:relative;overflow:hidden}
@@ -228,12 +257,28 @@ footer .caja{padding-top:clamp(2.5rem,5vw,4.375rem)}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
+ .hoja1,.hoja2,.gira{animation:none!important}
  .entrada{animation:irse .3s linear 1.2s forwards}
  .entrada img{-webkit-mask:none;mask:none;animation:none}
 }
 </style>
 </head>
 <body>
+<!-- Figuras de barbería: dibujos propios que se repiten con <use>. El color del mango cambia con "color". -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="acero"><stop offset="0" stop-color="#9aa0a9"/><stop offset=".35" stop-color="#fff"/><stop offset=".6" stop-color="#d3d7dc"/><stop offset="1" stop-color="#8b919a"/></linearGradient>
+<linearGradient id="oro" x2=".6" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e0a52e"/><stop offset="1" stop-color="#9c6410"/></linearGradient>
+<linearGradient id="negro"><stop offset="0" stop-color="#050505"/><stop offset=".25" stop-color="#4a4d54"/><stop offset=".5" stop-color="#17181a"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="brillo"><stop offset="0" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></linearGradient>
+<pattern id="rayas" x="28" y="92" width="84" height="96" patternUnits="userSpaceOnUse"><g class="gira"><path d="M0-96H84V192H0Z" fill="#fff"/><path d="M0 -132L84 -192V-168L0 -108Z" fill="#c90f1d"/><path d="M0 -84L84 -144V-120L0 -60Z" fill="#1450c8"/><path d="M0 -36L84 -96V-72L0 -12Z" fill="#c90f1d"/><path d="M0 12L84 -48V-24L0 36Z" fill="#1450c8"/><path d="M0 60L84 0V24L0 84Z" fill="#c90f1d"/><path d="M0 108L84 48V72L0 132Z" fill="#1450c8"/><path d="M0 156L84 96V120L0 180Z" fill="#c90f1d"/><path d="M0 204L84 144V168L0 228Z" fill="#1450c8"/></g></pattern></defs>
+<symbol id="f-tijera" viewBox="0 0 200 460"><g transform="rotate(-9 100 205)"><g class="hoja1"><path d="M98 4C114 70 121 130 121 196L122 236C124 262 130 284 138 306L120 315C107 288 97 262 92 232L86 196Z" fill="url(#acero)"/><path d="M98 4 86 196 92 232 101 214Z" fill="#7d838c"/><ellipse cx="143" cy="358" rx="33" ry="47" transform="rotate(-12 143 358)" fill="none" stroke="url(#oro)" stroke-width="15"/></g></g><g transform="matrix(-1 0 0 1 200 0) rotate(-9 100 205)"><g class="hoja2"><path d="M98 4C114 70 121 130 121 196L122 236C124 262 130 284 138 306L120 315C107 288 97 262 92 232L86 196Z" fill="url(#acero)"/><path d="M98 4 86 196 92 232 101 214Z" fill="#7d838c"/><ellipse cx="143" cy="358" rx="33" ry="47" transform="rotate(-12 143 358)" fill="none" stroke="url(#oro)" stroke-width="15"/></g><path d="M172 400q26 18 34 44" fill="none" stroke="url(#oro)" stroke-width="12" stroke-linecap="round"/></g><circle cx="100" cy="205" r="12" fill="url(#oro)"/><path d="M93 205h14" stroke="#4a3205" stroke-width="3"/></symbol>
+<symbol id="f-peine" viewBox="0 0 460 114"><path d="M22 40h8V100q-4.0 6-8 0ZM37 40h8V104q-4.0 6-8 0ZM52 40h8V104q-4.0 6-8 0ZM67 40h8V104q-4.0 6-8 0ZM82 40h8V104q-4.0 6-8 0ZM97 40h8V104q-4.0 6-8 0ZM112 40h8V104q-4.0 6-8 0ZM127 40h8V104q-4.0 6-8 0ZM142 40h8V104q-4.0 6-8 0ZM157 40h8V104q-4.0 6-8 0ZM172 40h8V104q-4.0 6-8 0ZM187 40h8V104q-4.0 6-8 0ZM202 40h8V104q-4.0 6-8 0ZM217 40h8V104q-4.0 6-8 0ZM232 40h8V104q-4.0 6-8 0ZM247 40h4V104q-2.0 6-4 0ZM255 40h4V104q-2.0 6-4 0ZM263 40h4V104q-2.0 6-4 0ZM271 40h4V104q-2.0 6-4 0ZM279 40h4V104q-2.0 6-4 0ZM287 40h4V104q-2.0 6-4 0ZM295 40h4V104q-2.0 6-4 0ZM303 40h4V104q-2.0 6-4 0ZM311 40h4V104q-2.0 6-4 0ZM319 40h4V104q-2.0 6-4 0ZM327 40h4V104q-2.0 6-4 0ZM335 40h4V104q-2.0 6-4 0ZM343 40h4V104q-2.0 6-4 0ZM351 40h4V104q-2.0 6-4 0ZM359 40h4V104q-2.0 6-4 0ZM367 40h4V104q-2.0 6-4 0ZM375 40h4V104q-2.0 6-4 0ZM383 40h4V104q-2.0 6-4 0ZM391 40h4V104q-2.0 6-4 0ZM399 40h4V104q-2.0 6-4 0ZM407 40h4V104q-2.0 6-4 0ZM415 40h4V104q-2.0 6-4 0ZM423 40h4V104q-2.0 6-4 0ZM431 40h4V100q-2.0 6-4 0Z" fill="currentColor"/><path d="M8 20Q8 6 24 6H436Q452 6 452 20V100Q452 108 446 108H440V50H20V108H14Q8 108 8 100Z" fill="currentColor"/><path d="M24 15H436" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="31" r="6" fill="url(#oro)"/></symbol>
+<symbol id="f-maquina" viewBox="0 0 180 536"><path d="M90 392C90 440 60 440 60 474S96 500 96 530" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M78 374h24v34h-24z" fill="#2a2c31"/><path d="M34.0 40V16q2.7-6 5.4 0V40ZM43.4 40V16q2.7-6 5.4 0V40ZM52.8 40V16q2.7-6 5.4 0V40ZM62.2 40V16q2.7-6 5.4 0V40ZM71.6 40V16q2.7-6 5.4 0V40ZM81.0 40V16q2.7-6 5.4 0V40ZM90.4 40V16q2.7-6 5.4 0V40ZM99.8 40V16q2.7-6 5.4 0V40ZM109.2 40V16q2.7-6 5.4 0V40ZM118.6 40V16q2.7-6 5.4 0V40ZM128.0 40V16q2.7-6 5.4 0V40ZM137.4 40V16q2.7-6 5.4 0V40Z" fill="url(#acero)"/><path d="M30 36H150L154 92H26Z" fill="url(#acero)"/><path d="M29 52H151" stroke="#6c727b" stroke-width="3"/><circle cx="60" cy="74" r="6" fill="#6c727b"/><circle cx="120" cy="74" r="6" fill="#6c727b"/><path d="M22 90H158C166 160 160 214 148 262 138 306 142 330 130 360 120 384 60 384 50 360 38 330 42 306 32 262 20 214 14 160 22 90Z" fill="url(#negro)" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M22 90H158L159 104H21Z" fill="url(#oro)"/><path d="M58 128H122C126 170 120 210 112 240H68C60 210 54 170 58 128Z" fill="#c90f1d"/><path d="M66 136H80C76 170 80 205 86 232H74C66 205 62 170 66 136Z" fill="#fff" fill-opacity=".28"/><rect x="78" y="270" width="24" height="54" rx="12" fill="#0b0b0c" stroke="url(#oro)" stroke-width="3"/><circle cx="90" cy="284" r="8" fill="url(#oro)"/><path d="M158 112 176 128V170L166 176Z" fill="url(#acero)"/></symbol>
+<symbol id="f-navaja" viewBox="0 0 460 220"><path d="M196 100 246 78 436 40Q452 38 453 54L456 92Q456 102 446 104L258 138 206 130Z" fill="url(#acero)"/><path d="M246 78 436 40Q450 38 452 48L250 90Z" fill="#6f757e"/><path d="M258 138 446 104" stroke="#fff" stroke-width="3"/><path d="M204 126C176 146 160 150 146 176" fill="none" stroke="url(#acero)" stroke-width="13" stroke-linecap="round"/><path d="M228 92C150 94 66 132 10 196 2 208 14 218 28 210 92 172 158 148 226 136 246 130 248 94 228 92Z" fill="currentColor"/><path d="M212 104C150 110 84 140 36 188" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/><circle cx="222" cy="114" r="10" fill="url(#oro)"/><circle cx="34" cy="198" r="6" fill="url(#oro)"/></symbol>
+<symbol id="f-brocha" viewBox="0 0 170 302"><path d="M42 152C8 110 6 50 34 20 62-2 108-2 136 20 164 50 162 110 128 152Z" fill="#f4efe4"/><path d="M34 20C62-2 108-2 136 20 156 42 160 70 154 98 130 70 40 70 16 98 10 70 14 42 34 20Z" fill="#fff"/><path d="M60 146Q44 90 26 56M70 146Q58 90 46 50M80 146Q71 90 66 44M90 146Q89 90 86 42M100 146Q102 90 106 48M110 146Q116 90 126 54" fill="none" stroke="#a99d86" stroke-width="3" stroke-linecap="round"/><path d="M36 148H134L128 178H42Z" fill="url(#oro)"/><path d="M44 178H126C130 206 108 214 108 238S132 262 130 288C128 304 42 304 40 288 38 262 62 262 62 238S40 206 44 178Z" fill="currentColor"/><path d="M58 186C58 206 74 216 74 238S54 264 54 284" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="f-rociador" viewBox="0 0 200 400"><path d="M58 34Q58 12 84 10H150Q172 10 176 30L178 52H128L118 82H72V56Q58 52 58 34Z" fill="url(#negro)" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M58 22 34 18V44L58 42Z" fill="url(#oro)"/><path d="M64 56C44 70 40 96 48 122" fill="none" stroke="url(#oro)" stroke-width="11" stroke-linecap="round"/><rect x="66" y="80" width="68" height="30" rx="5" fill="#2a2c31"/><path d="M70 110H130C134 140 172 146 174 190V372Q174 394 152 394H48Q26 394 26 372V190C28 146 66 140 70 110Z" fill="currentColor"/><path d="M46 200V366" stroke="#fff" stroke-opacity=".4" stroke-width="9" stroke-linecap="round"/><path d="M62 220H156V330H62Z" fill="#fff"/><path d="M80 300V256L94 272 109 246 124 272 138 256V300Z" fill="url(#oro)"/><path d="M80 308H138" stroke="#000" stroke-width="5"/></symbol>
+<symbol id="f-poste" viewBox="0 0 140 420"><circle cx="70" cy="26" r="22" fill="url(#oro)"/><path d="M34 46H106Q118 50 118 74V92H22V74Q22 50 34 46Z" fill="url(#acero)"/><rect x="28" y="92" width="84" height="250" fill="url(#rayas)"/><rect x="28" y="92" width="84" height="250" fill="url(#brillo)"/><path d="M16 90H124V104H16ZM16 334H124V348H16Z" fill="url(#oro)"/><path d="M22 348H118V364Q116 390 96 396H44Q24 390 22 364Z" fill="url(#acero)"/><circle cx="70" cy="406" r="12" fill="url(#oro)"/></symbol>
+</svg>
 <div class="entrada" id="entrada" aria-hidden="true">
   <img class="p1" src="img/pintura/larga-azul.webp" alt="" fetchpriority="high">
   <img class="p2" src="img/pintura/larga-roja.webp" alt="" fetchpriority="high">
@@ -269,20 +314,20 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   </div>
   <div class="escena">
     <img class="fondo n" src="img/entrada/negra.webp" alt=""><img class="fondo" src="img/entrada/azul.webp" alt="">
-    <figure class="retrato"><img src="img/portada-real.jpg" alt="Cliente de perfil con un degradado recién hecho, sentado en el local" width="960" height="1200" fetchpriority="high"></figure>
+    <figure class="retrato"><img src="img/portada-real.jpg" alt="Cliente de perfil con un degradado recién hecho, sentado en el local" width="960" height="1200" fetchpriority="high"><svg class="figura fg-tijera" viewBox="0 0 200 460" aria-hidden="true"><use href="#f-tijera"/></svg><svg class="figura fg-maquina" viewBox="0 0 180 536" aria-hidden="true"><use href="#f-maquina"/></svg></figure>
   </div>
 </section>
 
 <section class="cortes pinta" id="cortes" style="--de:#c90f1d"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(62vw,820px);right:-14%;top:-4%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,900px);left:-18%;bottom:-18%"><div class="caja">
   <div class="galeria">
     <div class="texto"><h2>Trabajos de Benjamin</h2><p>Pasa el cursor o el dedo sobre una foto para ver el degradado de cerca.</p><ul class="tarifa" id="tarifa"></ul><p class="incluye">Incluye perfilado de cejas y, si quieres, un diseño.</p><a class="boton" href="#reserva">Quiero uno así</a></div>
-    <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
-    <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
+    <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption><svg class="figura fg-peine" viewBox="0 0 460 114" aria-hidden="true"><use href="#f-peine"/></svg></figure>
+    <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption><svg class="figura fg-navaja" viewBox="0 0 460 220" aria-hidden="true"><use href="#f-navaja"/></svg></figure>
   </div>
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y la hora. Se abre WhatsApp con el mensaje listo y Benjamin te la confirma.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div></div>
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y la hora. Se abre WhatsApp con el mensaje listo y Benjamin te la confirma.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div><div class="mesa" aria-hidden="true"><svg class="figura " viewBox="0 0 200 460" aria-hidden="true"><use href="#f-tijera"/></svg><svg class="figura " viewBox="0 0 200 400" aria-hidden="true"><use href="#f-rociador"/></svg><svg class="figura " viewBox="0 0 170 302" aria-hidden="true"><use href="#f-brocha"/></svg><svg class="figura " viewBox="0 0 180 536" aria-hidden="true"><use href="#f-maquina"/></svg></div></div>
   <form id="cita">
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div>
       <label class="extra"><input type="checkbox" name="diseno" id="diseno"><span>Quiero agregar un diseño</span></label>
@@ -320,11 +365,11 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 <section class="local pinta" id="local" style="--de:#fff;--corre:-1300px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(120vw,900px);right:-24%;bottom:-46%">
   <img src="img/local.jpg" alt="Espejo y puesto de trabajo de la barbería" loading="lazy">
   <div><h2>Un solo barbero, un cliente a la vez</h2><p>Benjamin atiende de 11:00 a 17:00. Pide la dirección por WhatsApp y coordina tu visita.</p>
-  <a class="boton" id="pideDir" href="https://wa.me/56941156620">Pedir la dirección</a></div>
+  <a class="boton" id="pideDir" href="https://wa.me/56941156620">Pedir la dirección</a></div><svg class="figura fg-poste" viewBox="0 0 140 420" aria-hidden="true"><use href="#f-poste"/></svg>
 </section>
 </main>
 <footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
-  <div><p>BB Barber, de 11:00 a 17:00</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a></div></div></footer>
+  <div><p>BB Barber, de 11:00 a 17:00</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a></div><div class="mesa" aria-hidden="true"><svg class="figura " viewBox="0 0 200 460" aria-hidden="true"><use href="#f-tijera"/></svg><svg class="figura " viewBox="0 0 180 536" aria-hidden="true"><use href="#f-maquina"/></svg><svg class="figura " viewBox="0 0 170 302" aria-hidden="true"><use href="#f-brocha"/></svg><svg class="figura " viewBox="0 0 460 220" aria-hidden="true"><use href="#f-navaja"/></svg><svg class="figura " viewBox="0 0 200 400" aria-hidden="true"><use href="#f-rociador"/></svg><svg class="figura " viewBox="0 0 140 420" aria-hidden="true"><use href="#f-poste"/></svg></div></div></footer>
 <script>
 {
 // Para cambiar los servicios o el teléfono, edita estas líneas.
