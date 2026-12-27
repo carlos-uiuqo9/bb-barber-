@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BB Barber</title>
+<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con el logo animado y muestra los cortes en blanco y negro sobre rojo, una reserva guiada que prepara el mensaje de WhatsApp, productos en 3D que se giran arrastrando y el local. Colores rojo, negro, blanco y azul.">
+<meta name="description" content="BB Barber, la barbería de Benjamin. Mira los cortes y reserva tu hora por WhatsApp.">
+<link rel="icon" href="img/icono.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>
+:root{color-scheme:light;--rojo:#c90f1d;--negro:#000;--blanco:#fff;--azul:#0a2f8c;--gris:#55585e;--linea:#d5d6d9;--margen:clamp(20px,4.5vw,64px);--aire:clamp(64px,9vw,128px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--blanco);color:var(--negro);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0}
+h1,h2{font-weight:600;font-stretch:112%;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,68px)}
+h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+img,video{display:block;max-width:100%}
+ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid #f0b84a;outline-offset:3px}
+.caja{max-width:1320px;margin-inline:auto;padding-inline:var(--margen)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--negro);color:#fff;font-weight:600;font-size:17px;text-decoration:none;border:0;border-radius:2px;transition:background-color .15s}
+.boton:hover{background:#2a2a2c}
+
+.barra{position:sticky;top:0;z-index:5;background:var(--negro);color:#fff}
+.barra .caja{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.marca img{width:50px;height:50px;border-radius:50%}
+.barra nav{display:flex;align-items:center;gap:30px}
+.barra nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+.barra nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.barra nav .cita{background:#fff;color:#000;padding-inline:20px;font-weight:600;border-radius:2px}
+
+.portada{position:relative;background:var(--rojo);color:#fff;overflow:hidden}
+.portada picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
+.portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 68px),800px);padding-block:56px}
+.portada h1{max-width:10.5em}
+.portada p{max-width:34ch;font-size:20px;margin-block:22px 34px}
+
+.cortes{background:var(--negro);color:#fff;padding-block:var(--aire)}
+.cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:clamp(28px,4vw,52px)}
+.cabeza p{max-width:44ch}
+.galeria{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,1.6vw,24px);align-items:end}
+.galeria img,.galeria video{width:100%;aspect-ratio:4/5;object-fit:cover}
+.galeria figure{margin:0}
+.galeria figcaption{padding-top:14px;font-weight:500}
+
+.reserva{background:var(--azul);color:#fff;padding-block:var(--aire)}
+.reserva .caja{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.reserva .intro p{margin-top:20px;font-size:19px;max-width:36ch}
+.reserva form{background:#fff;color:#000;padding:clamp(20px,3vw,40px);border-radius:2px}
+fieldset{border:0;margin-bottom:30px}
+legend{padding:0;margin-bottom:12px;font-weight:600;font-size:18px}
+.ops{display:grid;gap:8px}
+.ops.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ops.dias{grid-template-columns:repeat(7,minmax(0,1fr))}
+.ops label{position:relative;display:block;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ops span{display:flex;height:100%;align-items:center;min-height:52px;padding:10px 16px;border:1px solid var(--linea);border-radius:2px;line-height:1.25}
+.dias span{flex-direction:column;justify-content:center;padding:10px 2px;font-size:14px;color:var(--gris)}
+.dias b{font-size:20px;font-weight:600;color:#000}
+.ops label:hover span{border-color:#000}
+.ops input:checked+span{background:var(--azul);border-color:var(--azul);color:#fff}
+.ops input:checked+span b{color:#fff}
+.ops input:focus-visible+span{outline:3px solid #f0b84a;outline-offset:2px}
+.reserva form .boton{width:100%;background:var(--rojo)}
+.reserva form .boton:hover{background:#a50b17}
+.mensaje{margin-bottom:18px;color:var(--gris)}
+.nota{margin-top:14px;font-size:15px;color:var(--gris)}
+
+.productos{padding-block:var(--aire)}
+.estante{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.estante img,.estante canvas{display:block;width:100%;aspect-ratio:9/10;object-fit:cover;margin-bottom:14px}
+.estante canvas{background:#e6e7ea;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.estante canvas:active{cursor:grabbing}
+.estante p{color:var(--gris);font-size:16px}
+
+.local{background:var(--rojo);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.local img{width:100%;height:100%;min-height:320px;max-height:620px;object-fit:cover}
+.local div{padding:var(--aire) var(--margen);align-self:center;max-width:680px}
+.local p{margin-block:20px 32px;font-size:19px;max-width:40ch}
+
+footer{background:var(--negro);color:#fff;padding-block:clamp(48px,6vw,80px)}
+footer .caja{display:flex;flex-wrap:wrap;align-items:center;gap:28px 40px}
+footer img{width:132px;height:132px;border-radius:50%}
+footer p{font-size:19px;font-weight:500}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1000px){.estante{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:32px}.estante li{grid-column:span 2}.estante li:nth-child(n+4){grid-column:span 3}.estante li:nth-child(n+4) :is(img,canvas){aspect-ratio:4/3}}
+@media(max-width:600px){.estante li:nth-child(n){grid-column:span 3}.estante li:first-child{grid-column:1/-1}.estante li:nth-child(n) :is(img,canvas){aspect-ratio:9/10}.estante li:first-child :is(img,canvas){aspect-ratio:6/5}}
+@media(max-width:800px){
+ .barra nav a:not(.cita){display:none}
+ .portada .caja{min-height:0;height:auto;padding-block:36px 0}
+ .portada p{margin-block:14px 24px;font-size:18px}
+ .portada picture{display:block;margin-top:-30px}
+ .portada picture img{position:static;height:auto;aspect-ratio:1/1;object-position:50% 100%}
+ .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .galeria figure:first-child{grid-column:1/-1}
+ .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
+ .ops.dias{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .local img{max-height:360px}
+}
+
+/* Pantalla de entrada: se dibuja el logo y el círculo se abre hacia la página. Solo CSS, así nunca queda trabada. */
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --hueco{syntax:"<length>";inherits:false;initial-value:0px}
+.entrada{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--negro);cursor:pointer;
+ -webkit-mask:radial-gradient(circle,transparent var(--hueco),#000 calc(var(--hueco) + 1px));mask:radial-gradient(circle,transparent var(--hueco),#000 calc(var(--hueco) + 1px));
+ animation:abrir .75s cubic-bezier(.7,0,.3,1) 1.9s forwards}
+.entrada img{width:min(76vw,62svh,520px);height:auto;border-radius:50%;
+ -webkit-mask:conic-gradient(#000 var(--giro),transparent calc(var(--giro) + 24deg));mask:conic-gradient(#000 var(--giro),transparent calc(var(--giro) + 24deg));
+ animation:dibujar 1.1s cubic-bezier(.5,0,.2,1) .15s forwards,crecer .75s cubic-bezier(.7,0,.3,1) 1.9s forwards}
+@keyframes dibujar{to{--giro:360deg}}
+@keyframes crecer{to{transform:scale(1.5);opacity:0}}
+@keyframes abrir{to{--hueco:75vmax;visibility:hidden}}
+@keyframes irse{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .entrada{animation:irse .3s linear 1s forwards}
+ .entrada img{-webkit-mask:none;mask:none;animation:none}
+}
+</style>
+</head>
+<body>
+<div class="entrada" id="entrada" aria-hidden="true"><img src="img/logo.jpg" alt="" width="1100" height="1100" fetchpriority="high"></div>
+<header class="barra"><div class="caja">
+  <a class="marca" href="#inicio"><img src="img/logo.jpg" alt="" width="50" height="50">BB Barber</a>
+  <nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#productos">Productos</a><a href="#local">El local</a><a class="cita" href="#reserva">Reservar</a></nav>
+</div></header>
+<main>
+<section class="portada" id="inicio">
+  <div class="caja" style="z-index:1">
+    <h1>Un buen degradado se nota de cerca</h1>
+    <p>Benjamin atiende solo y con reserva: cada corte lo hace él, de principio a fin.</p>
+    <a class="boton" href="#reserva">Reservar hora</a>
+  </div>
+  <picture><source media="(max-width:800px)" srcset="img/portada-movil.jpg"><img src="img/portada.jpg" alt="Cliente de perfil con un degradado recién hecho" width="2000" height="1200"></picture>
+</section>
+
+<section class="cortes" id="cortes"><div class="caja">
+  <div class="cabeza"><h2>Trabajos de Benjamin</h2><p>Todas las fotos son de clientes atendidos en el local.</p></div>
+  <div class="galeria">
+    <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
+    <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
+    <figure><video id="video" src="img/corte.mp4" poster="img/corte-video.jpg" muted loop playsinline preload="metadata" aria-label="Terminación de la nuca, vista de atrás"></video><figcaption>Terminación de nuca</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="reserva" id="reserva"><div class="caja">
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y el momento. Se abre WhatsApp con el mensaje listo y Benjamin te confirma la hora y el precio.</p></div>
+  <form id="cita">
+    <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div></fieldset>
+    <fieldset><legend>Día</legend><div class="ops dias" id="diasOps"></div></fieldset>
+    <fieldset><legend>Momento</legend><div class="ops dos" id="momentosOps"></div></fieldset>
+    <p class="mensaje" id="mensaje" aria-live="polite"></p>
+    <a class="boton" id="enviar" href="https://wa.me/56941156620">Continuar en WhatsApp</a>
+    <p class="nota">También puedes escribir directo al <span style="white-space:nowrap">+56 9 4115 6620</span>.</p>
+  </form>
+</div></section>
+
+<section class="productos" id="productos"><div class="caja">
+  <div class="cabeza"><h2>Para mantener el corte</h2><p><span id="gira" hidden>Arrastra cada producto para girarlo. </span>Pregunta por precio y disponibilidad al reservar o en tu próxima visita.</p></div>
+  <ul class="estante">
+    <li><img data-modelo="roja" src="img/cera-roja.jpg" alt="Tarro rojo de cera Obopekal" loading="lazy"><h3>Cera Obopekal Red</h3><p>200 ml</p></li>
+    <li><img data-modelo="negra" src="img/cera-negra.jpg" alt="Tarro negro de cera Obopekal" loading="lazy"><h3>Cera Obopekal Black</h3><p>200 ml</p></li>
+    <li><img data-modelo="fibra" src="img/cera-fibra.jpg" alt="Tarro blanco de cera de fibra Obopekal" loading="lazy"><h3>Cera Obopekal Fiber</h3><p>200 ml</p></li>
+    <li><img data-modelo="polvo" src="img/polvo.jpg" alt="Envase de polvo Rocco Volume Powder" loading="lazy"><h3>Polvo Rocco Volume</h3><p>Volumen y textura, 0,5 oz</p></li>
+    <li><img data-modelo="bebida" src="img/bebida.jpg" alt="Lata de Score Energy Drink Gorilla" loading="lazy"><h3>Score Gorilla</h3><p>Bebida energética, guaraná</p></li>
+  </ul>
+</div></section>
+
+<section class="local" id="local">
+  <img src="img/local.jpg" alt="Espejo y puesto de trabajo de la barbería" loading="lazy">
+  <div><h2>Un solo barbero, un cliente a la vez</h2><p>Pide la dirección y el horario por WhatsApp y coordina tu visita con Benjamin.</p>
+  <a class="boton" href="https://wa.me/56941156620?text=Hola%20Benjamin%2C%20%C2%BFme%20env%C3%ADas%20la%20direcci%C3%B3n%20y%20el%20horario%3F">Pedir la dirección</a></div>
+</section>
+</main>
+<footer><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
+  <div><p>BB Barber</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a></div></div></footer>
+<script>
+{
+// Para cambiar los servicios o el teléfono, edita estas líneas.
+const TELEFONO='56941156620';
+const CORTES=['Degradado','Degradado con textura','Corte con diseño','Otro corte'];
+const MOMENTOS=['En la mañana','En la tarde'];
+
+const $=id=>document.getElementById(id);
+// La entrada se puede saltar con un toque o una tecla.
+const entrada=$('entrada'),saltar=()=>entrada.remove();
+entrada.addEventListener('click',saltar);
+addEventListener('keydown',saltar,{once:true});
+entrada.addEventListener('animationend',e=>{if(e.target===entrada)saltar()});
+function opciones(caja,nombre,lista){
+  lista.forEach((o,i)=>{
+    const l=document.createElement('label'),e=document.createElement('input'),s=document.createElement('span');
+    e.type='radio';e.name=nombre;e.value=o.valor;e.id=nombre+i;e.checked=i===0;
+    if(o.numero){const b=document.createElement('b');b.textContent=o.numero;s.append(o.texto,b)}else s.textContent=o.texto;
+    l.append(e,s);caja.append(l);
+  });
+}
+const simple=t=>({valor:t,texto:t});
+const dias=Array.from({length:7},(_,i)=>{
+  const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);
+  return{valor:d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'}),texto:d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.',''),numero:String(d.getDate())};
+});
+opciones($('cortesOps'),'corte',CORTES.map(simple));
+opciones($('diasOps'),'dia',dias);
+opciones($('momentosOps'),'momento',MOMENTOS.map(simple));
+function armar(){
+  const f=new FormData($('cita'));
+  const t=`Hola Benjamin, quiero reservar. ${f.get('corte')}, ${f.get('dia')}, ${f.get('momento').toLowerCase()}.`;
+  $('mensaje').textContent=`Tu mensaje: “${t}”`;
+  $('enviar').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`;
+}
+$('cita').addEventListener('change',armar);
+$('cita').addEventListener('submit',e=>e.preventDefault());
+armar();
+
+// El video corre solo mientras se ve, y queda quieto si la persona prefiere menos movimiento.
+const video=$('video');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)video.controls=true;
+else{const ojo=new IntersectionObserver(([e])=>{e.isIntersecting?video.play().catch(()=>{video.controls=true}):video.pause()},{threshold:.3});ojo.observe(video)}
+
+// Los productos 3D se cargan al acercarse a la sección. Si fallan, quedan las fotos.
+const cerca=new IntersectionObserver(async([e])=>{
+  if(!e.isIntersecting)return;cerca.disconnect();
+  try{const m=await import('./js/productos.js');if(await m.iniciar(document.querySelectorAll('[data-modelo]')))$('gira').hidden=false}catch(err){console.warn('Productos 3D no disponibles',err)}
+},{rootMargin:'600px'});
+cerca.observe($('productos'));
+}
+</script>
+</body>
+</html>
