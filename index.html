@@ -42,7 +42,7 @@ a{color:inherit}
 .barra nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .barra nav .cita{background:#fff;color:#000;padding-inline:20px;font-weight:600;border-radius:2px}
 
-.portada{position:relative;background:var(--rojo);color:#fff;overflow:hidden}
+.portada{position:relative;background:#c90f1d;color:#fff;overflow:hidden}
 .portada picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
 .portada .caja{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(calc(100svh - 68px),800px);padding-block:56px}
 .portada h1{max-width:10.5em}
@@ -82,7 +82,7 @@ legend{padding:0;margin-bottom:12px;font-weight:600;font-size:18px}
 .productos{padding-block:var(--aire)}
 .estante{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .estante img,.estante canvas{display:block;width:100%;aspect-ratio:9/10;object-fit:cover;margin-bottom:14px}
-.estante canvas{background:#e6e7ea;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.estante canvas{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .estante canvas:active{cursor:grabbing}
 .estante p{color:var(--gris);font-size:16px}
 
@@ -112,6 +112,24 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .local img{max-height:360px}
 }
 
+/* Pintura en la página: cada sección recibe el chorreo del color anterior (--de) y lleva sus manchas (.mancha). */
+.pinta{position:relative;overflow:hidden}
+.pinta::before{content:"";position:absolute;z-index:1;inset:-1px 0 auto;height:clamp(64px,8vw,120px);background:var(--de);pointer-events:none;
+ -webkit-mask:url(img/pintura/borde.webp) var(--corre,0) 0/auto 100% repeat-x;mask:url(img/pintura/borde.webp) var(--corre,0) 0/auto 100% repeat-x}
+.pinta>.caja{position:relative;z-index:2}
+.cortes,.reserva,.productos{padding-top:clamp(110px,13vw,190px)}
+.mancha{position:absolute;height:auto;max-width:none;pointer-events:none}
+.local .mancha{z-index:0}.local>div{position:relative;z-index:2}
+.productos .cabeza{display:block}.productos .cabeza p{margin-top:16px}
+@media(max-width:800px){.productos .mancha{right:-42%!important;top:-3%!important}}
+footer .caja{padding-top:clamp(40px,5vw,70px)}
+.estante canvas{background:no-repeat 50% 50%/122% auto var(--mancha),#f3f3f5}
+.estante li:nth-child(1){--mancha:url(img/entrada/negra.webp)}
+.estante li:nth-child(2){--mancha:url(img/entrada/roja.webp)}
+.estante li:nth-child(3){--mancha:url(img/entrada/azul.webp)}
+.estante li:nth-child(4){--mancha:url(img/entrada/roja.webp)}
+.estante li:nth-child(5){--mancha:url(img/entrada/azul.webp)}
+
 /* Pantalla de entrada: caen las manchas de pintura y la corona, se dibuja el logo y el círculo se abre hacia la página.
    Solo CSS, así nunca queda trabada. La clase "espera" la pausa hasta que cargan las imágenes. */
 @property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -126,6 +144,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .roja{width:135%;left:43%;top:-24%;animation:golpe .32s cubic-bezier(.1,.8,.3,1) .8s both}
 .gotas{width:62%;left:88%;top:-52%;animation:golpe .28s cubic-bezier(.1,.8,.3,1) 1s both}
 .gotas.dos{width:52%;left:-44%;top:86%;rotate:140deg;animation-delay:1.08s}
+.entrada>img{position:absolute;height:auto;max-width:none;animation:golpe .34s cubic-bezier(.1,.8,.3,1) both}
+.p1{width:95vmax;left:-34vmax;top:-20vmax;rotate:24deg;animation-delay:.42s!important}
+.p2{width:95vmax;right:-34vmax;bottom:-20vmax;rotate:16deg;animation-delay:.56s!important}
+.p3{width:80vmax;right:-26vmax;top:-20vmax;rotate:-28deg;animation-delay:.7s!important}
+.p4{width:80vmax;left:-28vmax;bottom:-20vmax;rotate:-22deg;animation-delay:.86s!important}
+.p5{width:44vmax;left:-6vmax;bottom:-14vmax;animation-delay:1.16s!important}
+.p6{width:44vmax;right:-8vmax;top:-13vmax;rotate:70deg;animation-delay:1.24s!important}
 .corona{width:35%;left:31%;top:5.5%;animation:caer .4s cubic-bezier(.3,1.5,.5,1) 1.1s both,irse .2s linear 2.5s forwards}
 .logo{width:100%;left:0;top:0;border-radius:50%;
  -webkit-mask:conic-gradient(#000 var(--giro),transparent calc(var(--giro) + 24deg));mask:conic-gradient(#000 var(--giro),transparent calc(var(--giro) + 24deg));
@@ -142,6 +167,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .negra{width:235%;left:-67%;top:-67%}
  .azul{width:170%;left:-72%;top:-104%}
  .roja{width:170%;left:4%;top:38%}
+ .p1,.p2{width:120vmax}
  .gotas{left:66%;top:-78%}.gotas.dos{left:-34%;top:112%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -152,7 +178,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
-<div class="entrada" id="entrada" aria-hidden="true"><div class="lienzo">
+<div class="entrada" id="entrada" aria-hidden="true">
+  <img class="p1" src="img/pintura/larga-azul.webp" alt="" fetchpriority="high">
+  <img class="p2" src="img/pintura/larga-roja.webp" alt="" fetchpriority="high">
+  <img class="p3" src="img/pintura/larga-negra.webp" alt="" fetchpriority="high">
+  <img class="p4" src="img/pintura/larga-negra.webp" alt="" fetchpriority="high">
+  <img class="p5" src="img/entrada/azul.webp" alt="" fetchpriority="high">
+  <img class="p6" src="img/entrada/roja.webp" alt="" fetchpriority="high">
+  <div class="lienzo">
   <img class="negra" src="img/entrada/negra.webp" alt="" width="1100" height="1100" fetchpriority="high">
   <img class="azul" src="img/entrada/azul.webp" alt="" width="1100" height="1100" fetchpriority="high">
   <img class="roja" src="img/entrada/roja.webp" alt="" width="1100" height="1100" fetchpriority="high">
@@ -181,7 +214,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   <picture><source media="(max-width:800px)" srcset="img/portada-movil.jpg"><img src="img/portada.jpg" alt="Cliente de perfil con un degradado recién hecho" width="2000" height="1200"></picture>
 </section>
 
-<section class="cortes" id="cortes"><div class="caja">
+<section class="cortes pinta" id="cortes" style="--de:#c90f1d"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(62vw,820px);right:-14%;top:-4%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,900px);left:-18%;bottom:-18%"><div class="caja">
   <div class="cabeza"><h2>Trabajos de Benjamin</h2><p>Todas las fotos son de clientes atendidos en el local.</p></div>
   <div class="galeria">
     <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
@@ -190,7 +223,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   </div>
 </div></section>
 
-<section class="reserva" id="reserva"><div class="caja">
+<section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
   <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y el momento. Se abre WhatsApp con el mensaje listo y Benjamin te confirma la hora y el precio.</p></div>
   <form id="cita">
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div></fieldset>
@@ -202,7 +235,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   </form>
 </div></section>
 
-<section class="productos" id="productos"><div class="caja">
+<section class="productos pinta" id="productos" style="--de:var(--azul);--corre:-900px"><img class="mancha" src="img/pintura/larga-roja.webp" alt="" loading="lazy" style="width:min(80vw,760px);right:-20%;top:-2%;rotate:-14deg"><div class="caja">
   <div class="cabeza"><h2>Para mantener el corte</h2><p><span id="gira" hidden>Arrastra cada producto para girarlo. </span>Pregunta por precio y disponibilidad al reservar o en tu próxima visita.</p></div>
   <ul class="estante">
     <li><img data-modelo="roja" src="img/cera-roja.jpg" alt="Tarro rojo de cera Obopekal" loading="lazy"><h3>Cera Obopekal Red</h3><p>200 ml</p></li>
@@ -213,13 +246,13 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   </ul>
 </div></section>
 
-<section class="local" id="local">
+<section class="local pinta" id="local" style="--de:#fff;--corre:-1300px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(120vw,900px);right:-24%;bottom:-46%">
   <img src="img/local.jpg" alt="Espejo y puesto de trabajo de la barbería" loading="lazy">
   <div><h2>Un solo barbero, un cliente a la vez</h2><p>Pide la dirección y el horario por WhatsApp y coordina tu visita con Benjamin.</p>
   <a class="boton" href="https://wa.me/56941156620?text=Hola%20Benjamin%2C%20%C2%BFme%20env%C3%ADas%20la%20direcci%C3%B3n%20y%20el%20horario%3F">Pedir la dirección</a></div>
 </section>
 </main>
-<footer><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
+<footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
   <div><p>BB Barber</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a></div></div></footer>
 <script>
 {
