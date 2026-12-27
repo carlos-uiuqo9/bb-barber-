@@ -77,6 +77,7 @@ a{color:inherit}
 fieldset{border:0;margin-bottom:1.875rem}
 legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .ops{display:grid;gap:8px}
+.ops.horas{grid-template-columns:repeat(6,minmax(0,1fr))}.horas span{justify-content:center;padding-inline:.25rem;font-weight:500;font-variant-numeric:tabular-nums}
 .ops.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ops label{position:relative;display:block;cursor:pointer}
 .ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -143,6 +144,7 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .local{background:var(--rojo);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .local img{width:100%;height:100%;min-height:20rem;max-height:38.75rem;object-fit:cover}
 .local div{padding:var(--aire) var(--margen);align-self:center;max-width:42.5rem}
+.local .boton{background:#fff;color:#000}.local .boton:hover{background:#e4e4e6}
 .local p{margin-block:1.25rem 2rem;font-size:1.1875rem;max-width:40ch}
 
 footer{background:var(--negro);color:#fff;padding-block:clamp(3rem,6vw,5rem)}
@@ -163,6 +165,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
  .galeria{grid-template-columns:minmax(0,1fr);gap:1.75rem}
  .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
  .tuhora{display:none}
+ .ops.horas{grid-template-columns:repeat(3,minmax(0,1fr))}
  .local img{max-height:22.5rem}
 }
 
@@ -278,7 +281,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y el momento. Se abre WhatsApp con el mensaje listo y Benjamin te confirma la hora.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div></div>
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y la hora. Se abre WhatsApp con el mensaje listo y Benjamin te la confirma.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div></div>
   <form id="cita">
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div>
       <label class="extra"><input type="checkbox" name="diseno" id="diseno"><span>Quiero agregar un diseño</span></label>
@@ -289,7 +292,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
       <div class="dias" id="diasOps"></div>
       <p class="leyenda">Se reserva desde mañana. <span id="esHoy">El día con círculo es hoy.</span></p>
     </fieldset>
-    <fieldset><legend>Momento</legend><div class="ops dos" id="momentosOps"></div></fieldset>
+    <fieldset><legend>Hora</legend><div class="ops horas" id="horasOps"></div></fieldset>
     <p class="mensaje" id="mensaje" aria-live="polite"></p>
     <a class="boton" id="enviar" href="https://wa.me/56941156620">Continuar en WhatsApp</a>
     <p class="nota">También puedes escribir directo al <span style="white-space:nowrap">+56 9 4115 6620</span>.</p>
@@ -314,19 +317,19 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 
 <section class="local pinta" id="local" style="--de:#fff;--corre:-1300px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(120vw,900px);right:-24%;bottom:-46%">
   <img src="img/local.jpg" alt="Espejo y puesto de trabajo de la barbería" loading="lazy">
-  <div><h2>Un solo barbero, un cliente a la vez</h2><p>Pide la dirección y el horario por WhatsApp y coordina tu visita con Benjamin.</p>
-  <a class="boton" href="https://wa.me/56941156620?text=Hola%20Benjamin%2C%20%C2%BFme%20env%C3%ADas%20la%20direcci%C3%B3n%20y%20el%20horario%3F">Pedir la dirección</a></div>
+  <div><h2>Un solo barbero, un cliente a la vez</h2><p>Benjamin atiende de 11:00 a 17:00. Pide la dirección por WhatsApp y coordina tu visita.</p>
+  <a class="boton" href="https://wa.me/56941156620?text=Hola%20Benjamin%2C%20%C2%BFme%20env%C3%ADas%20la%20direcci%C3%B3n%3F">Pedir la dirección</a></div>
 </section>
 </main>
 <footer class="pinta" style="--de:var(--rojo);--corre:-200px"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(70vw,560px);right:-6%;top:-20%"><div class="caja"><img src="img/logo.jpg" alt="Logo de BB Barber" width="132" height="132" loading="lazy">
-  <div><p>BB Barber</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a></div></div></footer>
+  <div><p>BB Barber, de 11:00 a 17:00</p><a href="https://wa.me/56941156620">WhatsApp +56 9 4115 6620</a></div></div></footer>
 <script>
 {
 // Para cambiar los servicios o el teléfono, edita estas líneas.
 const TELEFONO='56941156620';
 const CORTES=[{nombre:'Degradado',precio:9000},{nombre:'Clásico',precio:8000}]; // precios en pesos
 const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
-const MOMENTOS=['En la mañana','En la tarde'];
+const ABRE=11,CIERRA=17; // horario de atención; se ofrece una hora por corte, la última empieza una hora antes de cerrar
 const DIAS_ADELANTE=60; // hasta cuántos días más se puede reservar
 const CERRADO=[]; // días de la semana sin atención: 0 domingo, 1 lunes … 6 sábado. Ejemplo: [0,1]
 
@@ -377,14 +380,14 @@ $('diasOps').addEventListener('change',e=>{dia=new Date(+e.target.value)});
 calendario();
 opciones($('cortesOps'),'corte',CORTES.map(c=>({valor:c.nombre,texto:c.nombre,precio:pesos(c.precio)})));
 for(const c of CORTES){const l=document.createElement('li'),b=document.createElement('b');b.textContent=pesos(c.precio);l.append(c.nombre,b);$('tarifa').append(l)}
-opciones($('momentosOps'),'momento',MOMENTOS.map(simple));
+opciones($('horasOps'),'hora',Array.from({length:CIERRA-ABRE},(_,i)=>simple(`${ABRE+i}:00`)));
 function armar(){
   const f=new FormData($('cita'));
   const c=CORTES.find(c=>c.nombre===f.get('corte')),corte=c.nombre+(f.has('diseno')?' con diseño':'');
-  const t=`Hola Benjamin, quiero reservar. ${corte} (${pesos(c.precio)}), ${largo(dia)}, ${f.get('momento').toLowerCase()}.`;
+  const t=`Hola Benjamin, quiero reservar. ${corte} (${pesos(c.precio)}), ${largo(dia)}, a las ${f.get('hora')}.`;
   $('tuDia').textContent=dia.getDate();
   $('tuMes').textContent='de '+dia.toLocaleDateString('es-CL',{month:'long'});
-  $('tuCorte').textContent=`${dia.toLocaleDateString('es-CL',{weekday:'long'})} ${f.get('momento').toLowerCase()}, ${corte.toLowerCase()}, ${pesos(c.precio)}`;
+  $('tuCorte').textContent=`${dia.toLocaleDateString('es-CL',{weekday:'long'})} a las ${f.get('hora')}, ${corte.toLowerCase()}, ${pesos(c.precio)}`;
   $('mensaje').textContent=`Tu mensaje: “${t}”`;
   $('enviar').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`;
 }
