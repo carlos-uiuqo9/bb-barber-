@@ -51,6 +51,7 @@ main{flex:1;padding-block:1rem 3rem}
 .casillas .premio{background:var(--oro);color:#000;font-size:clamp(.7rem,3.1vw,.9375rem);align-content:center}
 .casillas .premio svg{width:46%;margin-bottom:.1rem}
 .estado{font-weight:600;min-height:1.5em}
+.lado{display:grid;gap:2.5rem}
 .panel{display:grid;gap:1rem;justify-items:start}
 .panel>*{width:100%}
 .boton{display:flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.75rem 1.5rem;background:var(--oro);color:#000;font:inherit;font-weight:700;text-align:center;text-decoration:none;border:0;border-radius:2px;cursor:pointer}
@@ -84,29 +85,32 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem}
     <p class="estado" id="estado" role="status"></p>
   </section>
 
-  <form class="panel" id="crear" hidden>
-    <h2>Crea tu tarjeta</h2>
-    <div><label for="tuNombre">Tu nombre</label><input id="tuNombre" autocomplete="name" maxlength="40" aria-describedby="falta"></div>
-    <p class="aviso" id="falta" role="alert"></p>
-    <button class="boton">Crear mi tarjeta</button>
-    <p class="nota">Tu nombre queda en tu celular y en el enlace de tu tarjeta. En la página solo se guardan las fechas de tus cortes.</p>
-  </form>
-
-  <section class="panel" id="cliente" hidden>
-    <h2>Muestra este código después de tu corte</h2>
-    <div class="qr" id="qr"></div>
-    <a class="boton" id="guardar" target="_blank" rel="noopener">Guardar por WhatsApp</a>
-    <p class="nota">Envíale la tarjeta a Benjamin para no perderla. Desde ese chat la puedes abrir cuando quieras.</p>
-  </section>
-
+  <div class="lado">
   <section class="panel" id="barbero" hidden>
     <h2 id="barberoTitulo"></h2>
     <p id="barberoTexto"></p>
     <button class="boton" id="marcar" type="button"></button>
     <button class="boton otro" id="deshacer" type="button">Deshacer la última marca</button>
     <p class="aviso" id="error" role="alert"></p>
-    <button class="boton otro" id="salir" type="button">Quitar el permiso de este celular</button>
+    <button class="boton otro" id="volver" type="button">Volver a Marcar cortes</button>
   </section>
+
+  <form class="panel" id="crear" hidden>
+    <h2 id="crearTitulo"></h2>
+    <div><label for="tuNombre" id="crearEtiqueta"></label><input id="tuNombre" autocomplete="name" maxlength="40" aria-describedby="falta"></div>
+    <p class="aviso" id="falta" role="alert"></p>
+    <button class="boton" id="crearBoton"></button>
+    <p class="nota" id="crearNota">Tu nombre queda en tu celular y en el enlace de tu tarjeta. En la página solo se guardan las fechas de tus cortes.</p>
+  </form>
+
+  <section class="panel" id="cliente" hidden>
+    <h2 id="qrTitulo"></h2>
+    <div class="qr" id="qr"></div>
+    <a class="boton" id="guardar" target="_blank" rel="noopener">Guardar por WhatsApp</a>
+    <p class="nota" id="guardarNota">Envíale la tarjeta a Benjamin para no perderla. Desde ese chat la puedes abrir cuando quieras.</p>
+  </section>
+    <button class="boton otro" id="salir" hidden type="button">Quitar el permiso de este equipo</button>
+  </div>
 </div>
 </main>
 <footer><div class="caja"><span>BB Barber, atendida por Benjamin</span><a href="politicas.html">Políticas</a></div></footer>
@@ -216,14 +220,20 @@ async function abrir(t,n){
   tarjeta=b64(await crypto.subtle.digest('SHA-256',txt.encode(id))); // en la base va solo esta huella, no el código de la tarjeta
 }
 function mostrar(){
-  $('crear').hidden=!!(id||clave);$('cliente').hidden=!id||!!clave;$('barbero').hidden=!clave;
-  $('tarjeta').hidden=!!clave&&!id;$('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id;
+  $('crear').hidden=!!id;$('cliente').hidden=!id;$('volver').hidden=!id;$('guardar').hidden=$('guardarNota').hidden=!!clave;$('barbero').hidden=!clave;
+  $('tarjeta').hidden=!!clave&&!id;$('marcar').hidden=!id;$('deshacer').hidden=true;$('salir').hidden=!!id||!clave;
   $('titulo').textContent=clave?'Marcar cortes':'Tarjeta de cliente frecuente';
+  // Con permiso también se puede crear una tarjeta: Benjamin la hace y el cliente la escanea.
+  $('crearTitulo').textContent=clave?'Crear la tarjeta de un cliente':'Crea tu tarjeta';
+  $('crearEtiqueta').textContent=clave?'Nombre del cliente':'Tu nombre';
+  $('crearBoton').textContent=clave?'Crear tarjeta':'Crear mi tarjeta';
+  $('crearNota').hidden=!!clave;
+  $('qrTitulo').textContent=clave?'El cliente escanea este código para tener la tarjeta en su celular':'Muestra este código después de tu corte';
+  if(id){const q=qrcode(0,'M');q.addData(enlace());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true,title:'Código de la tarjeta'})}
   if(clave){
-    $('barberoTitulo').textContent=id?'Tarjeta de '+(nombre||'cliente'):'Este celular ya puede marcar cortes';
+    $('barberoTitulo').textContent=id?'Tarjeta de '+(nombre||'cliente'):'Este equipo ya puede marcar cortes';
     $('barberoTexto').textContent=id?'':'Escanea con la cámara el código del cliente, o abre el enlace de su tarjeta desde WhatsApp.';
   }else if(id){
-    const q=qrcode(0,'M');q.addData(enlace());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true,title:'Código de tu tarjeta'});
     $('guardar').href=`https://api.whatsapp.com/send?phone=${TELEFONO}&text=${encodeURIComponent(`¡Hola Benjamin! 👋 Esta es mi tarjeta de cliente frecuente 💈\n\n👤 *Nombre:* ${nombre.replace(/[*_~`]/g,'')}\n${enlace()}`)}`;
   }
   $('promo').textContent=PROMO;pintar();leer();
@@ -244,11 +254,12 @@ async function iniciar(){
 }
 $('crear').addEventListener('submit',e=>{
   e.preventDefault();const n=$('tuNombre').value.trim().replace(/\s+/g,' ');
-  if(n.length<2){$('falta').textContent='Escribe tu nombre para crear la tarjeta.';$('tuNombre').focus();return}
+  if(n.length<2){$('falta').textContent='Escribe el nombre para crear la tarjeta.';$('tuNombre').focus();return}
   $('falta').textContent='';
   const t=b64(crypto.getRandomValues(new Uint8Array(16)));
-  location.hash=new URLSearchParams({t,n});
+  $('tuNombre').value='';location.hash=new URLSearchParams({t,n});scrollTo(0,0);
 });
+$('volver').addEventListener('click',()=>{location.hash='';scrollTo(0,0)});
 addEventListener('hashchange',iniciar);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)leer()});
 // Mientras el cliente muestra el código, la tarjeta se actualiza sola.
