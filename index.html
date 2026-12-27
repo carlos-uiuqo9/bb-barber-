@@ -60,6 +60,10 @@ a{color:inherit}
 .cortes{background:var(--negro);color:#fff;padding-block:var(--aire)}
 .galeria{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:clamp(1rem,2.4vw,2.5rem);align-items:center}
 .galeria .texto p{margin-block:1.125rem 1.875rem;font-size:1.1875rem;max-width:30ch}
+.galeria .tarifa{list-style:none;margin:0;padding:0;max-width:24rem;border-top:1px solid #fff}
+.tarifa li{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-block:.75rem;border-bottom:1px solid #fff;font-size:1.375rem;font-weight:500}
+.tarifa b{font-size:clamp(1.75rem,2.4vw,2.5rem);font-weight:700;letter-spacing:-.02em;line-height:1}
+.galeria .texto .incluye{margin-block:.875rem 1.75rem}
 .galeria .boton{background:#fff;color:#000}.galeria .boton:hover{background:#e4e4e6}
 .galeria img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .galeria figure{margin:0;position:relative}
@@ -97,6 +101,9 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .dias input:checked+span::before{content:"";position:absolute;z-index:-1;inset:-1.15rem;background:url(img/entrada/roja.webp) center/contain;animation:golpe .3s cubic-bezier(.1,.8,.3,1) both}
 .dias input:focus-visible+span{outline:3px solid #0a2f8c;outline-offset:2px}
 .dias{isolation:isolate}
+#cortesOps span{flex-wrap:wrap;align-content:center;justify-content:space-between;gap:.125rem .5rem;font-weight:500}#cortesOps b{font-size:1.25rem;font-weight:700}
+.extra{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;margin-top:.625rem;cursor:pointer}
+.extra input{width:1.375rem;height:1.375rem;margin:0;accent-color:var(--azul);cursor:pointer}
 .leyenda{margin-top:.625rem;font-size:.9375rem;color:var(--gris)}
 .tuhora{margin-top:clamp(2rem,4vw,4rem)}
 .tuhora b{display:block;font-size:clamp(7rem,15vw,17rem);line-height:.8;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
@@ -264,16 +271,18 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 
 <section class="cortes pinta" id="cortes" style="--de:#c90f1d"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(62vw,820px);right:-14%;top:-4%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,900px);left:-18%;bottom:-18%"><div class="caja">
   <div class="galeria">
-    <div class="texto"><h2>Trabajos de Benjamin</h2><p>Pasa el cursor o el dedo sobre una foto para ver el degradado de cerca.</p><a class="boton" href="#reserva">Quiero uno así</a></div>
+    <div class="texto"><h2>Trabajos de Benjamin</h2><p>Pasa el cursor o el dedo sobre una foto para ver el degradado de cerca.</p><ul class="tarifa" id="tarifa"></ul><p class="incluye">Incluye perfilado de cejas y, si quieres, un diseño.</p><a class="boton" href="#reserva">Quiero uno así</a></div>
     <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
     <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
   </div>
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:#000;--corre:-420px"><img class="mancha" src="img/entrada/negra.webp" alt="" loading="lazy" style="width:min(130vw,1150px);left:-22%;bottom:-34%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,640px);right:-13%;top:2%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y el momento. Se abre WhatsApp con el mensaje listo y Benjamin te confirma la hora y el precio.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div></div>
+  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte, el día y el momento. Se abre WhatsApp con el mensaje listo y Benjamin te confirma la hora.</p><div class="tuhora" aria-hidden="true"><b id="tuDia"></b><span id="tuMes"></span><small id="tuCorte"></small></div></div>
   <form id="cita">
-    <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div></fieldset>
+    <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div>
+      <label class="extra"><input type="checkbox" name="diseno" id="diseno"><span>Quiero agregar un diseño</span></label>
+      <p class="leyenda">Incluye perfilado de cejas.</p></fieldset>
     <fieldset><legend>Día</legend>
       <div class="mes"><b id="mesNombre" aria-live="polite"></b><div><button type="button" id="mesAntes" aria-label="Mes anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" id="mesDespues" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
       <div class="semana" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
@@ -315,7 +324,8 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 {
 // Para cambiar los servicios o el teléfono, edita estas líneas.
 const TELEFONO='56941156620';
-const CORTES=['Degradado','Degradado con textura','Corte con diseño','Otro corte'];
+const CORTES=[{nombre:'Degradado',precio:9000},{nombre:'Clásico',precio:8000}]; // precios en pesos
+const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 const MOMENTOS=['En la mañana','En la tarde'];
 const DIAS_ADELANTE=60; // hasta cuántos días más se puede reservar
 const CERRADO=[]; // días de la semana sin atención: 0 domingo, 1 lunes … 6 sábado. Ejemplo: [0,1]
@@ -330,7 +340,7 @@ function opciones(caja,nombre,lista){
   lista.forEach((o,i)=>{
     const l=document.createElement('label'),e=document.createElement('input'),s=document.createElement('span');
     e.type='radio';e.name=nombre;e.value=o.valor;e.id=nombre+i;e.checked=i===0;
-    s.textContent=o.texto;
+    s.textContent=o.texto;if(o.precio){const b=document.createElement('b');b.textContent=o.precio;s.append(b)}
     l.append(e,s);caja.append(l);
   });
 }
@@ -365,14 +375,16 @@ $('mesAntes').addEventListener('click',()=>mover(-1));
 $('mesDespues').addEventListener('click',()=>mover(1));
 $('diasOps').addEventListener('change',e=>{dia=new Date(+e.target.value)});
 calendario();
-opciones($('cortesOps'),'corte',CORTES.map(simple));
+opciones($('cortesOps'),'corte',CORTES.map(c=>({valor:c.nombre,texto:c.nombre,precio:pesos(c.precio)})));
+for(const c of CORTES){const l=document.createElement('li'),b=document.createElement('b');b.textContent=pesos(c.precio);l.append(c.nombre,b);$('tarifa').append(l)}
 opciones($('momentosOps'),'momento',MOMENTOS.map(simple));
 function armar(){
   const f=new FormData($('cita'));
-  const t=`Hola Benjamin, quiero reservar. ${f.get('corte')}, ${largo(dia)}, ${f.get('momento').toLowerCase()}.`;
+  const c=CORTES.find(c=>c.nombre===f.get('corte')),corte=c.nombre+(f.has('diseno')?' con diseño':'');
+  const t=`Hola Benjamin, quiero reservar. ${corte} (${pesos(c.precio)}), ${largo(dia)}, ${f.get('momento').toLowerCase()}.`;
   $('tuDia').textContent=dia.getDate();
   $('tuMes').textContent='de '+dia.toLocaleDateString('es-CL',{month:'long'});
-  $('tuCorte').textContent=`${dia.toLocaleDateString('es-CL',{weekday:'long'})} ${f.get('momento').toLowerCase()}, ${f.get('corte').toLowerCase()}`;
+  $('tuCorte').textContent=`${dia.toLocaleDateString('es-CL',{weekday:'long'})} ${f.get('momento').toLowerCase()}, ${corte.toLowerCase()}, ${pesos(c.precio)}`;
   $('mensaje').textContent=`Tu mensaje: “${t}”`;
   $('enviar').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(t)}`;
 }
@@ -389,7 +401,6 @@ const PRODUCTOS={
   bebida:{precio:1200,detalle:'Bebida energética, sabor guaraná',mancha:'entrada/azul.webp'}
 };
 const calma=matchMedia('(prefers-reduced-motion:reduce)').matches,botones=[...$('elige').querySelectorAll('button')];
-const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 for(const b of botones){const i=document.createElement('i');i.textContent=pesos(PRODUCTOS[b.dataset.modelo].precio);b.querySelector('span').append(i)}
 let elegido='roja',vitrina=null;
 function mostrar(id){
