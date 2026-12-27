@@ -145,6 +145,19 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
 .ops input:checked+span{background:var(--oro);border-color:var(--oro);color:#000}
 .ops input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .reserva form .boton{width:100%}
+.campo{margin-bottom:1.875rem}
+.campo label{display:block;margin-bottom:.75rem;font-weight:600;font-size:1.125rem}
+.campo input{display:block;width:100%;min-height:3.25rem;padding:.625rem 1rem;background:#000;color:#fff;border:1px solid #808287;border-radius:2px;font:500 1.0625rem/1.25 Archivo,"Helvetica Neue",Arial,sans-serif}
+.campo input::placeholder{color:#9a9ca1;opacity:1}
+.campo input[aria-invalid=true]{border-color:#ff8a80}
+.error{margin-top:.5rem;color:#ff8a80;font-weight:500}.error:empty{display:none}
+.ops.dias{grid-template-columns:repeat(7,minmax(0,1fr))}
+.dias span{flex-direction:column;justify-content:center;padding:.5rem .125rem;text-align:center;font-weight:500}.dias b{font-size:1.375rem;font-weight:700}
+.ops input:disabled{cursor:not-allowed}
+.ops input:disabled+span,.ops label:hover input:disabled+span{background:#101010;border-color:#3d3e42;color:#9a9ca1}
+.horas input:disabled+span{flex-direction:column;text-decoration:line-through}.horas small{display:none;font-size:.8125rem;font-weight:500}
+.horas input:disabled+span small{display:inline-block;text-decoration:none}
+#enviar[aria-busy=true]{opacity:.65;pointer-events:none}
 .titulo{margin-bottom:.75rem;font-weight:600;font-size:1.125rem}
 .mensaje{margin-bottom:1.25rem;padding:1rem 1.25rem;background:#d9fdd3;color:#000;border-radius:.75rem 0 .75rem .75rem;white-space:pre-line;line-height:1.55}
 .nota{margin-top:0.875rem;font-size:0.9375rem;color:var(--gris)}
@@ -198,7 +211,7 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
  .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding:4px var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 11.5rem;scroll-snap-align:start}
  .reserva .caja{grid-template-columns:minmax(0,1fr)}
  .tuhora>div:first-child{display:none}.tuhora{margin-top:1.5rem;justify-content:center}.poste{height:13rem}
- .ops.horas{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ops.horas{grid-template-columns:repeat(3,minmax(0,1fr))}.ops.dias{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 /* Pintura en la página: cada sección recibe el chorreo del color anterior (--de) y lleva sus manchas (.mancha). */
@@ -346,7 +359,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 </div></section>
 
 <section class="reserva pinta" id="reserva" style="--de:var(--carbon);--corre:-420px"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,46rem);right:-16%;bottom:-12%"><div class="caja">
-  <div class="intro"><h2>Reserva tu hora</h2><p>Elige el corte y la hora que te acomoda. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p>
+  <div class="intro"><h2>Reserva tu hora</h2><p id="comoReservar">Escribe tu nombre y elige el corte y la hora. Se abre WhatsApp con el mensaje listo y coordinas el día con Benjamin.</p>
     <div class="tuhora" aria-hidden="true"><div><b id="tuHora"></b><span id="tuCorte"></span></div>
     <div class="poste" data-pieza="poste"><svg viewBox="0 0 140 420"><defs>
 <linearGradient id="acero"><stop offset="0" stop-color="#9aa0a9"/><stop offset=".35" stop-color="#fff"/><stop offset=".6" stop-color="#d3d7dc"/><stop offset="1" stop-color="#8b919a"/></linearGradient>
@@ -354,11 +367,13 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 <linearGradient id="brillo"><stop offset="0" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></linearGradient>
 <pattern id="rayas" x="28" y="92" width="84" height="96" patternUnits="userSpaceOnUse"><g class="gira"><path d="M0-96H84V192H0Z" fill="#fff"/><path d="M0 -132L84 -192V-168L0 -108Z" fill="#c90f1d"/><path d="M0 -84L84 -144V-120L0 -60Z" fill="#1450c8"/><path d="M0 -36L84 -96V-72L0 -12Z" fill="#c90f1d"/><path d="M0 12L84 -48V-24L0 36Z" fill="#1450c8"/><path d="M0 60L84 0V24L0 84Z" fill="#c90f1d"/><path d="M0 108L84 48V72L0 132Z" fill="#1450c8"/><path d="M0 156L84 96V120L0 180Z" fill="#c90f1d"/><path d="M0 204L84 144V168L0 228Z" fill="#1450c8"/></g></pattern>
 </defs><circle cx="70" cy="26" r="22" fill="url(#oro)"/><path d="M34 46H106Q118 50 118 74V92H22V74Q22 50 34 46Z" fill="url(#acero)"/><rect x="28" y="92" width="84" height="250" fill="url(#rayas)"/><rect x="28" y="92" width="84" height="250" fill="url(#brillo)"/><path d="M16 90H124V104H16ZM16 334H124V348H16Z" fill="url(#oro)"/><path d="M22 348H118V364Q116 390 96 396H44Q24 390 22 364Z" fill="url(#acero)"/><circle cx="70" cy="406" r="12" fill="url(#oro)"/></svg></div></div></div>
-  <form id="cita">
+  <form id="cita" novalidate>
+    <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="40" required aria-describedby="faltaNombre" placeholder="Nombre y apellido"><p class="error" id="faltaNombre" role="alert"></p></div>
     <fieldset><legend>Corte</legend><div class="ops dos" id="cortesOps"></div>
       <label class="extra"><input type="checkbox" name="diseno" id="diseno"><span>Quiero agregar un diseño</span></label>
       <p class="leyenda">Incluye perfilado de cejas.</p></fieldset>
-    <fieldset><legend>Hora</legend><div class="ops horas" id="horasOps"></div></fieldset>
+    <fieldset id="caja-dia" hidden><legend>Día</legend><div class="ops dias" id="diasOps"></div></fieldset>
+    <fieldset><legend>Hora</legend><div class="ops horas" id="horasOps"></div><p class="error" id="avisoHora" role="alert"></p></fieldset>
     <p class="titulo">Tu mensaje</p>
     <p class="mensaje" id="mensaje" aria-live="polite"></p>
     <a class="boton" id="enviar" href="https://wa.me/56941156620">Continuar en WhatsApp</a>
@@ -406,6 +421,8 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 const TELEFONO='56941156620';
 const CORTES=[{nombre:'Degradado',precio:9000},{nombre:'Clásico',precio:8000}]; // precios en pesos
 const pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const AGENDA=''; // dirección de la agenda (Google Apps Script). Vacía: solo se elige la hora y el día se conversa por WhatsApp
+const DIAS=7,CERRADO=[]; // cuántos días se ofrecen y qué días no se atiende (0 domingo, 1 lunes… 6 sábado)
 const ABRE=11,CIERRA=17; // horario de atención; se ofrece una hora por corte, la última empieza una hora antes de cerrar
 
 const $=id=>document.getElementById(id);
@@ -431,32 +448,84 @@ const simple=t=>({valor:t,texto:t});
 opciones($('cortesOps'),'corte',CORTES.map(c=>({valor:c.nombre,texto:c.nombre,precio:pesos(c.precio)})));
 for(const e of document.querySelectorAll('[data-precio]'))e.textContent=pesos(CORTES.find(c=>c.nombre===e.dataset.precio).precio);
 opciones($('horasOps'),'hora',Array.from({length:CIERRA-ABRE},(_,i)=>simple(`${ABRE+i}:00`)));
+// Agenda: los días se calculan con la hora de Chile y las horas tomadas llegan desde la hoja de reservas.
+const chile=o=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',...o}).format(new Date());
+const fecha=(iso,o)=>new Intl.DateTimeFormat('es-CL',{timeZone:'UTC',...o}).format(new Date(iso+'T12:00Z'));
+const horas=[...$('horasOps').querySelectorAll('input')];let ocupadas=[];
+for(const e of horas){const m=document.createElement('small');m.textContent='Ocupada';e.nextElementSibling.append(m)}
+const tomada=(dia,hora)=>ocupadas.some(o=>o.dia===dia&&(!o.hora||o.hora===hora));
+const pasada=(dia,hora)=>dia===chile({})&&parseInt(hora)<=+chile({hour:'2-digit',hourCycle:'h23'});
+function revisarHoras(){
+  if(!AGENDA)return;
+  const dia=$('cita').elements.dia.value;
+  for(const e of horas){const t=tomada(dia,e.value),p=pasada(dia,e.value);e.disabled=t||p;e.nextElementSibling.lastChild.textContent=t?'Ocupada':'Ya pasó'}
+  const libre=horas.find(e=>!e.disabled);
+  if(!horas.some(e=>e.checked&&!e.disabled)){for(const e of horas)e.checked=false;if(libre)libre.checked=true}
+  $('avisoHora').textContent=libre?'':'Ese día ya no quedan horas. Elige otro.';
+}
+async function leerAgenda(){
+  try{ocupadas=(await (await fetch(AGENDA)).json()).ocupadas}catch(err){console.warn('Agenda no disponible',err)}
+  revisarHoras();armar();
+}
+if(AGENDA){
+  const hoy=new Date(chile({})+'T12:00Z'),dias=[];
+  for(let i=0;dias.length<DIAS&&i<60;i++){const d=new Date(+hoy+i*864e5);if(!CERRADO.includes(d.getUTCDay()))dias.push(d.toISOString().slice(0,10))}
+  opciones($('diasOps'),'dia',dias.map(d=>({valor:d,texto:fecha(d,{weekday:'short'}).replace('.',''),precio:fecha(d,{day:'numeric'})})));
+  $('caja-dia').hidden=false;
+  $('comoReservar').textContent='Escribe tu nombre y elige el corte, el día y la hora. Al continuar, la hora queda tomada y se abre WhatsApp para avisarle a Benjamin.';
+  if(horas.every(e=>pasada(dias[0],e.value)))$('dia1').checked=true;
+  revisarHoras();leerAgenda();
+  // Al volver a la página se actualizan las horas tomadas.
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)leerAgenda()});
+}
 function armar(){
-  const f=new FormData($('cita'));
+  const f=new FormData($('cita')),nombre=f.get('nombre').trim().replace(/[*_~`]/g,''),dia=f.get('dia'),hora=f.get('hora');
   const c=CORTES.find(c=>c.nombre===f.get('corte')),corte=c.nombre+(f.has('diseno')?' con diseño':'');
   const t=[
     '¡Hola Benjamin! 👋 Quiero reservar una hora 💈','',
+    `👤 *Nombre:* ${nombre||'…'}`,
     `✂️ *Corte:* ${c.nombre}`,
     ...(f.has('diseno')?['🎨 *Diseño:* sí, quiero agregar uno']:[]),
-    `⏰ *Hora:* ${f.get('hora')}`,
+    ...(dia?[`📅 *Día:* ${fecha(dia,{weekday:'long',day:'numeric',month:'long'})}`]:[]),
+    `⏰ *Hora:* ${hora||'…'}`,
     `💵 *Precio:* ${pesos(c.precio)}`,'',
-    '¿Qué día tienes disponible? 📅'].join('\n');
+    dia?'¿Me la confirmas? 🙌':'¿Qué día tienes disponible? 📅'].join('\n');
   // En WhatsApp, lo que va entre asteriscos se ve en negrita; aquí se muestra igual.
   $('mensaje').replaceChildren(...t.split('*').map((x,i)=>{if(i%2===0)return x;const b=document.createElement('b');b.textContent=x;return b}));
   $('enviar').href=whatsapp(t);
-  $('tuHora').textContent=f.get('hora');
+  $('tuHora').textContent=hora||'';
   $('tuCorte').textContent=`${corte}, ${pesos(c.precio)}`;
+  return{dia,hora,nombre,corte,precio:c.precio};
 }
+$('nombre').addEventListener('input',()=>{$('faltaNombre').textContent='';$('nombre').removeAttribute('aria-invalid');armar()});
+$('enviar').addEventListener('click',async e=>{
+  const r=armar();
+  if(r.nombre.length<2){
+    e.preventDefault();$('faltaNombre').textContent='Escribe tu nombre para reservar.';$('nombre').setAttribute('aria-invalid','true');
+    $('nombre').scrollIntoView({block:'center'});$('nombre').focus({preventScroll:true});return;
+  }
+  if(!AGENDA)return;
+  e.preventDefault();if(!r.hora)return;
+  const b=$('enviar'),ir=b.href;b.setAttribute('aria-busy','true');b.textContent='Guardando tu hora…';
+  let listo=true;
+  try{
+    const x=await (await fetch(AGENDA,{method:'POST',body:JSON.stringify(r)})).json();   // sin cabeceras: Apps Script no acepta otras
+    if(x.ocupadas)ocupadas=x.ocupadas;
+    if(!x.ok){listo=false;revisarHoras();armar();$('avisoHora').textContent=x.error||'Esa hora se acaba de ocupar. Elige otra.';$('avisoHora').scrollIntoView({block:'center'})}
+  }catch(err){console.warn('Agenda no disponible',err)}   // sin conexión con la agenda, igual se coordina por WhatsApp
+  b.removeAttribute('aria-busy');b.textContent='Continuar en WhatsApp';
+  if(listo)location.href=ir;
+});
 $('pideDir').href=whatsapp('¡Hola Benjamin! 👋 ¿Me envías la dirección de la barbería? 📍');
 // El botón de dudas se aparta mientras se ve el de enviar la reserva.
 new IntersectionObserver(([e])=>document.querySelector('.dudas').classList.toggle('fuera',e.isIntersecting)).observe($('enviar'));
-$('cita').addEventListener('change',armar);
+$('cita').addEventListener('change',e=>{if(e.target.name==='dia')revisarHoras();else if(e.target.name==='hora')$('avisoHora').textContent='';armar()});
 // Tocar un servicio lo deja elegido en la reserva.
 for(const a of document.querySelectorAll('[data-corte]'))a.addEventListener('click',()=>{
   for(const e of $('cortesOps').querySelectorAll('input'))e.checked=e.value===a.dataset.corte;
   $('diseno').checked='diseno'in a.dataset;armar();
 });
-$('cita').addEventListener('submit',e=>e.preventDefault());
+$('cita').addEventListener('submit',e=>{e.preventDefault();$('enviar').click()});
 armar();
 
 // Vitrina: para cambiar un producto, edita su precio (en pesos), su detalle y su mancha aquí.
