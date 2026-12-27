@@ -46,7 +46,7 @@ a{color:inherit}
 .marca:hover img{rotate:-10deg}
 .marca b{display:block;font-size:1.75rem;font-weight:700;font-stretch:125%;letter-spacing:-.02em;line-height:1}
 .marca small{display:block;margin-top:.4rem;font-size:.9375rem;color:#c9cbd0}
-.barra nav{display:flex;align-items:center;gap:clamp(1.25rem,2.4vw,2.75rem)}
+.barra nav{white-space:nowrap;display:flex;align-items:center;gap:clamp(1.25rem,2.4vw,2.75rem)}
 .barra nav a{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-size:1.1875rem;font-weight:600}
 /* pincelada dorada bajo la sección que se está viendo */
 .barra nav a::after{content:"";position:absolute;z-index:-1;inset:auto -.4rem -.15rem;height:.6rem;scale:0 1;transform-origin:left;transition:scale .25s cubic-bezier(.2,.8,.2,1);
@@ -56,9 +56,10 @@ a{color:inherit}
 .acciones{display:flex;align-items:center;justify-content:flex-end;gap:1.25rem}
 .redes{display:flex;gap:.25rem;margin-inline:auto}
 .redes a{display:grid;place-items:center;width:2.875rem;height:2.875rem}
-.redes a img,.pie .redes img{width:2.25rem;height:2.25rem;border-radius:0;transition:scale .15s}
+.redes a img{width:2.25rem;height:2.25rem;border-radius:0;transition:scale .15s}
 .redes a:hover img{scale:1.12}
-@media(max-width:1080px){.barra .redes{display:none}}
+.portada .redes{display:none}
+@media(max-width:620px){.barra .redes{display:none}.portada .redes{display:flex;margin-top:1.25rem;gap:.75rem}}
 /* al bajar, la barra se achica sin mover el contenido */
 .barra.chica{margin-bottom:1.25rem}
 .barra.chica::after{height:.8rem}
@@ -67,11 +68,21 @@ a{color:inherit}
 @media(max-width:800px){
  .barra .caja,.barra.chica .caja{height:4.5rem}.barra.chica{margin-bottom:0}.barra::after{height:1rem}
  .marca{gap:.75rem}.marca img{width:5.25rem;height:5.25rem;margin-block:.25rem -.875rem}.marca b{font-size:1.25rem}.marca small{font-size:.8125rem;margin-top:.25rem}.barra .caja{gap:.5rem}
- .barra .caja,.barra.chica .caja{grid-template-columns:1fr auto}.barra nav{display:none}
+ .barra .caja,.barra.chica .caja{grid-template-columns:1fr auto}
  .barra .cita{min-height:2.875rem;padding-inline:1.125rem;font-size:1.0625rem}
 }
-@media(max-width:940px){.barra nav{display:none}.barra .caja{grid-template-columns:1fr auto}}
-@media(max-width:380px){.marca img,.barra.chica .marca img{width:4rem;height:4rem}.marca b{font-size:1.0625rem;white-space:nowrap}.marca{gap:.5rem}.marca small{display:none}.barra .cita{padding-inline:.875rem}
+/* pantallas angostas: todo más junto; en el celular el menú baja a una segunda fila, al lado del logo */
+@media(max-width:1120px){
+ .barra .caja,.barra.chica .caja{grid-template-columns:auto 1fr auto;gap:1rem}.barra nav{justify-content:center;gap:1.25rem}.barra nav a{font-size:1.0625rem}
+ .marca{gap:.75rem}.marca img{width:5.25rem;height:5.25rem;margin-block:.25rem -.875rem}.marca b{font-size:1.25rem}.marca small{font-size:.8125rem;margin-top:.25rem}
+ .acciones{gap:.75rem}.redes{gap:0}.barra .redes a{width:2.5rem}.barra .redes img{width:2rem;height:2rem}.barra .cita{padding-inline:1.125rem;font-size:1.0625rem}
+}
+@media(max-width:800px){
+ html{scroll-padding-top:7rem}
+ .barra .caja,.barra.chica .caja{grid-template:4rem 2.75rem/1fr auto;height:6.75rem;gap:0 .5rem}
+ .barra nav{grid-area:2/1/3/3;justify-content:space-around;gap:.5rem;padding-left:5.75rem}
+}
+@media(max-width:380px){.barra nav{padding-left:4.75rem}.barra nav a{font-size:.9375rem}.marca img,.barra.chica .marca img{width:4rem;height:4rem}.marca b{font-size:1.0625rem;white-space:nowrap}.marca{gap:.5rem}.marca small{display:none}.barra .cita{padding-inline:.875rem}
 }
 
 /* Portada: dos clientes, uno a cada lado, y el texto al centro. */
@@ -177,7 +188,7 @@ legend{padding:0;margin-bottom:0.75rem;font-weight:600;font-size:1.125rem}
  .escena>.izq{object-position:36% 0}.escena>.der{object-position:52% 0;translate:none}
  .escena>.izq,.escena>.der{-webkit-mask:none;mask:none}.escena>.der{border-left:3px solid var(--oro)}
  .sombra{background:linear-gradient(transparent 25%,rgba(0,0,0,.9) 64%,#000)}
- .portada .caja{min-height:min(calc(100svh - 4.5rem),46rem);justify-content:flex-end;padding-block:clamp(11rem,36svh,19rem) 3.5rem}
+ .portada .caja{min-height:min(calc(100svh - 6.75rem),46rem);justify-content:flex-end;padding-block:clamp(11rem,36svh,19rem) 3.5rem}
  .portada p{margin-block:1rem 1.5rem;font-size:1.125rem}
  .servicios,.galeria,.franja{grid-template-columns:minmax(0,1fr)}
  .servicios>img{height:auto;aspect-ratio:5/4}.losas a{min-height:11rem}
@@ -307,6 +318,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
     <h1>El corte que define tu imagen</h1>
     <p>Degradados y cortes clásicos con atención personalizada y reserva previa.</p>
     <a class="boton" href="#reserva">Reservar hora</a>
+    
   </div>
 </section>
 
