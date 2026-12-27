@@ -1,4 +1,4 @@
-// Productos en 3D. Cada foto se cambia por un modelo que se gira arrastrando.
+// Vitrina de productos en 3D. Un solo lienzo muestra el producto elegido, que se gira arrastrando.
 import * as T from './three.module.min.js';
 
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -47,8 +47,8 @@ const MODELOS={
   polvo,bebida
 };
 
-// Un solo motor 3D dibuja todos los productos y copia cada imagen a su lienzo.
-const motor=new T.WebGLRenderer({antialias:true,alpha:true});
+const lienzo=document.createElement('canvas');
+const motor=new T.WebGLRenderer({canvas:lienzo,antialias:true,alpha:true});
 motor.toneMapping=T.NeutralToneMapping??T.LinearToneMapping;
 const escena=new T.Scene(),camara=new T.PerspectiveCamera(24,.9,.1,50);
 {
@@ -59,57 +59,62 @@ const escena=new T.Scene(),camara=new T.PerspectiveCamera(24,.9,.1,50);
 }
 const sol=new T.DirectionalLight('#fff',.8);sol.position.set(-2,4,6);escena.add(sol);
 
-const vistas=[];let andando=false;
-const limitar=(v,a,b)=>Math.min(b,Math.max(a,v));
-function pintar(v){
-  const d=Math.min(devicePixelRatio||1,2),w=Math.round(v.c.clientWidth*d),h=Math.round(v.c.clientHeight*d);
-  if(!w||!h)return;
-  if(v.c.width!==w||v.c.height!==h){v.c.width=w;v.c.height=h}
-  const s=motor.getSize(new T.Vector2());if(s.x!==w||s.y!==h)motor.setSize(w,h,false);
-  camara.aspect=w/h;camara.position.z=v.m.userData.alto/2/Math.tan(Math.PI*12/180)/Math.min(1,camara.aspect*(v.m.userData.alto<3?1:1.2));camara.updateProjectionMatrix();
-  v.m.rotation.set(v.pitch,v.yaw+v.vaiven,0);
-  escena.add(v.m);motor.render(escena,camara);escena.remove(v.m);
-  v.x.clearRect(0,0,w,h);v.x.drawImage(motor.domElement,0,0);
+const limitar=(v,a,b)=>Math.min(b,Math.max(a,v)),hechos={};
+const v={m:null,id:'',yaw:0,pitch:0,vaiven:0,vel:0,t:0,entra:0,mano:false,tocado:false,visible:false,sucio:true};
+let andando=false,antes=0;
+function pintar(){
+  const w=lienzo.clientWidth,h=lienzo.clientHeight;if(!w||!h||!v.m)return;
+  const d=Math.min(devicePixelRatio||1,2),s=motor.getSize(new T.Vector2());
+  if(motor.getPixelRatio()!==d)motor.setPixelRatio(d);
+  if(s.x!==w||s.y!==h)motor.setSize(w,h,false);
+  const alto=v.m.userData.alto*1.06;
+  camara.aspect=w/h;camara.position.z=alto/2/Math.tan(Math.PI*12/180)/Math.min(1,camara.aspect*(alto<3?1:1.2));camara.updateProjectionMatrix();
+  const k=v.entra*v.entra;
+  v.m.rotation.set(v.pitch,v.yaw+v.vaiven+k*4.5,0);v.m.scale.setScalar(1-k*.35);
+  motor.render(escena,camara);
 }
-let antes=0;
 function cuadro(t){
-  const dt=Math.min((t-antes)/1000,.05);antes=t;let sigue=false;
-  for(const v of vistas){
-    if(!v.visible)continue;
-    if(!v.mano){v.yaw+=v.vel*dt;v.vel*=Math.exp(-2.6*dt);if(Math.abs(v.vel)<.02)v.vel=0}
-    if(!v.tocado&&!quieto){v.t+=dt;v.vaiven=Math.sin(v.t*.8)*.28}
-    if(v.mano||v.vel||v.sucio||(!v.tocado&&!quieto)){pintar(v);v.sucio=false}
-    if(v.mano||v.vel||(!v.tocado&&!quieto))sigue=true;
-  }
-  andando=sigue;if(sigue)requestAnimationFrame(cuadro);
+  const dt=Math.min((t-antes)/1000,.05);antes=t;
+  if(!v.visible||!v.m){andando=false;return}
+  if(!v.mano){v.yaw+=v.vel*dt;v.vel*=Math.exp(-2.6*dt);if(Math.abs(v.vel)<.02)v.vel=0}
+  v.entra=Math.max(0,v.entra-dt/.8);
+  const solo=!v.tocado&&!quieto;
+  if(solo){v.t+=dt;v.vaiven=Math.sin(v.t*.8)*.28}
+  const sigue=v.mano||v.vel||v.entra||solo;
+  if(sigue||v.sucio){pintar();v.sucio=false}
+  andando=!!sigue;if(sigue)requestAnimationFrame(cuadro);
 }
-function arrancar(){if(!andando){andando=true;antes=performance.now();requestAnimationFrame(cuadro)}}
-const ojo=new IntersectionObserver(l=>{for(const e of l){const v=vistas.find(v=>v.c===e.target);v.visible=e.isIntersecting;v.sucio=true}arrancar()},{rootMargin:'200px'});
-const talla=new ResizeObserver(()=>{for(const v of vistas)v.sucio=true;arrancar()});
-
-async function montar(img){
-  const m=await MODELOS[img.dataset.modelo](),c=document.createElement('canvas');
-  c.tabIndex=0;c.setAttribute('role','img');c.setAttribute('aria-label',img.alt+'. Modelo 3D: gíralo con las flechas o arrastrando.');
-  const v={c,m,x:c.getContext('2d'),yaw:m.userData.yaw,pitch:m.userData.pitch,vaiven:0,vel:0,t:vistas.length*1.3,mano:false,tocado:false,visible:false,sucio:true};
-  const tocar=()=>{if(!v.tocado){v.tocado=true;v.yaw+=v.vaiven;v.vaiven=0}v.sucio=true;arrancar()};
-  let px=0,py=0,pt=0;
-  c.addEventListener('pointerdown',e=>{tocar();v.mano=true;v.vel=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;c.setPointerCapture(e.pointerId);arrancar()});
-  c.addEventListener('pointermove',e=>{
-    if(!v.mano)return;
-    const k=Math.PI*1.3/c.clientWidth,dx=(e.clientX-px)*k,dt=Math.max(e.timeStamp-pt,1)/1000;
-    v.yaw+=dx;v.vel=limitar(v.vel*.5+dx/dt*.5,-9,9);
-    v.pitch=limitar(v.pitch+(e.clientY-py)*k*.7,-.7,1);
-    px=e.clientX;py=e.clientY;pt=e.timeStamp;
-  });
-  const soltar=e=>{if(!v.mano)return;v.mano=false;if(quieto||e.timeStamp-pt>80)v.vel=0;v.sucio=true;arrancar()};
-  c.addEventListener('pointerup',soltar);c.addEventListener('pointercancel',soltar);
-  c.addEventListener('keydown',e=>{
-    const g={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];
-    if(!g)return;e.preventDefault();tocar();v.yaw+=g[0];v.pitch=limitar(v.pitch+g[1],-.7,1);
-  });
-  img.replaceWith(c);vistas.push(v);ojo.observe(c);talla.observe(c);
+function arrancar(){v.sucio=true;if(!andando){andando=true;antes=performance.now();requestAnimationFrame(cuadro)}}
+function tocar(){if(!v.tocado){v.tocado=true;v.yaw+=v.vaiven;v.vaiven=0}arrancar()}
+let px=0,py=0,pt=0;
+lienzo.addEventListener('pointerdown',e=>{tocar();v.mano=true;v.vel=0;px=e.clientX;py=e.clientY;pt=e.timeStamp;lienzo.setPointerCapture(e.pointerId);arrancar()});
+lienzo.addEventListener('pointermove',e=>{
+  if(!v.mano)return;
+  const k=Math.PI*1.5/Math.min(lienzo.clientWidth,560),dx=(e.clientX-px)*k,dt=Math.max(e.timeStamp-pt,1)/1000;
+  v.yaw+=dx;v.vel=limitar(v.vel*.5+dx/dt*.5,-9,9);
+  v.pitch=limitar(v.pitch+(e.clientY-py)*k*.7,-.7,1);
+  px=e.clientX;py=e.clientY;pt=e.timeStamp;
+});
+const soltar=e=>{if(!v.mano)return;v.mano=false;if(quieto||e.timeStamp-pt>80)v.vel=0;arrancar()};
+lienzo.addEventListener('pointerup',soltar);lienzo.addEventListener('pointercancel',soltar);
+lienzo.addEventListener('keydown',e=>{
+  const g={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];
+  if(!g)return;e.preventDefault();tocar();v.yaw+=g[0];v.pitch=limitar(v.pitch+g[1],-.7,1);
+});
+async function mostrar(id,nombre){
+  if(v.id===id&&v.m)return;
+  v.id=id;const m=await (hechos[id]??=MODELOS[id]());
+  if(v.id!==id)return;   // ya eligieron otro
+  if(v.m)escena.remove(v.m);
+  v.m=m;escena.add(m);
+  Object.assign(v,{yaw:m.userData.yaw,pitch:m.userData.pitch,vaiven:0,vel:0,t:0,tocado:false,entra:quieto?0:1});
+  lienzo.setAttribute('aria-label',nombre+'. Modelo 3D: gíralo con las flechas o arrastrando.');
+  arrancar();
 }
-export async function iniciar(imgs){
-  const r=await Promise.allSettled([...imgs].map(montar));
-  return r.some(x=>x.status==='fulfilled');
+export async function iniciar(caja,id,nombre){
+  lienzo.tabIndex=0;lienzo.setAttribute('role','img');
+  await mostrar(id,nombre);caja.append(lienzo);
+  new IntersectionObserver(([e])=>{v.visible=e.isIntersecting;if(v.visible)arrancar()},{rootMargin:'200px'}).observe(lienzo);
+  new ResizeObserver(arrancar).observe(lienzo);
+  return{mostrar};
 }

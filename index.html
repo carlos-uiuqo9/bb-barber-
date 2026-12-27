@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BB Barber</title>
-<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra un video del corte en blanco y negro sobre rojo, una reserva guiada que prepara el mensaje de WhatsApp, productos en 3D que se giran arrastrando y el local. Colores rojo, negro, blanco y azul.">
+<meta name="claude:search" content="Web de una barbería atendida por una sola persona. Abre con manchas de pintura y el logo animado, y muestra un video del corte en blanco y negro sobre rojo, una reserva guiada que prepara el mensaje de WhatsApp, una vitrina de productos en 3D que se giran arrastrando, una lupa sobre las fotos y el local. Colores rojo, negro, blanco y azul.">
 <meta name="description" content="BB Barber, la barbería de Benjamin. Mira los cortes y reserva tu hora por WhatsApp.">
 <meta property="og:title" content="BB Barber">
 <meta property="og:description" content="Mira los cortes de Benjamin y reserva tu hora por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carlos-uiuqo9.github.io/bb-barber-/">
 <meta property="og:image" content="https://carlos-uiuqo9.github.io/bb-barber-/img/inicio.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"BB Barber","description":"Barbería atendida por Benjamin. Cortes y degradados con reserva por WhatsApp.","url":"https://carlos-uiuqo9.github.io/bb-barber-/","image":"https://carlos-uiuqo9.github.io/bb-barber-/img/inicio.jpg","logo":"https://carlos-uiuqo9.github.io/bb-barber-/img/logo.jpg","telephone":"+56941156620"}</script>
+<link rel="canonical" href="https://carlos-uiuqo9.github.io/bb-barber-/">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="img/icono.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +57,8 @@ a{color:inherit}
 .cabeza p{max-width:44ch}
 .galeria{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,1.6vw,24px);align-items:end}
 .galeria img,.galeria video{width:100%;aspect-ratio:4/5;object-fit:cover}
-.galeria figure{margin:0}
+.galeria figure{margin:0;position:relative}
+.galeria img{cursor:zoom-in;touch-action:pan-y}
 .galeria figcaption{padding-top:14px;font-weight:500}
 
 .reserva{background:var(--azul);color:#fff;padding-block:var(--aire)}
@@ -81,11 +85,23 @@ legend{padding:0;margin-bottom:12px;font-weight:600;font-size:18px}
 .nota{margin-top:14px;font-size:15px;color:var(--gris)}
 
 .productos{padding-block:var(--aire)}
-.estante{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.estante img,.estante canvas{display:block;width:100%;aspect-ratio:9/10;object-fit:cover;margin-bottom:14px}
-.estante canvas{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.estante canvas:active{cursor:grabbing}
-.estante p{color:var(--gris);font-size:16px}
+
+.vitrina{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:center}
+.vitrina .ficha h3{font-size:clamp(27px,3vw,40px);font-stretch:112%;letter-spacing:-.02em;line-height:1.08;margin-top:clamp(28px,4vw,56px)}
+.vitrina .ficha p{margin-block:10px 28px;font-size:19px;color:var(--gris)}
+.vitrina .ficha .intro{margin:18px 0 0;color:#000;max-width:36ch}
+.escenario{order:0;position:relative;height:clamp(360px,48vw,620px)}
+.escenario .golpeada{position:absolute;left:50%;top:50%;width:min(135%,860px);max-width:none;height:auto;translate:-50% -50%;pointer-events:none}
+.escenario .foto{position:absolute;inset:8% 22%;width:56%;height:84%;object-fit:cover}
+.escenario canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.escenario canvas:active{cursor:grabbing}
+.elige{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+.elige button{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:8px 14px 8px 8px;background:#fff;color:#000;border:1px solid var(--linea);border-radius:2px;font:500 16px/1.25 Archivo,"Helvetica Neue",Arial,sans-serif;text-align:left;cursor:pointer}
+.elige button:hover{border-color:#000}
+.elige button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+.elige img{width:60px;height:67px;object-fit:cover;flex:none}
+.lente{position:absolute;z-index:3;width:clamp(150px,16vw,220px);aspect-ratio:1;border-radius:50%;border:3px solid #f01a28;box-shadow:0 10px 34px rgba(0,0,0,.55);background-repeat:no-repeat;pointer-events:none;translate:-50% -50%;scale:0;transition:scale .18s}
+.lente.ve{scale:1}
 
 .local{background:var(--rojo);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .local img{width:100%;height:100%;min-height:320px;max-height:620px;object-fit:cover}
@@ -98,14 +114,14 @@ footer img{width:132px;height:132px;border-radius:50%}
 footer p{font-size:19px;font-weight:500}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
-@media(max-width:1000px){.estante{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:32px}.estante li{grid-column:span 2}.estante li:nth-child(n+4){grid-column:span 3}.estante li:nth-child(n+4) :is(img,canvas){aspect-ratio:4/3}}
-@media(max-width:600px){.estante li:nth-child(n){grid-column:span 3}.estante li:first-child{grid-column:1/-1}.estante li:nth-child(n) :is(img,canvas){aspect-ratio:9/10}.estante li:first-child :is(img,canvas){aspect-ratio:6/5}}
 @media(max-width:800px){
  .barra nav a:not(.cita){display:none}
  .portada .caja{min-height:0;height:auto;padding-block:36px 0}
  .portada p{margin-block:14px 24px;font-size:18px}
  .escena{position:relative;aspect-ratio:11/12;margin-top:-34px;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
  .escena img,.escena video{object-position:50% 100%}
+ .vitrina{grid-template-columns:minmax(0,1fr);gap:0}.vitrina .ficha{display:contents}.escenario{height:min(96vw,460px);margin-top:12px}.vitrina .ficha>*{order:1}.vitrina .ficha>h2,.vitrina .ficha>.intro{order:0}.vitrina .ficha h3{margin-top:12px}.vitrina .ficha p{margin-bottom:18px}
+ .elige{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--margen)*-1);padding-inline:var(--margen);scroll-padding-inline:var(--margen)}.elige li{flex:0 0 205px;scroll-snap-align:start}
  .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
  .galeria figure:first-child{grid-column:1/-1}
  .reserva .caja,.local{grid-template-columns:minmax(0,1fr)}
@@ -120,16 +136,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .pinta>.caja{position:relative;z-index:2}
 .cortes,.reserva,.productos{padding-top:clamp(110px,13vw,190px)}
 .mancha{position:absolute;height:auto;max-width:none;pointer-events:none}
+/* Con .seca la pintura espera arriba, y con .cae chorrea y salpica cuando la sección aparece. */
+.pinta::before{transform-origin:top;transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.pinta>.mancha{transition:scale .5s cubic-bezier(.15,1.35,.4,1) .15s,opacity .15s .15s}
+.seca:not(.cae)::before{transform:scaleY(.25)}
+.seca:not(.cae)>.mancha{scale:.1;opacity:0}
+.escena .tirada{position:absolute;inset:auto;object-fit:contain;aspect-ratio:1;translate:-50% -50%;max-width:none;height:auto;pointer-events:none;animation:golpe .3s cubic-bezier(.1,.8,.3,1) both}
 .local .mancha{z-index:0}.local>div{position:relative;z-index:2}
-.productos .cabeza{display:block}.productos .cabeza p{margin-top:16px}
-@media(max-width:800px){.productos .mancha{right:-42%!important;top:-3%!important}}
 footer .caja{padding-top:clamp(40px,5vw,70px)}
-.estante canvas{background:no-repeat 50% 50%/122% auto var(--mancha),#f3f3f5}
-.estante li:nth-child(1){--mancha:url(img/entrada/negra.webp)}
-.estante li:nth-child(2){--mancha:url(img/entrada/roja.webp)}
-.estante li:nth-child(3){--mancha:url(img/entrada/azul.webp)}
-.estante li:nth-child(4){--mancha:url(img/entrada/roja.webp)}
-.estante li:nth-child(5){--mancha:url(img/entrada/azul.webp)}
 
 /* Pantalla de entrada: caen las manchas de pintura y la corona, se dibuja el logo y el círculo se abre hacia la página.
    Solo CSS, así nunca queda trabada. La clase "espera" la pausa hasta que cargan las imágenes. */
@@ -219,7 +233,7 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
 </section>
 
 <section class="cortes pinta" id="cortes" style="--de:#c90f1d"><img class="mancha" src="img/entrada/azul.webp" alt="" loading="lazy" style="width:min(62vw,820px);right:-14%;top:-4%"><img class="mancha" src="img/entrada/roja.webp" alt="" loading="lazy" style="width:min(70vw,900px);left:-18%;bottom:-18%"><div class="caja">
-  <div class="cabeza"><h2>Trabajos de Benjamin</h2><p>Todas las fotos son de clientes atendidos en el local.</p></div>
+  <div class="cabeza"><h2>Trabajos de Benjamin</h2><p>Pasa el cursor o el dedo sobre una foto para ver el degradado de cerca.</p></div>
   <div class="galeria">
     <figure><img src="img/estudio-2.jpg" alt="Degradado con textura arriba, visto de lado" loading="lazy"><figcaption>Degradado con textura</figcaption></figure>
     <figure><img src="img/diseno.jpg" alt="Líneas dibujadas a máquina sobre un degradado" loading="lazy"><figcaption>Corte con diseño</figcaption></figure>
@@ -239,14 +253,19 @@ Promise.allSettled([...e.querySelectorAll('img')].map(i=>i.decode())).then(ya);
   </form>
 </div></section>
 
-<section class="productos pinta" id="productos" style="--de:var(--azul);--corre:-900px"><img class="mancha" src="img/pintura/larga-roja.webp" alt="" loading="lazy" style="width:min(80vw,760px);right:-20%;top:-2%;rotate:-14deg"><div class="caja">
-  <div class="cabeza"><h2>Para mantener el corte</h2><p><span id="gira" hidden>Arrastra cada producto para girarlo. </span>Pregunta por precio y disponibilidad al reservar o en tu próxima visita.</p></div>
-  <ul class="estante">
-    <li><img data-modelo="roja" src="img/cera-roja.jpg" alt="Tarro rojo de cera Obopekal" loading="lazy"><h3>Cera Obopekal Red</h3><p>200 ml</p></li>
-    <li><img data-modelo="negra" src="img/cera-negra.jpg" alt="Tarro negro de cera Obopekal" loading="lazy"><h3>Cera Obopekal Black</h3><p>200 ml</p></li>
-    <li><img data-modelo="fibra" src="img/cera-fibra.jpg" alt="Tarro blanco de cera de fibra Obopekal" loading="lazy"><h3>Cera Obopekal Fiber</h3><p>200 ml</p></li>
-    <li><img data-modelo="polvo" src="img/polvo.jpg" alt="Envase de polvo Rocco Volume Powder" loading="lazy"><h3>Polvo Rocco Volume</h3><p>Volumen y textura, 0,5 oz</p></li>
-    <li><img data-modelo="bebida" src="img/bebida.jpg" alt="Lata de Score Energy Drink Gorilla" loading="lazy"><h3>Score Gorilla</h3><p>Bebida energética, guaraná</p></li>
+<section class="productos pinta" id="productos" style="--de:var(--azul);--corre:-900px"><div class="caja">
+  <div class="vitrina">
+    <div class="ficha"><h2>Para mantener el corte</h2><p class="intro">Los mismos productos que ves en el local. <span id="gira" hidden>Arrastra el envase para girarlo.</span></p>
+      <div aria-live="polite"><h3 id="pNombre">Cera Obopekal Red</h3><p id="pDetalle">Cera para el pelo, 200 ml</p></div>
+      <a class="boton" id="pPedir" href="https://wa.me/56941156620">Preguntar precio</a></div>
+    <div class="escenario" id="escenario"><img class="golpeada" id="pMancha" src="img/entrada/negra.webp" alt=""><img class="foto" id="pFoto" src="img/cera-roja.jpg" alt="Cera Obopekal Red"></div>
+  </div>
+  <ul class="elige" id="elige">
+    <li><button type="button" data-modelo="roja" aria-pressed="true"><img src="img/cera-roja.jpg" alt="" loading="lazy">Cera Obopekal Red</button></li>
+    <li><button type="button" data-modelo="negra" aria-pressed="false"><img src="img/cera-negra.jpg" alt="" loading="lazy">Cera Obopekal Black</button></li>
+    <li><button type="button" data-modelo="fibra" aria-pressed="false"><img src="img/cera-fibra.jpg" alt="" loading="lazy">Cera Obopekal Fiber</button></li>
+    <li><button type="button" data-modelo="polvo" aria-pressed="false"><img src="img/polvo.jpg" alt="" loading="lazy">Polvo Rocco Volume</button></li>
+    <li><button type="button" data-modelo="bebida" aria-pressed="false"><img src="img/bebida.jpg" alt="" loading="lazy">Score Gorilla</button></li>
   </ul>
 </div></section>
 
@@ -302,12 +321,64 @@ const video=document.querySelector('.bucle');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)video.remove();
 else{const ojo=new IntersectionObserver(([e])=>{e.isIntersecting?video.play().catch(()=>{}):video.pause()},{threshold:.1});ojo.observe(video)}
 
-// Los productos 3D se cargan al acercarse a la sección. Si fallan, quedan las fotos.
+// Vitrina: para cambiar un producto, edita su detalle y su mancha aquí.
+const PRODUCTOS={
+  roja:{detalle:'Cera para el pelo, 200 ml',mancha:'entrada/negra.webp'},
+  negra:{detalle:'Cera para el pelo, 200 ml',mancha:'entrada/roja.webp'},
+  fibra:{detalle:'Cera de fibra para el pelo, 200 ml',mancha:'entrada/azul.webp'},
+  polvo:{detalle:'Polvo de volumen y textura, 0,5 oz',mancha:'entrada/roja.webp'},
+  bebida:{detalle:'Bebida energética, sabor guaraná',mancha:'entrada/azul.webp'}
+};
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches,botones=[...$('elige').querySelectorAll('button')];
+let elegido='roja',vitrina=null;
+function mostrar(id){
+  const p=PRODUCTOS[id],b=botones.find(b=>b.dataset.modelo===id),nombre=b.textContent.trim();
+  elegido=id;botones.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('pNombre').textContent=nombre;$('pDetalle').textContent=p.detalle;
+  $('pPedir').href=`https://wa.me/${TELEFONO}?text=${encodeURIComponent(`Hola Benjamin, ¿tienes ${nombre} y cuánto cuesta?`)}`;
+  $('pMancha').src='img/'+p.mancha;
+  if(!calma)$('pMancha').animate([{transform:'scale(.15)',opacity:0},{opacity:1,offset:.4},{transform:'scale(1.05)',offset:.7},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.1,.8,.3,1)'});
+  if(vitrina)vitrina.mostrar(id,nombre);else{$('pFoto').src=b.querySelector('img').src;$('pFoto').alt=nombre}
+}
+botones.forEach(b=>b.addEventListener('click',()=>mostrar(b.dataset.modelo)));
+mostrar('roja');
+// El 3D se carga al acercarse a la sección. Si falla, quedan las fotos.
 const cerca=new IntersectionObserver(async([e])=>{
   if(!e.isIntersecting)return;cerca.disconnect();
-  try{const m=await import('./js/productos.js');if(await m.iniciar(document.querySelectorAll('[data-modelo]')))$('gira').hidden=false}catch(err){console.warn('Productos 3D no disponibles',err)}
+  try{const m=await import('./js/productos.js');vitrina=await m.iniciar($('escenario'),elegido,$('pNombre').textContent);$('pFoto').remove();$('gira').hidden=false;vitrina.mostrar(elegido,$('pNombre').textContent)}
+  catch(err){vitrina=null;console.warn('Productos 3D no disponibles',err)}
 },{rootMargin:'600px'});
 cerca.observe($('productos'));
+
+// Lupa sobre las fotos de los cortes.
+for(const f of document.querySelectorAll('.galeria figure')){
+  const img=f.querySelector('img'),l=document.createElement('div');l.className='lente';f.append(l);
+  const mover=e=>{
+    const c=img.getBoundingClientRect(),x=e.clientX-c.left,y=e.clientY-c.top;
+    if(x<0||y<0||x>c.width||y>c.height)return l.classList.remove('ve');
+    // la foto se muestra recortada (cover), así que la lupa usa la misma escala
+    const k=Math.max(c.width/img.naturalWidth,c.height/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k,z=2.2,r=l.clientWidth/2;
+    l.style.left=x+'px';l.style.top=y+'px';l.style.backgroundImage=`url("${img.currentSrc}")`;l.style.backgroundSize=`${w*z}px ${h*z}px`;
+    l.style.backgroundPosition=`${r-(x+(w-c.width)/2)*z}px ${r-(y+(h-c.height)/2)*z}px`;l.classList.add('ve');
+  };
+  img.addEventListener('pointermove',mover);img.addEventListener('pointerdown',mover);
+  for(const ev of['pointerleave','pointercancel'])img.addEventListener(ev,()=>l.classList.remove('ve'));
+}
+
+if(!calma){
+  // La pintura chorrea y salpica cuando cada sección entra en pantalla.
+  const cae=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.add('cae');cae.unobserve(e.target)}},{rootMargin:'0px 0px -22% 0px'});
+  for(const x of document.querySelectorAll('.pinta')){x.classList.add('seca');cae.observe(x)}
+  // Un toque en la portada tira pintura.
+  const portada=document.querySelector('.portada'),escena=portada.querySelector('.escena');let n=0;
+  portada.addEventListener('click',e=>{
+    if(e.target.closest('a'))return;
+    const c=escena.getBoundingClientRect(),i=document.createElement('img');
+    i.className='tirada';i.alt='';i.src='img/entrada/'+['azul','gotas','azul','negra'][n++%4]+'.webp';
+    i.style.cssText=`left:${e.clientX-c.left}px;top:${e.clientY-c.top}px;width:${180+Math.random()*200}px;rotate:${Math.random()*360}deg`;
+    escena.append(i);const t=escena.querySelectorAll('.tirada');if(t.length>14)t[0].remove();
+  });
+}
 }
 </script>
 </body>
